@@ -16,6 +16,8 @@ import { useLocale } from "./LocaleProvider";
 const ACCENT = "var(--accent)";
 const INK = "var(--text)";
 const MUTED = { color: "var(--text-muted)" } as const;
+// Inclinaison des post-it, une par note, pour l'effet mur d'atelier.
+const TILTS = [-2.5, 1.5, -1, 2.5];
 
 function Section({
   n,
@@ -284,12 +286,12 @@ export function NrcHueyContent() {
             {questions.map((q) => (
               <div key={q.label} className="panel p-5">
                 <Eyebrow>{q.label}</Eyebrow>
-                <div className="flex flex-wrap gap-2 mt-3">
-                  {q.tags.map((tag) => (
+                <div className="flex flex-wrap gap-3 sm:gap-4 mt-4">
+                  {q.tags.map((tag, i) => (
                     <span
                       key={tag}
-                      className="px-3 py-1 text-xs"
-                      style={{ background: "var(--accent-subtle)", borderRadius: 9999 }}
+                      className="postit text-sm leading-snug font-medium"
+                      style={{ "--tilt": `${TILTS[i % TILTS.length]}deg` } as CSSProperties}
                     >
                       {tag}
                     </span>
