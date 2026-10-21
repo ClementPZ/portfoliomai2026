@@ -169,7 +169,7 @@ export function LastExperience() {
 
   return (
     <section id="work" className="max-w-6xl mx-auto px-6 py-12 sm:py-16">
-      <div className="mb-8">
+      <div className="section-head">
         <h2 className="section-title">{t.workTitle}</h2>
       </div>
 
@@ -252,7 +252,7 @@ export function PastExperiences() {
 
   return (
     <section id="past" className="max-w-6xl mx-auto px-6 py-12 sm:py-16">
-      <div className="mb-8">
+      <div className="section-head">
         <h2 className="section-title">{t.pastTitle}</h2>
       </div>
 

@@ -67,9 +67,10 @@
   --h2-size: clamp(40px, 5.5vw, 64px);
   --h2-size-sm: clamp(32px, 4vw, 44px);
   --h2-lh: 1.02;
-  --h3-weight: 700;
+  --h3-weight: 600;
   --h3-tracking: -0.03em;
-  --h3-size: 27px;
+  --h3-size: 24px;
+  --section-gap: 72px; /* sous un titre de section, 32 px + 40 px */
   --hero-title-em: 6.02; /* "Management" fait 5.99 em en Space Grotesk 700, mesuré à 112 px */
   color-scheme: light;
 }
@@ -161,6 +162,7 @@
   --h3-weight: 700;
   --h3-tracking: -0.035em;
   --h3-size: 1.25rem;
+  --section-gap: 2rem;
   --hero-title-em: 6.55; /* "Management" fait 6.52 em en Sora, mesuré à 96 px */
   color-scheme: dark;
 }
@@ -699,6 +701,11 @@ h1.font-display {
   font-size: var(--h2-size-sm);
 }
 
+/* Espace sous le titre d'une section de la home, avant ses cartes. */
+.section-head {
+  margin-bottom: var(--section-gap);
+}
+
 /* H3, titres de carte : 27 px sur light et dark. */
 .card-title {
   font-family: var(--font-h3);
@@ -869,19 +876,29 @@ h1.font-display {
 #stack .pill {
   gap: 8px;
 }
+#stack .pill svg {
+  width: 18px;
+  height: 18px;
+}
 
 #stack .pill[data-fixed="true"] {
   cursor: default;
 }
 
-/* Light et dark : les 14 pastilles de la maquette (texte 18 px / 500, icône de
-   26 px, 12 px d'écart). Aubergine garde la pastille compacte d'avant. */
+/* Light et dark : les 14 pastilles, un quart plus petites que la maquette
+   (texte 13.5 px / 500, icône de 19.5 px, 9 px d'écart). Aubergine garde la
+   pastille compacte d'avant. */
 [data-theme="light"] #stack .pill,
 [data-theme="dark"] #stack .pill {
-  gap: 12px;
-  padding: 12px 24px 12px 16px;
-  font-size: 18px;
+  gap: 9px;
+  padding: 9px 18px 9px 12px;
+  font-size: 13.5px;
   font-weight: 500;
+}
+[data-theme="light"] #stack .pill svg,
+[data-theme="dark"] #stack .pill svg {
+  width: 19.5px;
+  height: 19.5px;
 }
 
 #stack .pill[data-fixed="true"]:hover {
