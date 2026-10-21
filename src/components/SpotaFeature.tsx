@@ -30,13 +30,23 @@ export function SpotaFeature() {
       {/* Carte entière cliquable (lien étiré vers /spota), pas d'effet au
           survol hors curseur. Le bouton App Store passe au-dessus. */}
       <Link href="/spota" aria-label="SpotA" className="spota-card-link" />
+      {/* Même rythme que la carte Builder (la référence) : le titre en haut,
+          le paragraphe centré dans l'espace restant, le CTA en bas à gauche. */}
       <div className="spota-feature-copy">
-        <div className="spota-label">{t.eyebrow}</div>
-        {/* Le titre reste en anglais: "Today, spot ..." fait entrer le nom
-            du produit dans la phrase, et les prompts qui defilent sont ceux
-            que l'app affiche vraiment. */}
-        <SpotaHeadline />
+        <div>
+          <div className="spota-label">{t.eyebrow}</div>
+          {/* Le titre reste en anglais: "Today, spot ..." fait entrer le nom
+              du produit dans la phrase, et les prompts qui defilent sont ceux
+              que l'app affiche vraiment. */}
+          <SpotaHeadline />
+        </div>
         <p className="spota-lede">{t.lede}</p>
+        <div className="spota-feature-ctas">
+          <span className="spota-fine-print">{t.finePrint}</span>
+          <a className="spota-btn" href={APP_STORE_URL || undefined}>
+            {t.cta}
+          </a>
+        </div>
       </div>
 
       <div className="spota-feature-stage">
@@ -44,14 +54,6 @@ export function SpotaFeature() {
           src="/spota/phone-spot.webp"
           alt="Spot a on an iPhone: the crew page of a day, each member's spot as a tile with its reactions"
         />
-      </div>
-
-      {/* Le CTA ferme la carte, en bas à droite, comme sur les autres cartes. */}
-      <div className="spota-feature-ctas">
-        <span className="spota-fine-print">{t.finePrint}</span>
-        <a className="spota-btn" href={APP_STORE_URL || undefined}>
-          {t.cta}
-        </a>
       </div>
 
       {/* Etat de l'app, en haut à droite. Libellé gardé en anglais dans les
@@ -67,8 +69,8 @@ export function SpotaFeature() {
           ${SPOTA_VARS}
           display: grid;
           gap: 32px;
-          align-items: center;
-          padding: 40px;
+          align-items: stretch;
+          padding: 32px 24px;
           border-radius: 20px;
           position: relative;
           /* Le fond de l'app, noir teinte de violet. */
@@ -83,18 +85,22 @@ export function SpotaFeature() {
              au lieu de coller le bord de la carte. Hauteur mini pour que la
              photo ait la place de se voir grande, pas ratatinee a la
              hauteur du texte. */
-          .spota-feature { grid-template-columns: 1fr 420px; gap: 40px; min-height: 520px; }
+          .spota-feature { grid-template-columns: 1fr 420px; }
+        }
+        @media (min-width: 640px) {
+          .spota-feature { padding: 48px 40px; }
         }
 
         .spota-feature h1 { font-size: clamp(30px, 4vw, 46px); }
         .spota-feature .spota-label { margin-bottom: 22px; }
         .spota-feature .spota-lede {
-          margin: 36px 0 0; max-width: 46ch;
+          margin: auto 0; max-width: 46ch;
           font-size: 16px; line-height: 1.55; color: var(--spota-text-2);
         }
         .spota-card-link { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
         .spota-feature-copy, .spota-feature-stage, .spota-feature-ctas { position: relative; z-index: 2; pointer-events: none; }
-        .spota-feature-ctas { grid-column: 1 / -1; display: flex; align-items: center; justify-content: flex-start; gap: 16px; flex-wrap: wrap; }
+        .spota-feature-copy { display: flex; flex-direction: column; gap: 32px; }
+        .spota-feature-ctas { display: flex; align-items: center; justify-content: flex-start; gap: 16px; flex-wrap: wrap; }
         .spota-status {
           position: absolute; top: 24px; right: 28px; z-index: 2; pointer-events: none;
           display: inline-flex; align-items: center; gap: 6px;

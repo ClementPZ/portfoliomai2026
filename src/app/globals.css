@@ -1294,17 +1294,11 @@ h1.font-display {
   margin: 0.375rem 0 0.25rem;
 }
 
-/* "Business impact" : un filet, le libellé en couleur d'accent lisible et le
-   chiffre en gras dessous (light, dark). Aubergine garde le libellé mauve au-
-   dessus de la liste, sans filet. */
+/* Impact : plus de libellé, seulement le chiffre, en gras sous un filet (light,
+   dark). Aubergine le garde en texte courant, sans filet. */
 .impact {
   border-top: 1px solid var(--border);
   padding-top: 14px;
-}
-.impact-label {
-  color: var(--accent-label);
-  font-size: 0.875rem;
-  margin-bottom: 0.375rem;
 }
 .impact ul {
   font-size: 1rem;

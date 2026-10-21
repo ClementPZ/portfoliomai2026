@@ -61,7 +61,6 @@ function ExperienceText({
   children?: React.ReactNode;
   compact?: boolean;
 }) {
-  const { t } = useLocale();
   const bullets = lx?.bullets ?? [];
   const impact = lx?.impact;
   return (
@@ -91,7 +90,6 @@ function ExperienceText({
 
       {!compact && impact && impact.length > 0 && (
         <div className="impact mb-4">
-          <p className="impact-label text-sm font-semibold">{t.impactLabel}</p>
           <ul className="text-sm space-y-1" style={{ color: "var(--text)" }}>
             {impact.map((i) => (
               <li key={i}>{i}</li>

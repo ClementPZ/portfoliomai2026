@@ -22,7 +22,6 @@ type UI = {
   stackTitle: string;
   workTitle: string;
   pastTitle: string;
-  impactLabel: string;
   recentTitle: string;
   recentSub: string;
   recoTitle: string;
@@ -43,7 +42,6 @@ export const ui: Record<Locale, UI> = {
     stackTitle: "My day-to-day stack",
     workTitle: "Recent experiences",
     pastTitle: "Earlier experience",
-    impactLabel: "Business impact",
     recentTitle: "Past 6 months side projects",
     recentSub:
       "Side projects in progress.",
@@ -63,7 +61,6 @@ export const ui: Record<Locale, UI> = {
     stackTitle: "Ma stack au quotidien",
     workTitle: "Expériences récentes",
     pastTitle: "Expériences précédentes",
-    impactLabel: "Impact business",
     recentTitle: "Side projects des 6 derniers mois",
     recentSub:
       "Des side projects en cours.",
@@ -83,7 +80,6 @@ export const ui: Record<Locale, UI> = {
     stackTitle: "Mi stack del día a día",
     workTitle: "Experiencias recientes",
     pastTitle: "Experiencias anteriores",
-    impactLabel: "Impacto de negocio",
     recentTitle: "Side projects de los últimos 6 meses",
     recentSub:
       "Side projects en marcha.",
