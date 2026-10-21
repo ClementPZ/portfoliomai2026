@@ -92,7 +92,7 @@ export function Hero() {
               width: 64,
               height: 64,
               background: "var(--accent-subtle)",
-              color: "var(--accent)",
+              color: "var(--accent-fg)",
             }}
           >
             CP

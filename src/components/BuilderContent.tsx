@@ -23,7 +23,7 @@ export function BuilderContent() {
         </div>
         <p
           className="text-sm font-semibold mb-4"
-          style={{ color: "var(--accent)" }}
+          style={{ color: "var(--accent-fg)" }}
         >
           {t.kicker}
         </p>
@@ -71,7 +71,7 @@ export function BuilderContent() {
         </section>
 
         <div className="mt-12">
-          <Link href="/nrc" className="hover:underline" style={{ color: "var(--accent)" }}>
+          <Link href="/nrc" className="hover:underline" style={{ color: "var(--accent-fg)" }}>
             {t.nrcCta} →
           </Link>
         </div>

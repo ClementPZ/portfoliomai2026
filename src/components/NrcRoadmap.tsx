@@ -18,7 +18,7 @@ export function NrcRoadmap() {
           <dl className="grid gap-x-8 gap-y-3 sm:grid-cols-[9rem_1fr]">
             {g.items.map((item) => (
               <div key={item.category} className="contents">
-                <dt className="text-sm font-semibold" style={{ color: "var(--accent)" }}>
+                <dt className="text-sm font-semibold" style={{ color: "var(--accent-fg)" }}>
                   {item.category}
                 </dt>
                 <dd className="text-base leading-snug m-0 mb-2 sm:mb-0">{item.title}</dd>

@@ -43,7 +43,7 @@ export function Stack() {
       className="max-w-6xl mx-auto px-6 py-12 sm:py-16"
     >
       <div className="mb-8">
-        <h2 className="font-display text-2xl sm:text-3xl font-bold">{t.stackTitle}</h2>
+        <h2 className="section-title-sm">{t.stackTitle}</h2>
       </div>
       {/* stack-egg-anchor : le callout est en position:absolute ancré à ce
           conteneur, il flotte donc par-dessus la suite de la page au lieu
@@ -53,14 +53,14 @@ export function Stack() {
           {stack.map((s) => {
             const inner = (
               <>
-                <span style={{ display: "inline-flex", color: "var(--accent)" }}>
+                <span style={{ display: "inline-flex" }}>
                   <StackIcon icon={s.icon} />
                 </span>
                 {s.label}
               </>
             );
             return fixed ? (
-              <span key={s.label} className="pill" data-fixed="true" style={{ gap: 8 }}>
+              <span key={s.label} className="pill" data-fixed="true">
                 {inner}
               </span>
             ) : (
@@ -68,7 +68,7 @@ export function Stack() {
                 key={s.label}
                 type="button"
                 className="pill"
-                style={{ gap: 8, cursor: "pointer" }}
+                style={{ cursor: "pointer" }}
                 onClick={() => setCalloutOpen(true)}
               >
                 {inner}

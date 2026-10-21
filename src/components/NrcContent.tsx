@@ -58,7 +58,7 @@ export function NrcContent() {
         {/* Hero */}
         <p
           className="text-sm font-semibold mb-4"
-          style={{ color: "var(--accent)" }}
+          style={{ color: "var(--accent-fg)" }}
         >
           {t.kicker}
         </p>
@@ -85,7 +85,7 @@ export function NrcContent() {
           <div className="grid gap-8 mt-12">
             {t.team.strategy.map((s, i) => (
               <div key={s.title} className="grid grid-cols-[3.5rem_1fr] items-baseline">
-                <span className="font-display text-3xl font-bold" style={{ color: "var(--accent)" }}>
+                <span className="font-display text-3xl font-bold" style={{ color: "var(--accent-fg)" }}>
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <div>
@@ -123,7 +123,7 @@ export function NrcContent() {
                 <div className="flex items-baseline gap-3 mb-2">
                   <span
                     className="font-display font-bold text-sm"
-                    style={{ color: "var(--accent)" }}
+                    style={{ color: "var(--accent-fg)" }}
                   >
                     {c.n}
                   </span>
@@ -198,7 +198,7 @@ export function NrcContent() {
                 )}
                 {c.more && (
                   <div className="mt-8 flex justify-end">
-                    <Link href="/nrc/huey" className="hover:underline" style={{ color: "var(--accent)" }}>
+                    <Link href="/nrc/huey" className="hover:underline" style={{ color: "var(--accent-fg)" }}>
                       {c.more.cta} →
                     </Link>
                   </div>
@@ -278,7 +278,7 @@ export function NrcContent() {
                 key={p}
                 className="flex gap-4 items-baseline py-2"
               >
-                <span className="font-bold shrink-0" style={{ color: "var(--accent)" }}>
+                <span className="font-bold shrink-0" style={{ color: "var(--accent-fg)" }}>
                   →
                 </span>
                 <p className="text-base" style={{ color: "var(--text-muted)" }}>

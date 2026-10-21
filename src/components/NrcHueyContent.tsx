@@ -13,7 +13,7 @@ import { useLocale } from "./LocaleProvider";
 // composants du site : tout passe par les variables des deux themes, les
 // schemas (marqueurs, drawer) sont du SVG et du CSS, sans image.
 
-const ACCENT = "var(--accent)";
+const ACCENT = "var(--accent-fg)";
 const INK = "var(--text)";
 const MUTED = { color: "var(--text-muted)" } as const;
 // Inclinaison des post-it, une par note, pour l'effet mur d'atelier.

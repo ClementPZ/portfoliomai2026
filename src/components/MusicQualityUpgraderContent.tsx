@@ -51,7 +51,7 @@ function Row({
 }) {
   return (
     <div className="grid grid-cols-[3.5rem_1fr] items-baseline">
-      <span className="font-display text-3xl font-bold" style={{ color: "var(--accent)" }}>
+      <span className="font-display text-3xl font-bold" style={{ color: "var(--accent-fg)" }}>
         {n}
       </span>
       <div>
@@ -169,7 +169,7 @@ export function MusicQualityUpgraderContent() {
           <div className="grid gap-6">
             {t.roadmap.items.map((r) => (
               <div key={r.title} className="grid grid-cols-[3.5rem_1fr] items-baseline">
-                <span className="font-display text-xl font-bold" style={{ color: "var(--accent)" }}>
+                <span className="font-display text-xl font-bold" style={{ color: "var(--accent-fg)" }}>
                   →
                 </span>
                 <div>

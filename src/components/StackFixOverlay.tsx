@@ -122,14 +122,14 @@ export function StackFixOverlay({
                 <div key={idx} className="py-[3px]">
                   <span
                     className="inline-block rounded px-2 py-0.5 text-[11px] font-semibold"
-                    style={{ background: "var(--accent-subtle)", color: "var(--accent)" }}
+                    style={{ background: "var(--accent-subtle)", color: "var(--accent-fg)" }}
                   >
                     {l.text}
                   </span>
                 </div>
               ) : (
                 <div key={idx} className="flex gap-2.5 py-[3px]">
-                  <span aria-hidden style={{ color: "var(--accent)", width: 12, flexShrink: 0 }}>
+                  <span aria-hidden style={{ color: "var(--accent-fg)", width: 12, flexShrink: 0 }}>
                     {MARK[l.kind]}
                   </span>
                   <span

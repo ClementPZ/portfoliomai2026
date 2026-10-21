@@ -148,7 +148,7 @@ export function NrcDesignSystemContent() {
         {/* Hero */}
         <p
           className="text-sm font-semibold mb-4"
-          style={{ color: "var(--accent)" }}
+          style={{ color: "var(--accent-fg)" }}
         >
           {t.kicker}
         </p>
@@ -166,7 +166,7 @@ export function NrcDesignSystemContent() {
             target="_blank"
             rel="noopener noreferrer"
             className="hover:underline"
-            style={{ color: "var(--accent)" }}
+            style={{ color: "var(--accent-fg)" }}
           >
             {t.sourceLabel}
           </a>

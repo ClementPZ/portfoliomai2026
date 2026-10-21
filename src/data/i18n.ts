@@ -31,6 +31,10 @@ type UI = {
   getTheApp: string;
   visualLabel: string;
   readMore: string;
+  themeLabel: string;
+  themeLight: string;
+  themeDark: string;
+  themeAubergine: string;
 };
 
 export const ui: Record<Locale, UI> = {
@@ -49,6 +53,10 @@ export const ui: Record<Locale, UI> = {
     getTheApp: "Get the app",
     visualLabel: "Visual to come",
     readMore: "Read the rest",
+    themeLabel: "Theme",
+    themeLight: "Light",
+    themeDark: "Dark",
+    themeAubergine: "Aubergine",
   },
   fr: {
     getInTouch: "Me contacter",
@@ -65,6 +73,10 @@ export const ui: Record<Locale, UI> = {
     getTheApp: "Télécharger l'app",
     visualLabel: "Visuel à venir",
     readMore: "Lire la suite",
+    themeLabel: "Thème",
+    themeLight: "Clair",
+    themeDark: "Sombre",
+    themeAubergine: "Aubergine",
   },
   es: {
     getInTouch: "Contactarme",
@@ -81,6 +93,10 @@ export const ui: Record<Locale, UI> = {
     getTheApp: "Descargar la app",
     visualLabel: "Visual pendiente",
     readMore: "Leer el resto",
+    themeLabel: "Tema",
+    themeLight: "Claro",
+    themeDark: "Oscuro",
+    themeAubergine: "Aubergine",
   },
 };
 

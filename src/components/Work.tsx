@@ -13,7 +13,7 @@ function Quote({ r }: { r: Reco }) {
       <span
         aria-hidden
         className="font-display font-bold leading-none mb-1 mt-1.5"
-        style={{ fontSize: "2.75rem", color: "var(--accent)" }}
+        style={{ fontSize: "2.75rem", color: "var(--accent-fg)" }}
       >
         &ldquo;
       </span>
@@ -28,7 +28,7 @@ function Quote({ r }: { r: Reco }) {
           target="_blank"
           rel="noopener noreferrer"
           className="relative z-20 hover:underline"
-          style={{ color: "var(--accent)" }}
+          style={{ color: "var(--accent-fg)" }}
         >
           LinkedIn ↗
         </a>
@@ -71,7 +71,7 @@ function ExperienceText({
           {w.period}
         </span>
       </header>
-      <p className="text-sm font-medium mb-1" style={{ color: "var(--accent)" }}>
+      <p className="text-sm font-medium mb-1" style={{ color: "var(--accent-fg)" }}>
         {lx?.role}
       </p>
       <p className="text-xs mb-4" style={{ color: "var(--text-muted)" }}>
@@ -90,7 +90,7 @@ function ExperienceText({
 
       {!compact && impact && impact.length > 0 && (
         <div className="mb-4">
-          <p className="text-sm mb-1.5 font-semibold" style={{ color: "var(--accent)" }}>
+          <p className="text-sm mb-1.5 font-semibold" style={{ color: "var(--accent-fg)" }}>
             {t.impactLabel}
           </p>
           <ul className="text-sm space-y-1" style={{ color: "var(--text)" }}>

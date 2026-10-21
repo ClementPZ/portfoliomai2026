@@ -33,7 +33,7 @@ export function EpisourceContent() {
           </span>
         </div>
 
-        <p className="text-sm font-semibold mb-4" style={{ color: "var(--accent)" }}>
+        <p className="text-sm font-semibold mb-4" style={{ color: "var(--accent-fg)" }}>
           {t.kicker}
         </p>
         <h1 className="font-display font-extrabold text-4xl sm:text-5xl leading-tight mb-4">
@@ -56,7 +56,7 @@ export function EpisourceContent() {
           <div className="grid gap-8">
             {bullets.map((body, i) => (
               <div key={t.sectionTitles[i]} className="grid grid-cols-[3.5rem_1fr] items-baseline">
-                <span className="font-display text-3xl font-bold" style={{ color: "var(--accent)" }}>
+                <span className="font-display text-3xl font-bold" style={{ color: "var(--accent-fg)" }}>
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <div>
