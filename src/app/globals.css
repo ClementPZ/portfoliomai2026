@@ -1374,15 +1374,143 @@ h1.font-display {
   font-size: 0.75rem;
 }
 
-/* Titres de page des études de cas (light, dark) : la taille de la maquette.
-   /nrc est la page de référence, à 104 px au plus, les autres un cran sous.
-   Aubergine garde les tailles Tailwind posées sur chaque h1. */
+/* Titres de page des études de cas (light, dark). La maquette va à 104 px sur
+   1120 px de large, les pages étant plus étroites ici (colonne de texte) on
+   plafonne à 80 px, /nrc en tête, les autres un cran sous. Aubergine garde les
+   tailles Tailwind posées sur chaque h1. */
 [data-theme="light"] .page-title-xl,
 [data-theme="dark"] .page-title-xl {
-  font-size: clamp(52px, 8vw, 104px);
-  max-width: 14ch;
+  font-size: clamp(48px, 6vw, 80px);
 }
 [data-theme="light"] .page-title,
 [data-theme="dark"] .page-title {
-  font-size: clamp(44px, 6.5vw, 88px);
+  font-size: clamp(40px, 5vw, 64px);
+}
+
+/* Pastilles numérotées des études de cas : 40 px acide à l'encre sur light et
+   dark (28 px pour les étapes d'un écran), le chiffre ou la lettre en couleur
+   d'accent sans pastille sur aubergine. */
+.num-chip {
+  font-family: var(--font-h3);
+  font-weight: 700;
+  font-size: 1.875rem;
+  color: var(--accent-fg);
+}
+.num-chip-arrow {
+  font-size: 1.25rem;
+}
+.case-letter {
+  font-family: var(--font-h3);
+  font-weight: 700;
+  font-size: 0.875rem;
+  color: var(--accent-fg);
+}
+.case-title {
+  font-family: var(--font-h3);
+  font-weight: 700;
+  letter-spacing: var(--h3-tracking);
+  font-size: 1.125rem;
+}
+.step-chip {
+  font-family: var(--font-h3);
+  font-weight: 700;
+  font-size: 0.875rem;
+  color: var(--accent-fg);
+}
+[data-theme="light"] .num-chip,
+[data-theme="dark"] .num-chip,
+[data-theme="light"] .case-letter,
+[data-theme="dark"] .case-letter,
+[data-theme="light"] .step-chip,
+[data-theme="dark"] .step-chip {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-size: 15px;
+  line-height: 1;
+  justify-self: start;
+  flex: none;
+}
+[data-theme="light"] .num-chip-arrow,
+[data-theme="dark"] .num-chip-arrow {
+  font-size: 18px;
+}
+[data-theme="light"] .case-letter,
+[data-theme="dark"] .case-letter {
+  font-size: 16px;
+}
+[data-theme="light"] .step-chip,
+[data-theme="dark"] .step-chip {
+  width: 28px;
+  height: 28px;
+  font-size: 13px;
+}
+[data-theme="light"] .case-title,
+[data-theme="dark"] .case-title {
+  font-size: clamp(24px, 3vw, 32px);
+  line-height: 1.1;
+}
+[data-theme="light"] .num-row,
+[data-theme="dark"] .num-row,
+[data-theme="light"] .case-head,
+[data-theme="dark"] .case-head {
+  align-items: center;
+}
+[data-theme="light"] .num-row,
+[data-theme="dark"] .num-row {
+  align-items: start;
+}
+
+/* "Delivered in two years" (/nrc) : sur light et dark une carte encre, titre
+   de 32 px et lignes séparées d'un filet, comme la maquette. Aubergine garde la
+   liste à plat d'avant. La carte redéfinit les variables comme .card-featured. */
+.roadmap-title {
+  font-family: var(--font-h3);
+  font-weight: 700;
+  letter-spacing: var(--h3-tracking);
+  font-size: 1.125rem;
+  margin-bottom: 1rem;
+}
+[data-theme="light"] .roadmap-card,
+[data-theme="dark"] .roadmap-card {
+  --text: var(--card-feature-text);
+  --text-muted: var(--card-feature-muted);
+  --accent-fg: var(--card-feature-text);
+  --border: color-mix(in oklab, var(--card-feature-text) 16%, transparent);
+  background: var(--card-feature);
+  color: var(--card-feature-text);
+  border-radius: var(--radius-card);
+  padding: clamp(24px, 4vw, 40px);
+}
+[data-theme="light"] .roadmap-title,
+[data-theme="dark"] .roadmap-title {
+  font-size: 32px;
+  line-height: 1.05;
+  margin-bottom: 1.5rem;
+}
+[data-theme="light"] .roadmap-list,
+[data-theme="dark"] .roadmap-list {
+  row-gap: 0;
+}
+[data-theme="light"] .roadmap-cell,
+[data-theme="dark"] .roadmap-cell {
+  border-top: 1px solid var(--border);
+  padding: 14px 0;
+  margin: 0;
+  font-size: 16px;
+}
+[data-theme="light"] dd.roadmap-cell,
+[data-theme="dark"] dd.roadmap-cell {
+  color: var(--text-muted);
+}
+@media (max-width: 639px) {
+  [data-theme="light"] dd.roadmap-cell,
+  [data-theme="dark"] dd.roadmap-cell {
+    border-top: 0;
+    padding-top: 0;
+  }
 }

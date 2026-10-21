@@ -55,8 +55,8 @@ export function EpisourceContent() {
         <section className="pt-14">
           <div className="grid gap-8">
             {bullets.map((body, i) => (
-              <div key={t.sectionTitles[i]} className="grid grid-cols-[3.5rem_1fr] items-baseline">
-                <span className="font-display text-3xl font-bold" style={{ color: "var(--accent-fg)" }}>
+              <div key={t.sectionTitles[i]} className="num-row grid grid-cols-[3.5rem_1fr] items-baseline">
+                <span className="num-chip">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <div>

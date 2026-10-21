@@ -84,8 +84,8 @@ export function NrcContent() {
 
           <div className="grid gap-8 mt-12">
             {t.team.strategy.map((s, i) => (
-              <div key={s.title} className="grid grid-cols-[3.5rem_1fr] items-baseline">
-                <span className="font-display text-3xl font-bold" style={{ color: "var(--accent-fg)" }}>
+              <div key={s.title} className="num-row grid grid-cols-[3.5rem_1fr] items-baseline">
+                <span className="num-chip">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <div>
@@ -120,14 +120,9 @@ export function NrcContent() {
           <div className="grid gap-16">
             {t.cases.items.map((c) => (
               <article key={c.n}>
-                <div className="flex items-baseline gap-3 mb-2">
-                  <span
-                    className="font-display font-bold text-sm"
-                    style={{ color: "var(--accent-fg)" }}
-                  >
-                    {c.n}
-                  </span>
-                  <h3 className="font-display text-lg font-bold">{c.name}</h3>
+                <div className="case-head flex items-baseline gap-3 mb-2">
+                  <span className="case-letter">{c.n}</span>
+                  <h3 className="case-title">{c.name}</h3>
                 </div>
                 {c.n === "a" && (
                   <div className="mt-6 mb-8">

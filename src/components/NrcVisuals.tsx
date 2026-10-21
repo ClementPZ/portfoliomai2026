@@ -246,7 +246,7 @@ export function ScreenStep({
       <div className="flex items-center justify-between gap-3 mb-3">
         <div className="flex items-baseline gap-3">
           {index !== undefined && (
-            <span className="font-display font-bold text-sm" style={{ color: "var(--accent-fg)" }}>
+            <span className="step-chip">
               {String(index + 1).padStart(2, "0")}
             </span>
           )}
