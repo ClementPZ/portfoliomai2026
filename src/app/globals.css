@@ -13,6 +13,9 @@
                      papier : l'acide échoue au contraste.
    --accent-fg     : la couleur du texte d'accent (rôles, liens, chiffres).
                      Encre sur light, acide sur dark, mauve sur aubergine.
+   --accent-label  : l'accent qui doit se VOIR sur le fond, pour les étiquettes de
+                     schéma, les traits et les contours. Ultraviolet sur light,
+                     acide sur dark, mauve sur aubergine.
    --mark          : surlignage derrière un lien (acide sur light seulement).
    --font-*        : une police par rôle (corps, H1, H2, H3), par thème.
    ============================================================================ */
@@ -30,6 +33,7 @@
   --accent: #d7ff37;
   --accent-text: #121212;
   --accent-fg: #121212;
+  --accent-label: #5b2eff; /* ultraviolet : l'acide ne se lit pas sur le papier */
   --accent-subtle: rgba(18, 18, 18, 0.06);
   --mark: linear-gradient(transparent 58%, #d7ff37 58%);
   --role: #121212;
@@ -87,6 +91,7 @@
   --accent: #d7ff37;
   --accent-text: #121212;
   --accent-fg: #d7ff37;
+  --accent-label: #d7ff37;
   --accent-subtle: rgba(251, 250, 247, 0.07);
   --mark: none;
   --role: #fbfaf7;
@@ -122,6 +127,7 @@
   --accent: #c2a0cb; /* mauve doux dérivé du brand, moins saturé sur dark */
   --accent-text: #14060f;
   --accent-fg: #c2a0cb;
+  --accent-label: #c2a0cb;
   --accent-subtle: rgba(245, 239, 246, 0.07);
   --mark: none;
   --role: #c2a0cb;
@@ -313,7 +319,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--accent-label);
   display: inline-block;
   flex-shrink: 0;
   animation: pulse-dot 1.4s ease-in-out infinite;
@@ -756,7 +762,7 @@ h1.font-display {
 
 /* Captures de /nrc et de la home : la visionneuse est un <dialog> natif. */
 .nrc-slider-handle:focus-visible .nrc-slider-knob {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-label);
   outline-offset: 2px;
 }
 .nrc-lightbox {
@@ -1340,6 +1346,13 @@ h1.font-display {
   color: var(--bc-text);
   border-radius: 16px;
   box-shadow: var(--shadow);
+  /* Même marges que la carte SpotA : 48 px en haut et en bas, 40 px sur les côtés. */
+  padding: 48px 40px;
+}
+@media (max-width: 639px) {
+  .builder-card {
+    padding: 32px 24px;
+  }
 }
 [data-theme="light"] .builder-card,
 [data-theme="dark"] .builder-card {

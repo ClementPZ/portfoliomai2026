@@ -25,7 +25,7 @@ function BuilderFeature() {
 
   return (
     <div
-      className="builder-card relative overflow-hidden grid md:grid-cols-2 gap-8 p-8 sm:p-10"
+      className="builder-card relative overflow-hidden grid md:grid-cols-2 gap-8"
       style={{ "--builder-a": accent, "--builder-b": accent2 } as React.CSSProperties}
     >
       {/* Carte entière cliquable (lien étiré), seul retour au survol : le
@@ -36,23 +36,23 @@ function BuilderFeature() {
         className="absolute inset-0 z-10 rounded-[inherit]"
       />
 
-      {/* Texte */}
-      <div className="flex flex-col justify-center">
-        <h3 className="card-title builder-title">{t.title}</h3>
-        <p className="text-sm font-medium mt-1" style={{ color: "var(--bc-sub)" }}>
-          {t.tagline}
-        </p>
-        <p className="text-base leading-relaxed mt-5" style={{ color: "var(--bc-body)" }}>
+      {/* Texte : titre en haut, paragraphe centré dans l'espace restant, les
+          deux CTA en bas, comme la carte SpotA de la maquette. Les CTA passent
+          au-dessus du lien étiré (z-20). */}
+      <div className="flex flex-col gap-8">
+        <div>
+          <h3 className="card-title builder-title">{t.title}</h3>
+          <p className="text-sm font-medium mt-1" style={{ color: "var(--bc-sub)" }}>
+            {t.tagline}
+          </p>
+        </div>
+        <p
+          className="text-base leading-relaxed my-auto max-w-[46ch]"
+          style={{ color: "var(--bc-body)" }}
+        >
           {t.blurb}
         </p>
-      </div>
-
-      {/* Démo : moitié droite sur desktop, empilée en dessous sur mobile. Les
-          2 CTA sont sous le terminal, alignés à droite, "Voir le détail" à
-          gauche de "Lancer la démo". */}
-      <div className="flex flex-col justify-center gap-5">
-        <BuilderDemo trigger={demoTrigger} />
-        <div className="relative z-20 flex flex-wrap items-center justify-end gap-3">
+        <div className="relative z-20 flex flex-wrap items-center gap-3">
           <Link
             href="/builder"
             className="inline-flex shrink-0 items-center gap-2 px-5 py-3 rounded-full text-sm font-semibold"
@@ -70,6 +70,11 @@ function BuilderFeature() {
             {t.ctaPrimary}
           </button>
         </div>
+      </div>
+
+      {/* Démo : moitié droite sur desktop, empilée en dessous sur mobile. */}
+      <div className="flex flex-col justify-center">
+        <BuilderDemo trigger={demoTrigger} />
       </div>
     </div>
   );

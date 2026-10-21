@@ -253,7 +253,7 @@ export function NrcDesignSystemContent() {
                       width: s.value,
                       maxWidth: "100%",
                       borderRadius: 2,
-                      background: "var(--accent)",
+                      background: "var(--accent-label)",
                     }}
                   />
                 </div>
@@ -278,7 +278,7 @@ export function NrcDesignSystemContent() {
                     height: 56,
                     borderRadius: r.value,
                     background: "var(--accent-subtle)",
-                    border: "2px solid var(--accent)",
+                    border: "2px solid var(--accent-label)",
                   }}
                 />
                 <p className="text-sm font-semibold mt-3">{r.name}</p>

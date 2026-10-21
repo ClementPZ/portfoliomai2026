@@ -31,7 +31,7 @@ export function MakingOfFlow() {
       <style>{`
         .mf-t{fill:var(--text);}
         .mf-m{fill:var(--text-muted);}
-        .mf-a{fill:var(--accent);}
+        .mf-a{fill:var(--accent-label);}
         .mf-node{fill:var(--bg-raised);stroke:var(--border-strong);stroke-width:1;}
         .mf-spine{stroke:var(--border-strong);stroke-width:1;fill:none;}
         .mf-dot{stroke:var(--border-strong);stroke-width:1;stroke-dasharray:2 4;fill:none;}

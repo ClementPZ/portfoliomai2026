@@ -27,7 +27,7 @@ export function BuilderDiagram() {
       <style>{`
         .bd-t{fill:var(--text);}
         .bd-m{fill:var(--text-muted);}
-        .bd-a{fill:var(--accent);}
+        .bd-a{fill:var(--accent-label);}
         .bd-node{fill:var(--bg-raised);stroke:var(--border-strong);stroke-width:1;}
         .bd-soft{fill:var(--bg-raised);stroke:var(--border-strong);stroke-width:1;}
         .bd-spine{stroke:var(--border-strong);stroke-width:1;fill:none;}
