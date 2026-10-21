@@ -1199,7 +1199,7 @@ h1.font-display {
   display: inline;
   margin: -0.5rem -0.35rem;
   padding: 0.5rem 0.35rem;
-  color: var(--accent);
+  color: var(--accent-fg);
   font: inherit;
   font-size: 1.25em;
   cursor: pointer;
@@ -1219,4 +1219,157 @@ h1.font-display {
   .hero-more-desk {
     display: inline;
   }
+}
+
+/* ============================================================================
+   CITATIONS, IMPACT, VISUELS DE CARTE — light et dark d'abord, aubergine garde
+   le rendu d'avant dans ses propres règles.
+   ============================================================================ */
+
+/* Citation : pastille acide de 40 px à gauche du texte (light, dark). */
+.quote {
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  padding: 0 8px;
+}
+.quote-mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-family: var(--font-h2);
+  font-size: 34px;
+  line-height: 1;
+  padding-top: 12px;
+  box-sizing: border-box;
+}
+/* Aubergine : le grand guillemet mauve, au-dessus du texte. */
+[data-theme="aubergine"] .quote {
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+}
+[data-theme="aubergine"] .quote-mark {
+  display: block;
+  width: auto;
+  height: auto;
+  background: none;
+  color: var(--accent-fg);
+  font-family: var(--font-h3);
+  font-weight: 700;
+  font-size: 2.75rem;
+  line-height: 1;
+  padding: 0;
+  margin: 0.375rem 0 0.25rem;
+}
+
+/* "Business impact" : une pastille acide suivie du chiffre (light, dark),
+   le libellé en mauve au-dessus de la liste (aubergine). */
+.impact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.impact-label {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+[data-theme="aubergine"] .impact {
+  display: block;
+}
+[data-theme="aubergine"] .impact-label {
+  background: none;
+  color: var(--accent-fg);
+  border-radius: 0;
+  padding: 0;
+  font-size: 0.875rem;
+  margin-bottom: 0.375rem;
+}
+
+/* Capture dans une carte d'expérience : sans cadre sur light et dark, avec
+   le liseré et l'ombre d'avant sur aubergine. */
+.card-shot {
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow);
+}
+[data-theme="light"] .card-shot,
+[data-theme="dark"] .card-shot {
+  border: 0;
+  box-shadow: none;
+}
+
+/* Carte Builder. Aubergine : le gradient aux couleurs du projet, texte blanc.
+   Light et dark : panneau teinté, texte du thème, terminal sombre. Les
+   variables --bc-* sont lues par les enfants (titre, boutons, terminal). */
+.builder-card {
+  --bc-text: #ffffff;
+  --bc-sub: rgba(255, 255, 255, 0.85);
+  --bc-body: rgba(255, 255, 255, 0.78);
+  --bc-line: rgba(255, 255, 255, 0.5);
+  --bc-btn-bg: #ffffff;
+  --bc-btn-fg: var(--builder-b);
+  --bc-term: rgba(10, 6, 14, 0.55);
+  background: linear-gradient(150deg, var(--builder-a) 0%, var(--builder-b) 100%);
+  color: var(--bc-text);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+[data-theme="light"] .builder-card,
+[data-theme="dark"] .builder-card {
+  --bc-text: var(--text);
+  --bc-sub: var(--text);
+  --bc-body: var(--text-muted);
+  --bc-line: var(--text);
+  --bc-btn-bg: var(--text);
+  --bc-btn-fg: var(--bg);
+  --bc-term: #121212;
+  background: var(--bg-elev);
+  border-radius: var(--radius-card);
+  box-shadow: none;
+}
+[data-theme="aubergine"] .builder-title {
+  font-size: clamp(1.875rem, 1.45rem + 1.5vw, 2.25rem);
+  line-height: 1.2;
+}
+
+/* Pied de page : bandeau encre (light) ou acide (dark) de la maquette, avec le
+   grand titre. Aubergine : le pied discret d'avant, panneau et filet. */
+.site-footer {
+  background: var(--foot-bg);
+  color: var(--foot-text);
+}
+.footer-title {
+  font-family: var(--font-h1);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  font-size: clamp(32px, 4vw, 48px);
+}
+.footer-meta {
+  font-size: 15px;
+}
+[data-theme="aubergine"] .site-footer {
+  border-top: 1px solid var(--border);
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+[data-theme="aubergine"] .footer-title {
+  font-family: var(--font-body);
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.5;
+  font-size: 0.875rem;
+}
+[data-theme="aubergine"] .footer-meta {
+  font-size: 0.75rem;
 }

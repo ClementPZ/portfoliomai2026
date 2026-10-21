@@ -101,6 +101,13 @@ export function SpotaFeature() {
           font-size: 12px; color: var(--spota-text-2);
         }
         .spota-feature .spota-btn { pointer-events: auto; }
+        /* Sur la home le CTA est secondaire, un contour blanc : son lime ne
+           dispute plus la vedette au bouton acide du hero (décidé le 19 oct). */
+        .spota-feature .spota-btn {
+          height: auto; padding: 11px 22px; border-radius: 999px; font-size: 15px;
+          background: transparent; color: #ffffff; border: 1px solid rgba(255,255,255,0.7);
+        }
+        .spota-feature .spota-btn:hover { background: rgba(255,255,255,0.1); filter: none; }
         .spota-feature .spota-fine-print { font-size: 12.5px; color: var(--spota-text-2); }
         .spota-feature-stage { display: flex; align-items: center; justify-content: center; padding: 12px; }
         .spota-feature .spota-phone { width: min(272px, 66vw); }

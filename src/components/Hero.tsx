@@ -68,11 +68,11 @@ export function Hero() {
           <a
             id="cta-getintouch"
             href={`mailto:${profile.email}`}
-            className="btn-ghost"
+            className="btn-ghost hero-btn hero-btn-primary"
           >
             {t.getInTouch}
           </a>
-          <Link href="/making-of" className="btn-ghost">
+          <Link href="/making-of" className="btn-ghost hero-btn">
             {t.makingOfWidget}
           </Link>
         </div>

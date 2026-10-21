@@ -121,7 +121,7 @@ export function BuilderDemo({ trigger }: { trigger: number }) {
       ref={rootRef}
       className="w-full rounded-xl overflow-hidden font-mono text-[13px] leading-relaxed"
       style={{
-        background: "rgba(10,6,14,0.55)",
+        background: "var(--bc-term, rgba(10,6,14,0.55))",
         border: "1px solid rgba(255,255,255,0.16)",
         boxShadow: "0 12px 30px rgba(0,0,0,0.25)",
       }}
