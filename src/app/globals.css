@@ -70,7 +70,7 @@
   --h3-weight: 700;
   --h3-tracking: -0.03em;
   --h3-size: 27px;
-  --hero-title-em: 6.55; /* "Management" en Space Grotesk 700, voir .hero-block */
+  --hero-title-em: 6.02; /* "Management" fait 5.99 em en Space Grotesk 700, mesuré à 112 px */
   color-scheme: light;
 }
 
@@ -1372,4 +1372,17 @@ h1.font-display {
 }
 [data-theme="aubergine"] .footer-meta {
   font-size: 0.75rem;
+}
+
+/* Titres de page des études de cas (light, dark) : la taille de la maquette.
+   /nrc est la page de référence, à 104 px au plus, les autres un cran sous.
+   Aubergine garde les tailles Tailwind posées sur chaque h1. */
+[data-theme="light"] .page-title-xl,
+[data-theme="dark"] .page-title-xl {
+  font-size: clamp(52px, 8vw, 104px);
+  max-width: 14ch;
+}
+[data-theme="light"] .page-title,
+[data-theme="dark"] .page-title {
+  font-size: clamp(44px, 6.5vw, 88px);
 }

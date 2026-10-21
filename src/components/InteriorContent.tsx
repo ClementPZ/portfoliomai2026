@@ -64,7 +64,7 @@ export function InteriorContent() {
         >
           {t.kicker}
         </p>
-        <h1 className="font-display font-extrabold text-4xl sm:text-6xl leading-tight mb-6">
+        <h1 className="font-display page-title font-extrabold text-4xl sm:text-6xl leading-tight mb-6">
           {t.title}
         </h1>
         <p

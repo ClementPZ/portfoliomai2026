@@ -29,7 +29,7 @@ const TEASER_PREVIEWS = [
 function SectionTitle({ title, sub }: { title: string; sub?: string }) {
   return (
     <>
-      <h2 className={`font-display text-2xl font-bold ${sub ? "mb-2" : "mb-7"}`}>{title}</h2>
+      <h2 className={`section-title ${sub ? "mb-2" : "mb-7"}`}>{title}</h2>
       {sub && (
         <p className="text-sm max-w-xl mb-7" style={{ color: "var(--text-muted)" }}>
           {sub}
@@ -62,7 +62,7 @@ export function NrcContent() {
         >
           {t.kicker}
         </p>
-        <h1 className="font-display font-extrabold text-4xl sm:text-5xl leading-tight mb-4">
+        <h1 className="font-display page-title-xl font-extrabold text-4xl sm:text-5xl leading-tight mb-4">
           {t.title}
         </h1>
         <p className="text-lg leading-relaxed max-w-2xl" style={{ color: "var(--text-muted)" }}>
