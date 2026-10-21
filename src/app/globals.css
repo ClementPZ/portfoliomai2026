@@ -1544,3 +1544,19 @@ h1.font-display {
     padding-top: 0;
   }
 }
+
+/* CTA de carte, un seul gabarit pour Builder, SpotA et Days : pastille de
+   14 px / 600, 12 px de haut et 20 px de large de marge. Seules les couleurs
+   changent d'une carte à l'autre, et l'alignement : chaque carte garde le sien. */
+.cta {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}

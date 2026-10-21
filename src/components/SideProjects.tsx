@@ -55,7 +55,7 @@ function BuilderFeature() {
         <div className="relative z-20 flex flex-wrap items-center gap-3">
           <Link
             href="/builder"
-            className="inline-flex shrink-0 items-center gap-2 px-5 py-3 rounded-full text-sm font-semibold"
+            className="cta"
             style={{ border: "1px solid var(--bc-line)", color: "var(--bc-text)" }}
           >
             {t.ctaSecondary}
@@ -64,7 +64,7 @@ function BuilderFeature() {
           <button
             type="button"
             onClick={() => setDemoTrigger((n) => n + 1)}
-            className="inline-flex shrink-0 items-center px-5 py-3 rounded-full text-sm font-semibold"
+            className="cta"
             style={{ background: "var(--bc-btn-bg)", color: "var(--bc-btn-fg)" }}
           >
             {t.ctaPrimary}
@@ -177,7 +177,7 @@ function ProjectCard({ p, wide = false }: { p: RecentProject; wide?: boolean }) 
               href={p.appStore}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-ghost relative z-20 shrink-0 whitespace-nowrap"
+              className="btn-ghost cta relative z-20"
             >
               {t.getTheApp}
             </a>

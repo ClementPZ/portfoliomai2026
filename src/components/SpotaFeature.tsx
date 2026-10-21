@@ -94,7 +94,7 @@ export function SpotaFeature() {
         }
         .spota-card-link { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
         .spota-feature-copy, .spota-feature-stage, .spota-feature-ctas { position: relative; z-index: 2; pointer-events: none; }
-        .spota-feature-ctas { grid-column: 1 / -1; display: flex; align-items: center; justify-content: flex-end; gap: 16px; flex-wrap: wrap; }
+        .spota-feature-ctas { grid-column: 1 / -1; display: flex; align-items: center; justify-content: flex-start; gap: 16px; flex-wrap: wrap; }
         .spota-status {
           position: absolute; top: 24px; right: 28px; z-index: 2; pointer-events: none;
           display: inline-flex; align-items: center; gap: 6px;
@@ -102,9 +102,13 @@ export function SpotaFeature() {
         }
         .spota-feature .spota-btn { pointer-events: auto; }
         /* Sur la home le CTA est secondaire, un contour blanc : son lime ne
-           dispute plus la vedette au bouton acide du hero (décidé le 19 oct). */
+           dispute plus la vedette au bouton acide du hero (décidé le 19 oct).
+           Même gabarit que les CTA des autres cartes (.cta dans globals.css),
+           en minuscules et dans la police du site. */
         .spota-feature .spota-btn {
-          height: auto; padding: 11px 22px; border-radius: 999px; font-size: 15px;
+          height: auto; padding: 12px 20px; border-radius: 999px;
+          font-family: var(--font-body); font-size: 0.875rem; font-weight: 600;
+          letter-spacing: 0; text-transform: none; line-height: 1.5;
           background: transparent; color: #ffffff; border: 1px solid rgba(255,255,255,0.7);
         }
         .spota-feature .spota-btn:hover { background: rgba(255,255,255,0.1); filter: none; }
