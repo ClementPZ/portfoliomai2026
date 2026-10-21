@@ -31,7 +31,7 @@ function Section({
   children?: ReactNode;
 }) {
   return (
-    <section className="pt-14">
+    <section className="pt-20">
       <p className="font-display font-bold text-sm mb-1" style={{ color: ACCENT }}>
         {n}
       </p>

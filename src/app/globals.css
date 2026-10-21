@@ -66,13 +66,13 @@
   --h1-lh: 1;
   --h2-weight: 400;
   --h2-tracking: -0.025em;
-  --h2-size: clamp(40px, 5.5vw, 64px);
-  --h2-size-sm: clamp(32px, 4vw, 44px);
+  --h2-size: clamp(30px, 3.8vw, 44px);
+  --h2-size-sm: clamp(24px, 2.8vw, 32px);
   --h2-lh: 1.02;
   --h3-weight: 600;
   --h3-tracking: -0.03em;
-  --h3-size: 24px;
-  --section-gap: 72px; /* sous un titre de section, 32 px + 40 px */
+  --h3-size: 22px;
+  --section-gap: 64px; /* sous un titre de section, avant ses cartes */
   --hero-title-em: 6.02; /* "Management" fait 5.99 em en Space Grotesk 700, mesuré à 112 px */
   color-scheme: light;
 }
@@ -1208,12 +1208,12 @@ h1.font-display {
    largeur du bloc suit la même taille, en em, donc l'intro reste sous lui. */
 [data-theme="light"] .hero-block,
 [data-theme="dark"] .hero-block {
-  --hero-fs: clamp(2.5rem, 13vw, 4.5rem);
+  --hero-fs: clamp(2.25rem, 10vw, 3.5rem);
 }
 @media (min-width: 640px) {
   [data-theme="light"] .hero-block,
   [data-theme="dark"] .hero-block {
-    --hero-fs: clamp(4.5rem, 9vw, 7rem);
+    --hero-fs: clamp(3.25rem, 6vw, 5rem);
   }
 }
 
@@ -1377,7 +1377,7 @@ h1.font-display {
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.05;
-  font-size: clamp(32px, 4vw, 48px);
+  font-size: clamp(24px, 3vw, 34px);
 }
 .footer-meta {
   font-size: 15px;
@@ -1403,12 +1403,11 @@ h1.font-display {
    plafonne à 80 px, /nrc en tête, les autres un cran sous. Aubergine garde les
    tailles Tailwind posées sur chaque h1. */
 [data-theme="light"] .page-title-xl,
-[data-theme="dark"] .page-title-xl {
-  font-size: clamp(48px, 6vw, 80px);
-}
+[data-theme="dark"] .page-title-xl,
 [data-theme="light"] .page-title,
 [data-theme="dark"] .page-title {
-  font-size: clamp(40px, 5vw, 64px);
+  font-size: clamp(34px, 4.6vw, 56px);
+  margin-bottom: 1.5rem;
 }
 
 /* Pastilles numérotées des études de cas : 40 px acide à l'encre sur light et
@@ -1465,7 +1464,9 @@ h1.font-display {
 }
 [data-theme="light"] .case-letter,
 [data-theme="dark"] .case-letter {
-  font-size: 16px;
+  width: 32px;
+  height: 32px;
+  font-size: 14px;
 }
 [data-theme="light"] .step-chip,
 [data-theme="dark"] .step-chip {
@@ -1475,8 +1476,8 @@ h1.font-display {
 }
 [data-theme="light"] .case-title,
 [data-theme="dark"] .case-title {
-  font-size: clamp(24px, 3vw, 32px);
-  line-height: 1.1;
+  font-size: clamp(21px, 2.2vw, 26px);
+  line-height: 1.15;
 }
 [data-theme="light"] .num-row,
 [data-theme="dark"] .num-row,
@@ -1512,8 +1513,8 @@ h1.font-display {
 }
 [data-theme="light"] .roadmap-title,
 [data-theme="dark"] .roadmap-title {
-  font-size: 32px;
-  line-height: 1.05;
+  font-size: 26px;
+  line-height: 1.1;
   margin-bottom: 1.5rem;
 }
 [data-theme="light"] .roadmap-list,

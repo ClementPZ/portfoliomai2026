@@ -51,8 +51,8 @@ export function EpisourceContent() {
           {visualsNotice[locale]}
         </p>
 
-        <hr className="section-rule mt-14" />
-        <section className="pt-14">
+        <hr className="section-rule mt-20" />
+        <section className="pt-20">
           <div className="grid gap-8">
             {bullets.map((body, i) => (
               <div key={t.sectionTitles[i]} className="num-row grid grid-cols-[3.5rem_1fr] items-baseline">
@@ -70,7 +70,7 @@ export function EpisourceContent() {
           </div>
         </section>
 
-        <hr className="section-rule mt-14" />
+        <hr className="section-rule mt-20" />
         <section id="click-to-code" className="pt-14 scroll-mt-20">
           <h2 className="section-title mb-2">{t.useCase.title}</h2>
           <p className="text-sm max-w-xl mb-7" style={{ color: "var(--text-muted)" }}>

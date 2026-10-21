@@ -172,7 +172,7 @@ export function NrcDesignSystemContent() {
         </p>
 
         {/* Couleur */}
-        <section className="pt-14">
+        <section className="pt-20">
           <SectionTitle title={t.color.title} sub={t.color.sub} />
           <div className="grid gap-8">
             {hues.map(({ hue, colors }) => (
@@ -194,7 +194,7 @@ export function NrcDesignSystemContent() {
         </section>
 
         {/* Typographie */}
-        <section className="pt-14">
+        <section className="pt-20">
           <SectionTitle title={t.type.title} sub={t.type.sub} />
           <div className="grid gap-8">
             {flowbite.type.map((g) => (
@@ -231,7 +231,7 @@ export function NrcDesignSystemContent() {
         </section>
 
         {/* Espacements */}
-        <section className="pt-14">
+        <section className="pt-20">
           <SectionTitle title={t.spacing.title} sub={t.spacing.sub} />
           <div className="grid gap-5">
             {flowbite.spacing.map((s) => (
@@ -265,7 +265,7 @@ export function NrcDesignSystemContent() {
         </section>
 
         {/* Arrondis */}
-        <section className="pt-14">
+        <section className="pt-20">
           <SectionTitle title={t.radius.title} sub={t.radius.sub} />
           <div className="grid gap-6 grid-cols-2 sm:grid-cols-3">
             {flowbite.radius.map((r) => (
@@ -293,7 +293,7 @@ export function NrcDesignSystemContent() {
         </section>
 
         {/* Ombres : posees sur un panneau gris clair, l'extraction est en mode clair */}
-        <section className="pt-14">
+        <section className="pt-20">
           <SectionTitle title={t.shadow.title} sub={t.shadow.sub} />
           <div
             className="grid gap-4 sm:grid-cols-3 p-5"
@@ -320,13 +320,13 @@ export function NrcDesignSystemContent() {
         </section>
 
         {/* Icones */}
-        <section className="pt-14">
+        <section className="pt-20">
           <SectionTitle title={t.icons.title} sub={t.icons.sub} />
           <FlowbiteIconBrowser text={t.icons} />
         </section>
 
         {/* Composants */}
-        <section className="pt-14">
+        <section className="pt-20">
           <SectionTitle title={t.components.title} sub={t.components.sub} />
           <div className="grid gap-12">
             {GROUP_ORDER.map((group) => {

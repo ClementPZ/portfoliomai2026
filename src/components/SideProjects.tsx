@@ -202,7 +202,7 @@ export function SideProjects() {
   const last = cards.slice(pair.length);
 
   return (
-    <section id="featured" className="max-w-6xl mx-auto px-6 py-12 sm:py-16">
+    <section id="featured" className="max-w-6xl mx-auto px-6 py-16 sm:py-24">
       <div className="section-head">
         <h2 className="section-title">{title}</h2>
       </div>
