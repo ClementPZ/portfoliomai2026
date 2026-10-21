@@ -16,7 +16,6 @@
    --accent-label  : l'accent qui doit se VOIR sur le fond, pour les étiquettes de
                      schéma, les traits et les contours. Ultraviolet sur light,
                      acide sur dark, mauve sur aubergine.
-   --mark          : surlignage derrière un lien (acide sur light seulement).
    --font-*        : une police par rôle (corps, H1, H2, H3), par thème.
    ============================================================================ */
 
@@ -35,7 +34,6 @@
   --accent-fg: #121212;
   --accent-label: #5b2eff; /* ultraviolet : l'acide ne se lit pas sur le papier */
   --accent-subtle: rgba(18, 18, 18, 0.06);
-  --mark: linear-gradient(transparent 58%, #d7ff37 58%);
   --role: #121212;
   --card-feature: #121212;
   --card-feature-text: #fbfaf7;
@@ -93,7 +91,6 @@
   --accent-fg: #d7ff37;
   --accent-label: #d7ff37;
   --accent-subtle: rgba(251, 250, 247, 0.07);
-  --mark: none;
   --role: #fbfaf7;
   --card-feature: #262626;
   --card-feature-text: #fbfaf7;
@@ -129,7 +126,6 @@
   --accent-fg: #c2a0cb;
   --accent-label: #c2a0cb;
   --accent-subtle: rgba(245, 239, 246, 0.07);
-  --mark: none;
   --role: #c2a0cb;
   --card-feature: #54255a;
   --card-feature-text: #ffffff;
@@ -825,10 +821,17 @@ h1.font-display {
   background: var(--card-feature);
 }
 
-/* Le surlignage d'un lien : acide derrière l'encre sur light, rien ailleurs. */
-.link-mark {
-  color: var(--accent-fg);
-  background-image: var(--mark);
+/* Action tertiaire : un lien en texte, couleur d'accent lisible (ultraviolet
+   sur light, acide sur dark, mauve sur aubergine), souligné au survol. Le même
+   partout : LinkedIn des citations, liens de fin de section, "…" du hero. */
+.link-tertiary {
+  color: var(--accent-label);
+  font-weight: 500;
+  text-decoration: none;
+}
+.link-tertiary:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* Post-it du cas Huey (/nrc/huey) : derogation voulue a "pas de pilules,
@@ -1112,7 +1115,6 @@ h1.font-display {
   --accent: color-mix(in oklab, var(--card-feature-text) 90%, transparent);
   --accent-fg: var(--card-feature-text);
   --role: var(--card-feature-text);
-  --mark: none;
   --text-muted: var(--card-feature-muted);
   --tag-bg: color-mix(in oklab, var(--card-feature-text) 18%, var(--card-feature));
   --tag-text: var(--card-feature-text);
@@ -1222,7 +1224,8 @@ h1.font-display {
   display: inline;
   margin: -0.5rem -0.35rem;
   padding: 0.5rem 0.35rem;
-  color: var(--accent-fg);
+  color: var(--accent-label);
+  font-weight: 700;
   font: inherit;
   font-size: 1.25em;
   cursor: pointer;
@@ -1291,32 +1294,29 @@ h1.font-display {
   margin: 0.375rem 0 0.25rem;
 }
 
-/* "Business impact" : une pastille acide suivie du chiffre (light, dark),
-   le libellé en mauve au-dessus de la liste (aubergine). */
+/* "Business impact" : un filet, le libellé en couleur d'accent lisible et le
+   chiffre en gras dessous (light, dark). Aubergine garde le libellé mauve au-
+   dessus de la liste, sans filet. */
 .impact {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 12px;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
 }
 .impact-label {
-  background: var(--accent);
-  color: var(--accent-text);
-  border-radius: 999px;
-  padding: 4px 12px;
-  font-size: 13px;
-  line-height: 1.5;
-}
-[data-theme="aubergine"] .impact {
-  display: block;
-}
-[data-theme="aubergine"] .impact-label {
-  background: none;
-  color: var(--accent-fg);
-  border-radius: 0;
-  padding: 0;
+  color: var(--accent-label);
   font-size: 0.875rem;
   margin-bottom: 0.375rem;
+}
+.impact ul {
+  font-size: 1rem;
+  font-weight: 600;
+}
+[data-theme="aubergine"] .impact {
+  border-top: 0;
+  padding-top: 0;
+}
+[data-theme="aubergine"] .impact ul {
+  font-size: 0.875rem;
+  font-weight: 400;
 }
 
 /* Capture dans une carte d'expérience : sans cadre sur light et dark, avec

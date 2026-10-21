@@ -71,7 +71,7 @@ export function BuilderContent() {
         </section>
 
         <div className="mt-12">
-          <Link href="/nrc" className="hover:underline" style={{ color: "var(--accent-fg)" }}>
+          <Link href="/nrc" className="link-tertiary">
             {t.nrcCta} →
           </Link>
         </div>

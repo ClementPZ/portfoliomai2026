@@ -255,8 +255,7 @@ export function ScreenStep({
         <button
           type="button"
           onClick={open}
-          className="inline-flex items-center gap-1.5 text-xs font-medium hover:underline"
-          style={{ color: "var(--text-muted)" }}
+          className="link-tertiary inline-flex items-center gap-1.5 text-xs"
         >
           <ExpandIcon />
           {fullSize}

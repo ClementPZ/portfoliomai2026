@@ -193,7 +193,7 @@ export function NrcContent() {
                 )}
                 {c.more && (
                   <div className="mt-8 flex justify-end">
-                    <Link href="/nrc/huey" className="hover:underline" style={{ color: "var(--accent-fg)" }}>
+                    <Link href="/nrc/huey" className="link-tertiary">
                       {c.more.cta} →
                     </Link>
                   </div>

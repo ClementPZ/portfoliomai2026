@@ -26,7 +26,7 @@ function Quote({ r }: { r: Reco }) {
             href={r.linkedin || "#"}
             target="_blank"
             rel="noopener noreferrer"
-            className="link-mark relative z-20 hover:underline"
+            className="link-tertiary relative z-20"
           >
             LinkedIn ↗
           </a>

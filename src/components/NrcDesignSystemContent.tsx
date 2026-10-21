@@ -165,8 +165,7 @@ export function NrcDesignSystemContent() {
             href="https://flowbite.com/docs/getting-started/introduction/"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:underline"
-            style={{ color: "var(--accent-fg)" }}
+            className="link-tertiary"
           >
             {t.sourceLabel}
           </a>
