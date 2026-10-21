@@ -73,7 +73,7 @@
   --h3-tracking: -0.03em;
   --h3-size: 22px;
   --section-gap: 64px; /* sous un titre de section, avant ses cartes */
-  --hero-title-em: 6.02; /* "Management" fait 5.99 em en Space Grotesk 700, mesuré à 112 px */
+  --hero-title-em: 4.4; /* "Design × AI ×" fait 4.30 em en Instrument Serif, plus large que "Management" (4.27 em) */
   color-scheme: light;
 }
 
@@ -1042,9 +1042,9 @@ h1.font-display {
    de petite taille ailleurs gardent leur gabarit, seul le contour change. */
 [data-theme="light"] .btn-accent,
 [data-theme="dark"] .btn-accent {
-  font-size: 17px;
-  font-weight: 500;
-  padding: 15px 30px;
+  font-size: 0.875rem; /* le gabarit .cta */
+  font-weight: 600;
+  padding: 12px 20px;
 }
 [data-theme="light"] .btn-ghost,
 [data-theme="dark"] .btn-ghost {
@@ -1208,12 +1208,12 @@ h1.font-display {
    largeur du bloc suit la même taille, en em, donc l'intro reste sous lui. */
 [data-theme="light"] .hero-block,
 [data-theme="dark"] .hero-block {
-  --hero-fs: clamp(2.25rem, 10vw, 3.5rem);
+  --hero-fs: clamp(2.75rem, 12vw, 4rem);
 }
 @media (min-width: 640px) {
   [data-theme="light"] .hero-block,
   [data-theme="dark"] .hero-block {
-    --hero-fs: clamp(3.25rem, 6vw, 5rem);
+    --hero-fs: clamp(4rem, 8vw, 6rem);
   }
 }
 
@@ -1554,4 +1554,26 @@ h1.font-display {
   font-weight: 600;
   line-height: 1.5;
   white-space: nowrap;
+}
+
+/* Titre du hero (light, dark) : la police des titres de section, Instrument
+   Serif, plus lourde. Elle n'existe qu'en 400, le poids vient d'un trait de
+   0.02 em dans la couleur du texte (plus propre qu'un gras synthétique). La
+   largeur du bloc suit : --hero-title-em est mesuré pour cette police. */
+[data-theme="light"] .hero-block h1,
+[data-theme="dark"] .hero-block h1 {
+  font-family: var(--font-h2);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  -webkit-text-stroke: 0.022em currentColor;
+  paint-order: stroke fill;
+}
+
+/* Le titre serif est plus étroit que l'ancien : le bloc garde au moins 32 rem
+   pour que l'intro ne se réduise pas à une colonne de mots. */
+@media (min-width: 640px) {
+  [data-theme="light"] .hero-block,
+  [data-theme="dark"] .hero-block {
+    max-width: max(calc(var(--hero-fs) * var(--hero-title-em)), 32rem);
+  }
 }
