@@ -23,11 +23,11 @@ export function MakingOfContent() {
         </div>
         <p
           className="text-xs uppercase tracking-widest font-semibold mb-4"
-          style={{ color: "var(--accent)" }}
+          style={{ color: "var(--accent-fg)" }}
         >
           {t.kicker}
         </p>
-        <h1 className="font-display font-extrabold text-4xl sm:text-6xl leading-tight mb-6">
+        <h1 className="font-display page-title font-extrabold text-4xl sm:text-6xl leading-tight mb-6">
           {t.title}
         </h1>
         <p
@@ -50,7 +50,7 @@ export function MakingOfContent() {
               >
                 <p
                   className="font-display font-bold text-base"
-                  style={{ color: "var(--accent)" }}
+                  style={{ color: "var(--accent-fg)" }}
                 >
                   {e.date}
                 </p>

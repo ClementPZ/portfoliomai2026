@@ -8,8 +8,9 @@ import { useLocale } from "./LocaleProvider";
 import { BuilderDemo } from "./BuilderDemo";
 import { SpotaFeature } from "./SpotaFeature";
 
-// Builder en vedette. Couleurs d'identité tirées des données du projet
-// (builder-flow), texte blanc sur le gradient comme les autres cartes de marque.
+// Builder en vedette. Sur aubergine : le gradient aux couleurs d'identité du
+// projet (builder-flow), texte blanc. Sur light et dark : un panneau teinté au
+// texte sombre, le terminal restant sombre (voir .builder-card dans globals.css).
 const builder = recentProjects.find((p) => p.id === "builder-flow");
 const accent = builder?.accent ?? "#7c3aed";
 const accent2 = builder?.accent2 ?? "#1e1b4b";
@@ -24,12 +25,8 @@ function BuilderFeature() {
 
   return (
     <div
-      className="relative rounded-2xl overflow-hidden grid md:grid-cols-2 gap-8 p-8 sm:p-10"
-      style={{
-        background: `linear-gradient(150deg, ${accent} 0%, ${accent2} 100%)`,
-        color: "#ffffff",
-        boxShadow: "var(--shadow)",
-      }}
+      className="builder-card relative overflow-hidden grid md:grid-cols-2 gap-8"
+      style={{ "--builder-a": accent, "--builder-b": accent2 } as React.CSSProperties}
     >
       {/* Carte entière cliquable (lien étiré), seul retour au survol : le
           curseur. Les boutons de la démo passent au-dessus (z-20). */}
@@ -39,27 +36,27 @@ function BuilderFeature() {
         className="absolute inset-0 z-10 rounded-[inherit]"
       />
 
-      {/* Texte */}
-      <div className="flex flex-col justify-center">
-        <h3 className="font-display text-3xl sm:text-4xl font-bold leading-tight">{t.title}</h3>
-        <p className="text-sm font-medium mt-1" style={{ color: "rgba(255,255,255,0.85)" }}>
-          {t.tagline}
-        </p>
-        <p className="text-base leading-relaxed mt-5" style={{ color: "rgba(255,255,255,0.78)" }}>
+      {/* Texte : titre en haut, paragraphe centré dans l'espace restant, les
+          deux CTA en bas, comme la carte SpotA de la maquette. Les CTA passent
+          au-dessus du lien étiré (z-20). */}
+      <div className="flex flex-col gap-8">
+        <div>
+          <h3 className="card-title builder-title">{t.title}</h3>
+          <p className="text-sm font-medium mt-1" style={{ color: "var(--bc-sub)" }}>
+            {t.tagline}
+          </p>
+        </div>
+        <p
+          className="text-base leading-relaxed my-auto max-w-[46ch]"
+          style={{ color: "var(--bc-body)" }}
+        >
           {t.blurb}
         </p>
-      </div>
-
-      {/* Démo : moitié droite sur desktop, empilée en dessous sur mobile. Les
-          2 CTA sont sous le terminal, alignés à droite, "Voir le détail" à
-          gauche de "Lancer la démo". */}
-      <div className="flex flex-col justify-center gap-5">
-        <BuilderDemo trigger={demoTrigger} />
-        <div className="relative z-20 flex flex-wrap items-center justify-end gap-3">
+        <div className="relative z-20 flex flex-wrap items-center gap-3">
           <Link
             href="/builder"
-            className="inline-flex shrink-0 items-center gap-2 px-5 py-3 rounded-full text-sm font-semibold"
-            style={{ border: "1px solid rgba(255,255,255,0.5)", color: "#ffffff" }}
+            className="cta"
+            style={{ border: "1px solid var(--bc-line)", color: "var(--bc-text)" }}
           >
             {t.ctaSecondary}
             <span aria-hidden>→</span>
@@ -67,12 +64,17 @@ function BuilderFeature() {
           <button
             type="button"
             onClick={() => setDemoTrigger((n) => n + 1)}
-            className="inline-flex shrink-0 items-center px-5 py-3 rounded-full text-sm font-semibold"
-            style={{ background: "#ffffff", color: accent2 }}
+            className="cta"
+            style={{ background: "var(--bc-btn-bg)", color: "var(--bc-btn-fg)" }}
           >
             {t.ctaPrimary}
           </button>
         </div>
+      </div>
+
+      {/* Démo : moitié droite sur desktop, empilée en dessous sur mobile. */}
+      <div className="flex flex-col justify-center">
+        <BuilderDemo trigger={demoTrigger} />
       </div>
     </div>
   );
@@ -81,7 +83,7 @@ function BuilderFeature() {
 // Visuel d'une carte. Days a le sien, une carte qui porte `image` aussi, les
 // autres n'ont pas de cadre.
 function CardVisual({ p, ratio }: { p: RecentProject; ratio: string }) {
-  const box: React.CSSProperties = { aspectRatio: ratio, borderRadius: "var(--radius-lg)" };
+  const box: React.CSSProperties = { aspectRatio: ratio, borderRadius: "var(--radius-img)" };
 
   if (p.id === "days") {
     return (
@@ -142,7 +144,7 @@ function ProjectCard({ p, wide = false }: { p: RecentProject; wide?: boolean }) 
       <CardVisual p={p} ratio="16 / 9" />
       <div className={`px-1 pb-1 flex flex-col flex-1 ${wide ? "" : "pt-5"}`}>
         <div className="flex items-baseline justify-between gap-4">
-          <h3 className="font-display text-xl font-bold flex items-center gap-2.5">
+          <h3 className="card-title flex items-center gap-2.5">
             <span
               aria-hidden
               className="inline-block shrink-0 rounded-full"
@@ -175,7 +177,7 @@ function ProjectCard({ p, wide = false }: { p: RecentProject; wide?: boolean }) 
               href={p.appStore}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-ghost relative z-20 shrink-0 whitespace-nowrap"
+              className="btn-ghost cta relative z-20"
             >
               {t.getTheApp}
             </a>
@@ -200,9 +202,9 @@ export function SideProjects() {
   const last = cards.slice(pair.length);
 
   return (
-    <section id="featured" className="max-w-6xl mx-auto px-6 py-12 sm:py-16">
-      <div className="mb-8">
-        <h2 className="font-display text-2xl sm:text-3xl font-bold">{title}</h2>
+    <section id="featured" className="max-w-6xl mx-auto px-6 py-16 sm:py-24">
+      <div className="section-head">
+        <h2 className="section-title">{title}</h2>
       </div>
 
       <div className="grid gap-6">

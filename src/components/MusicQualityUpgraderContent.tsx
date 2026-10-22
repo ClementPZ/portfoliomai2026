@@ -30,7 +30,7 @@ function Code({ children }: { children: React.ReactNode }) {
 function SectionTitle({ title, sub }: { title: string; sub: string }) {
   return (
     <>
-      <h2 className="font-display text-2xl font-bold mb-2">{title}</h2>
+      <h2 className="section-title mb-2">{title}</h2>
       <p className="text-sm max-w-xl mb-8" style={{ color: "var(--text-muted)" }}>
         {sub}
       </p>
@@ -50,8 +50,8 @@ function Row({
   children: React.ReactNode;
 }) {
   return (
-    <div className="grid grid-cols-[3.5rem_1fr] items-baseline">
-      <span className="font-display text-3xl font-bold" style={{ color: "var(--accent)" }}>
+    <div className="num-row grid grid-cols-[3.5rem_1fr] items-baseline">
+      <span className="num-chip">
         {n}
       </span>
       <div>
@@ -104,7 +104,7 @@ export function MusicQualityUpgraderContent() {
         </div>
 
         {/* Hero */}
-        <h1 className="font-display font-extrabold text-4xl sm:text-5xl leading-tight mb-4">
+        <h1 className="font-display page-title font-extrabold text-4xl sm:text-5xl leading-tight mb-4">
           {t.title}
         </h1>
         <p className="text-lg leading-relaxed max-w-2xl" style={{ color: "var(--text-muted)" }}>
@@ -168,8 +168,8 @@ export function MusicQualityUpgraderContent() {
           <SectionTitle title={t.roadmap.title} sub={t.roadmap.sub} />
           <div className="grid gap-6">
             {t.roadmap.items.map((r) => (
-              <div key={r.title} className="grid grid-cols-[3.5rem_1fr] items-baseline">
-                <span className="font-display text-xl font-bold" style={{ color: "var(--accent)" }}>
+              <div key={r.title} className="num-row grid grid-cols-[3.5rem_1fr] items-baseline">
+                <span className="num-chip num-chip-arrow">
                   →
                 </span>
                 <div>

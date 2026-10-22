@@ -23,7 +23,7 @@ const GROUP_ORDER = ["Actions", "Forms", "Navigation", "Surfaces", "Feedback"];
 function SectionTitle({ title, sub }: { title: string; sub: string }) {
   return (
     <>
-      <h2 className="font-display text-2xl font-bold mb-2">{title}</h2>
+      <h2 className="section-title mb-2">{title}</h2>
       <p className="text-sm max-w-xl mb-7" style={{ color: "var(--text-muted)" }}>
         {sub}
       </p>
@@ -148,11 +148,11 @@ export function NrcDesignSystemContent() {
         {/* Hero */}
         <p
           className="text-sm font-semibold mb-4"
-          style={{ color: "var(--accent)" }}
+          style={{ color: "var(--accent-fg)" }}
         >
           {t.kicker}
         </p>
-        <h1 className="font-display font-extrabold text-4xl sm:text-5xl leading-tight mb-4">
+        <h1 className="font-display page-title font-extrabold text-4xl sm:text-5xl leading-tight mb-4">
           {t.title}
         </h1>
         <p className="text-lg leading-relaxed max-w-2xl" style={{ color: "var(--text-muted)" }}>
@@ -165,15 +165,14 @@ export function NrcDesignSystemContent() {
             href="https://flowbite.com/docs/getting-started/introduction/"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:underline"
-            style={{ color: "var(--accent)" }}
+            className="link-tertiary"
           >
             {t.sourceLabel}
           </a>
         </p>
 
         {/* Couleur */}
-        <section className="pt-14">
+        <section className="pt-20">
           <SectionTitle title={t.color.title} sub={t.color.sub} />
           <div className="grid gap-8">
             {hues.map(({ hue, colors }) => (
@@ -195,7 +194,7 @@ export function NrcDesignSystemContent() {
         </section>
 
         {/* Typographie */}
-        <section className="pt-14">
+        <section className="pt-20">
           <SectionTitle title={t.type.title} sub={t.type.sub} />
           <div className="grid gap-8">
             {flowbite.type.map((g) => (
@@ -232,7 +231,7 @@ export function NrcDesignSystemContent() {
         </section>
 
         {/* Espacements */}
-        <section className="pt-14">
+        <section className="pt-20">
           <SectionTitle title={t.spacing.title} sub={t.spacing.sub} />
           <div className="grid gap-5">
             {flowbite.spacing.map((s) => (
@@ -253,7 +252,7 @@ export function NrcDesignSystemContent() {
                       width: s.value,
                       maxWidth: "100%",
                       borderRadius: 2,
-                      background: "var(--accent)",
+                      background: "var(--accent-label)",
                     }}
                   />
                 </div>
@@ -266,7 +265,7 @@ export function NrcDesignSystemContent() {
         </section>
 
         {/* Arrondis */}
-        <section className="pt-14">
+        <section className="pt-20">
           <SectionTitle title={t.radius.title} sub={t.radius.sub} />
           <div className="grid gap-6 grid-cols-2 sm:grid-cols-3">
             {flowbite.radius.map((r) => (
@@ -278,7 +277,7 @@ export function NrcDesignSystemContent() {
                     height: 56,
                     borderRadius: r.value,
                     background: "var(--accent-subtle)",
-                    border: "2px solid var(--accent)",
+                    border: "2px solid var(--accent-label)",
                   }}
                 />
                 <p className="text-sm font-semibold mt-3">{r.name}</p>
@@ -294,7 +293,7 @@ export function NrcDesignSystemContent() {
         </section>
 
         {/* Ombres : posees sur un panneau gris clair, l'extraction est en mode clair */}
-        <section className="pt-14">
+        <section className="pt-20">
           <SectionTitle title={t.shadow.title} sub={t.shadow.sub} />
           <div
             className="grid gap-4 sm:grid-cols-3 p-5"
@@ -321,13 +320,13 @@ export function NrcDesignSystemContent() {
         </section>
 
         {/* Icones */}
-        <section className="pt-14">
+        <section className="pt-20">
           <SectionTitle title={t.icons.title} sub={t.icons.sub} />
           <FlowbiteIconBrowser text={t.icons} />
         </section>
 
         {/* Composants */}
-        <section className="pt-14">
+        <section className="pt-20">
           <SectionTitle title={t.components.title} sub={t.components.sub} />
           <div className="grid gap-12">
             {GROUP_ORDER.map((group) => {

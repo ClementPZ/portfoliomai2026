@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import confetti from "canvas-confetti";
+import { themeConfettiColors } from "../lib/confetti";
 
 export function BackToTop() {
   const [show, setShow] = useState(false);
@@ -34,7 +35,7 @@ export function BackToTop() {
       scalar: 0.8,
       ticks: 90,
       shapes: ["star"],
-      colors: ["#d3a6dd", "#b370c0", "#f5eff6"],
+      colors: themeConfettiColors(),
       origin: { x, y },
     });
     window.scrollTo({ top: 0, behavior: "smooth" });

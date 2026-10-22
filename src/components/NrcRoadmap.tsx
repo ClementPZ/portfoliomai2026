@@ -13,15 +13,15 @@ export function NrcRoadmap() {
   return (
     <div className="grid gap-10 mt-14">
       {groups.map((g) => (
-        <div key={g.label}>
-          <h3 className="font-display text-lg font-bold mb-4">{g.label}</h3>
-          <dl className="grid gap-x-8 gap-y-3 sm:grid-cols-[9rem_1fr]">
+        <div key={g.label} className="roadmap-card">
+          <h3 className="roadmap-title">{g.label}</h3>
+          <dl className="roadmap-list grid gap-x-8 gap-y-3 sm:grid-cols-[9rem_1fr]">
             {g.items.map((item) => (
               <div key={item.category} className="contents">
-                <dt className="text-sm font-semibold" style={{ color: "var(--accent)" }}>
+                <dt className="roadmap-cell text-sm font-semibold" style={{ color: "var(--accent-fg)" }}>
                   {item.category}
                 </dt>
-                <dd className="text-base leading-snug m-0 mb-2 sm:mb-0">{item.title}</dd>
+                <dd className="roadmap-cell text-base leading-snug m-0 mb-2 sm:mb-0">{item.title}</dd>
               </div>
             ))}
           </dl>

@@ -22,7 +22,6 @@ type UI = {
   stackTitle: string;
   workTitle: string;
   pastTitle: string;
-  impactLabel: string;
   recentTitle: string;
   recentSub: string;
   recoTitle: string;
@@ -31,6 +30,10 @@ type UI = {
   getTheApp: string;
   visualLabel: string;
   readMore: string;
+  themeLabel: string;
+  themeLight: string;
+  themeDark: string;
+  themeAubergine: string;
 };
 
 export const ui: Record<Locale, UI> = {
@@ -39,7 +42,6 @@ export const ui: Record<Locale, UI> = {
     stackTitle: "My day-to-day stack",
     workTitle: "Recent experiences",
     pastTitle: "Earlier experience",
-    impactLabel: "Business impact",
     recentTitle: "Past 6 months side projects",
     recentSub:
       "Side projects in progress.",
@@ -49,13 +51,16 @@ export const ui: Record<Locale, UI> = {
     getTheApp: "Get the app",
     visualLabel: "Visual to come",
     readMore: "Read the rest",
+    themeLabel: "Theme",
+    themeLight: "Light",
+    themeDark: "Dark",
+    themeAubergine: "Aubergine",
   },
   fr: {
     getInTouch: "Me contacter",
     stackTitle: "Ma stack au quotidien",
     workTitle: "Expériences récentes",
     pastTitle: "Expériences précédentes",
-    impactLabel: "Impact business",
     recentTitle: "Side projects des 6 derniers mois",
     recentSub:
       "Des side projects en cours.",
@@ -65,13 +70,16 @@ export const ui: Record<Locale, UI> = {
     getTheApp: "Télécharger l'app",
     visualLabel: "Visuel à venir",
     readMore: "Lire la suite",
+    themeLabel: "Thème",
+    themeLight: "Clair",
+    themeDark: "Sombre",
+    themeAubergine: "Aubergine",
   },
   es: {
     getInTouch: "Contactarme",
     stackTitle: "Mi stack del día a día",
     workTitle: "Experiencias recientes",
     pastTitle: "Experiencias anteriores",
-    impactLabel: "Impacto de negocio",
     recentTitle: "Side projects de los últimos 6 meses",
     recentSub:
       "Side projects en marcha.",
@@ -81,6 +89,10 @@ export const ui: Record<Locale, UI> = {
     getTheApp: "Descargar la app",
     visualLabel: "Visual pendiente",
     readMore: "Leer el resto",
+    themeLabel: "Tema",
+    themeLight: "Claro",
+    themeDark: "Oscuro",
+    themeAubergine: "Aubergine",
   },
 };
 

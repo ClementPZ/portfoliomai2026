@@ -246,7 +246,7 @@ export function ScreenStep({
       <div className="flex items-center justify-between gap-3 mb-3">
         <div className="flex items-baseline gap-3">
           {index !== undefined && (
-            <span className="font-display font-bold text-sm" style={{ color: "var(--accent)" }}>
+            <span className="step-chip">
               {String(index + 1).padStart(2, "0")}
             </span>
           )}
@@ -255,8 +255,7 @@ export function ScreenStep({
         <button
           type="button"
           onClick={open}
-          className="inline-flex items-center gap-1.5 text-xs font-medium hover:underline"
-          style={{ color: "var(--text-muted)" }}
+          className="link-tertiary inline-flex items-center gap-1.5 text-xs"
         >
           <ExpandIcon />
           {fullSize}

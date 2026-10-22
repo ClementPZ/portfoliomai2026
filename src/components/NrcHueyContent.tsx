@@ -13,7 +13,7 @@ import { useLocale } from "./LocaleProvider";
 // composants du site : tout passe par les variables des deux themes, les
 // schemas (marqueurs, drawer) sont du SVG et du CSS, sans image.
 
-const ACCENT = "var(--accent)";
+const ACCENT = "var(--accent-fg)";
 const INK = "var(--text)";
 const MUTED = { color: "var(--text-muted)" } as const;
 // Inclinaison des post-it, une par note, pour l'effet mur d'atelier.
@@ -31,11 +31,11 @@ function Section({
   children?: ReactNode;
 }) {
   return (
-    <section className="pt-14">
+    <section className="pt-20">
       <p className="font-display font-bold text-sm mb-1" style={{ color: ACCENT }}>
         {n}
       </p>
-      <h2 className="font-display text-2xl font-bold mb-2">{title}</h2>
+      <h2 className="section-title mb-2">{title}</h2>
       {body && (
         <p className="text-sm leading-relaxed max-w-xl mb-7" style={MUTED}>
           {body}
@@ -236,7 +236,7 @@ export function NrcHueyContent() {
         <p className="text-sm font-semibold mb-4" style={{ color: ACCENT }}>
           {t.kicker}
         </p>
-        <h1 className="font-display font-extrabold text-4xl sm:text-5xl leading-tight mb-4">
+        <h1 className="font-display page-title font-extrabold text-4xl sm:text-5xl leading-tight mb-4">
           {t.title}
         </h1>
         <p className="text-lg leading-relaxed max-w-2xl" style={MUTED}>

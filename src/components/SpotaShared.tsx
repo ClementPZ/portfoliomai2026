@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Anton, Space_Grotesk, Work_Sans } from "next/font/google";
+import { Anton, Work_Sans } from "next/font/google";
 
 // Briques SpotA partagees par la landing produit (/spota, SpotaContent) et le
 // bloc SpotA de la section Side projects de la home (SpotaFeature). Une seule
@@ -15,15 +15,14 @@ import { Anton, Space_Grotesk, Work_Sans } from "next/font/google";
 
 // Les trois polices de l'app depuis la refonte Mix 3 (oct. 2026, lib/theme.dart
 // cote SpotA) : Anton pour les titres en capitales, Space Grotesk pour le texte
-// et les boutons, Work Sans pour les petits labels en capitales. Exception
-// documentee a la regle "Sora + DM Sans uniquement" (CLAUDE.md, "Exception
-// /spota") : elles ne sont chargees que par les surfaces SpotA, via la classe
-// SPOTA_FONTS posee sur leur conteneur.
+// et les boutons, Work Sans pour les petits labels en capitales. Anton et Work
+// Sans ne sont chargees que par les surfaces SpotA, via la classe SPOTA_FONTS
+// posee sur leur conteneur. Space Grotesk vient de layout.tsx
+// (--font-space-grotesk), la meme police sert aux themes light et dark.
 const anton = Anton({ weight: "400", subsets: ["latin"], variable: "--font-anton" });
-const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space-grotesk" });
 const workSans = Work_Sans({ subsets: ["latin"], variable: "--font-work-sans" });
 
-export const SPOTA_FONTS = `${anton.variable} ${spaceGrotesk.variable} ${workSans.variable}`;
+export const SPOTA_FONTS = `${anton.variable} ${workSans.variable}`;
 
 // SpotColors, lib/theme.dart cote SpotA. Les noms suivent l'app : le violet
 // parle du spot, le lime parle de toi et porte le CTA, le rose date et

@@ -29,7 +29,7 @@ const TEASER_PREVIEWS = [
 function SectionTitle({ title, sub }: { title: string; sub?: string }) {
   return (
     <>
-      <h2 className={`font-display text-2xl font-bold ${sub ? "mb-2" : "mb-7"}`}>{title}</h2>
+      <h2 className={`section-title ${sub ? "mb-3" : "mb-10"}`}>{title}</h2>
       {sub && (
         <p className="text-sm max-w-xl mb-7" style={{ color: "var(--text-muted)" }}>
           {sub}
@@ -58,11 +58,11 @@ export function NrcContent() {
         {/* Hero */}
         <p
           className="text-sm font-semibold mb-4"
-          style={{ color: "var(--accent)" }}
+          style={{ color: "var(--accent-fg)" }}
         >
           {t.kicker}
         </p>
-        <h1 className="font-display font-extrabold text-4xl sm:text-5xl leading-tight mb-4">
+        <h1 className="font-display page-title-xl font-extrabold text-4xl sm:text-5xl leading-tight mb-4">
           {t.title}
         </h1>
         <p className="text-lg leading-relaxed max-w-2xl" style={{ color: "var(--text-muted)" }}>
@@ -76,16 +76,16 @@ export function NrcContent() {
         </p>
 
         {/* 1. L'equipe */}
-        <hr className="section-rule mt-14" />
-        <section className="pt-14">
+        <hr className="section-rule mt-20" />
+        <section className="pt-20">
           <SectionTitle title={t.team.title} />
 
           <NrcOrgChart />
 
           <div className="grid gap-8 mt-12">
             {t.team.strategy.map((s, i) => (
-              <div key={s.title} className="grid grid-cols-[3.5rem_1fr] items-baseline">
-                <span className="font-display text-3xl font-bold" style={{ color: "var(--accent)" }}>
+              <div key={s.title} className="num-row grid grid-cols-[3.5rem_1fr] items-baseline">
+                <span className="num-chip">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <div>
@@ -111,8 +111,8 @@ export function NrcContent() {
         </section>
 
         {/* 2. Les cas produit */}
-        <hr className="section-rule mt-14" />
-        <section className="pt-14">
+        <hr className="section-rule mt-20" />
+        <section className="pt-20">
           <SectionTitle title={t.cases.title} sub={t.cases.sub} />
           <p className="text-sm max-w-xl -mt-4 mb-7" style={{ color: "var(--text-muted)" }}>
             {v.disclaimer}
@@ -120,14 +120,9 @@ export function NrcContent() {
           <div className="grid gap-16">
             {t.cases.items.map((c) => (
               <article key={c.n}>
-                <div className="flex items-baseline gap-3 mb-2">
-                  <span
-                    className="font-display font-bold text-sm"
-                    style={{ color: "var(--accent)" }}
-                  >
-                    {c.n}
-                  </span>
-                  <h3 className="font-display text-lg font-bold">{c.name}</h3>
+                <div className="case-head flex items-baseline gap-3 mb-2">
+                  <span className="case-letter">{c.n}</span>
+                  <h3 className="case-title">{c.name}</h3>
                 </div>
                 {c.n === "a" && (
                   <div className="mt-6 mb-8">
@@ -198,7 +193,7 @@ export function NrcContent() {
                 )}
                 {c.more && (
                   <div className="mt-8 flex justify-end">
-                    <Link href="/nrc/huey" className="hover:underline" style={{ color: "var(--accent)" }}>
+                    <Link href="/nrc/huey" className="link-tertiary">
                       {c.more.cta} →
                     </Link>
                   </div>
@@ -209,8 +204,8 @@ export function NrcContent() {
         </section>
 
         {/* 3. Le design system */}
-        <hr className="section-rule mt-14" />
-        <section className="pt-14">
+        <hr className="section-rule mt-20" />
+        <section className="pt-20">
           <SectionTitle title={t.system.title} sub={t.system.sub} />
           <div className="grid gap-6">
             {t.system.items.map((i) => (
@@ -266,8 +261,8 @@ export function NrcContent() {
         </section>
 
         {/* 4. Analytics */}
-        <hr className="section-rule mt-14" />
-        <section className="pt-14">
+        <hr className="section-rule mt-20" />
+        <section className="pt-20">
           <SectionTitle title={t.analytics.title} />
           <p className="text-base leading-relaxed" style={{ color: "var(--text-muted)" }}>
             {t.analytics.body}
@@ -278,7 +273,7 @@ export function NrcContent() {
                 key={p}
                 className="flex gap-4 items-baseline py-2"
               >
-                <span className="font-bold shrink-0" style={{ color: "var(--accent)" }}>
+                <span className="font-bold shrink-0" style={{ color: "var(--accent-fg)" }}>
                   →
                 </span>
                 <p className="text-base" style={{ color: "var(--text-muted)" }}>

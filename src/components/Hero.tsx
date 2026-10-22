@@ -24,7 +24,7 @@ export function Hero() {
   const tail = full.slice(desktopCut);
 
   return (
-    <section id="top" className="max-w-6xl mx-auto px-6 pt-20 pb-12 sm:pt-32 sm:pb-16">
+    <section id="top" className="max-w-6xl mx-auto px-6 pt-20 pb-16 sm:pt-32 sm:pb-24">
       {/* Titre et intro dans un même bloc : dès sm, l'intro prend la largeur du
           titre (voir .hero-block dans globals.css). */}
       <div className="hero-block">
@@ -68,11 +68,11 @@ export function Hero() {
           <a
             id="cta-getintouch"
             href={`mailto:${profile.email}`}
-            className="btn-ghost"
+            className="btn-ghost hero-btn hero-btn-primary"
           >
             {t.getInTouch}
           </a>
-          <Link href="/making-of" className="btn-ghost">
+          <Link href="/making-of" className="btn-ghost hero-btn">
             {t.makingOfWidget}
           </Link>
         </div>
@@ -92,7 +92,7 @@ export function Hero() {
               width: 64,
               height: 64,
               background: "var(--accent-subtle)",
-              color: "var(--accent)",
+              color: "var(--accent-fg)",
             }}
           >
             CP

@@ -3,8 +3,8 @@
 The personal site of a product designer, live at https://clementpz.com.
 
 It is a one page home plus a set of case studies, in English, French and
-Spanish, on two themes. Visitors pick the language and the theme, and the whole
-site follows.
+Spanish, on three themes: Light (the default), Dark and Aubergine. Visitors pick
+the language and the theme, and the whole site follows.
 
 ## What is on it
 

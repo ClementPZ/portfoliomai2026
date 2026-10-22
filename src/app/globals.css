@@ -1,16 +1,119 @@
 @import "tailwindcss";
 
 /* ============================================================================
-   TOKENS DE THÈME — identité V1 "signature" (aubergine) en dark/light.
+   TOKENS DE THÈME — trois thèmes, choisis dans le menu de la nav.
+   - light     : identité Avatar, papier + acide (défaut d'un nouveau visiteur)
+   - dark      : identité Avatar, encre + acide
+   - aubergine : l'ancien thème sombre, inchangé (ex "signature")
    Les thèmes de marque parqués (Spotify/Wise/Apple/Airbnb) sont dans
    /_archive/parked-themes.css (hors bundle). Aucune couleur hardcodée dans les
    composants — tout passe par ces variables.
+
+   --accent        : un REMPLISSAGE (bouton, pastille). Jamais du texte sur le
+                     papier : l'acide échoue au contraste.
+   --accent-fg     : la couleur du texte d'accent (rôles, liens, chiffres).
+                     Encre sur light, acide sur dark, mauve sur aubergine.
+   --accent-label  : l'accent qui doit se VOIR sur le fond, pour les étiquettes de
+                     schéma, les traits et les contours. Ultraviolet sur light,
+                     acide sur dark, mauve sur aubergine.
+   --font-*        : une police par rôle (corps, H1, H2, H3), par thème.
    ============================================================================ */
 
-/* SIGNATURE — identité perso Clément. Aubergine #54255A, gradient dérivé,
-   blancs et transparences micro-teintés aubergine. Thème par défaut V1. */
+/* LIGHT — papier. Aussi le rendu SSR par défaut (avant le script inline). */
 :root,
-[data-theme="signature"] {
+[data-theme="light"] {
+  --brand: #121212;
+  --bg: #fbfaf7;
+  --bg-elev: #f6f4ef; /* panneau, cartes */
+  --bg-card: #f6f4ef;
+  --bg-raised: #fbfaf7; /* boite posee sur un panneau */
+  --text: #121212;
+  --text-muted: #5d5b57;
+  --accent: #d7ff37;
+  --accent-text: #121212;
+  --accent-fg: #121212;
+  --accent-label: #5b2eff; /* ultraviolet : l'acide ne se lit pas sur le papier */
+  --accent-subtle: rgba(18, 18, 18, 0.06);
+  --role: #121212;
+  --card-feature: #121212;
+  --card-feature-text: #fbfaf7;
+  --card-feature-muted: #a8a6a0;
+  --tag-bg: transparent;
+  --tag-text: #121212;
+  --btn-accent-bg: #d7ff37;
+  --btn-accent-text: #121212;
+  --foot-bg: #121212;
+  --foot-text: #fbfaf7;
+  --live: #16a34a;
+  --postit: #fbe88a; /* post-it du cas Huey */
+  --postit-text: #3a2f12;
+  --border: #e4e1da;
+  --border-strong: #c9c5bb;
+  --shadow: 0 8px 26px rgba(18, 18, 18, 0.08), 0 1px 3px rgba(18, 18, 18, 0.05);
+  --radius: 14px;
+  --radius-lg: 28px;
+  --radius-card: 28px;
+  --radius-img: 14px;
+  --radius-btn: 999px;
+  --letter-tight: -0.03em;
+  --flutter: #02569b;
+  --font-body: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-h1: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-h3: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-h2: var(--font-instrument-serif), Georgia, serif;
+  --h1-weight: 700;
+  --h1-tracking: -0.035em;
+  --h1-lh: 1;
+  --h2-weight: 400;
+  --h2-tracking: -0.025em;
+  --h2-size: clamp(30px, 3.8vw, 44px);
+  --h2-size-sm: clamp(24px, 2.8vw, 32px);
+  --h2-lh: 1.02;
+  --h3-weight: 600;
+  --h3-tracking: -0.03em;
+  --h3-size: 22px;
+  --section-gap: 64px; /* sous un titre de section, avant ses cartes */
+  --hero-title-em: 4.4; /* "Design × AI ×" fait 4.30 em en Instrument Serif, plus large que "Management" (4.27 em) */
+  color-scheme: light;
+}
+
+/* DARK — encre */
+[data-theme="dark"] {
+  --brand: #d7ff37;
+  --bg: #121212;
+  --bg-elev: #1c1c1c;
+  --bg-card: #1c1c1c;
+  --bg-raised: #262626;
+  --text: #fbfaf7;
+  --text-muted: #a8a6a0;
+  --accent: #d7ff37;
+  --accent-text: #121212;
+  --accent-fg: #d7ff37;
+  --accent-label: #d7ff37;
+  --accent-subtle: rgba(251, 250, 247, 0.07);
+  --role: #fbfaf7;
+  --card-feature: #262626;
+  --card-feature-text: #fbfaf7;
+  --card-feature-muted: #a8a6a0;
+  --tag-bg: transparent;
+  --tag-text: #fbfaf7;
+  --btn-accent-bg: #d7ff37;
+  --btn-accent-text: #121212;
+  --foot-bg: #d7ff37;
+  --foot-text: #121212;
+  --live: #4ade80;
+  --postit: #d9c46a;
+  --postit-text: #2a2210;
+  --border: #2b2b2b;
+  --border-strong: #454545;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --flutter: #54c5f8;
+  color-scheme: dark;
+}
+
+/* AUBERGINE — l'ancien thème sombre, tel quel : Sora et DM Sans, cartes à
+   8 px, aucune pastille. Les tokens neufs lui donnent les valeurs d'avant. */
+[data-theme="aubergine"] {
   --brand: #54255a;
   --bg: #141015;
   --bg-elev: #211a23;
@@ -20,79 +123,63 @@
   --text-muted: #a897ac; /* mauve-gris désaturé */
   --accent: #c2a0cb; /* mauve doux dérivé du brand, moins saturé sur dark */
   --accent-text: #14060f;
+  --accent-fg: #c2a0cb;
+  --accent-label: #c2a0cb;
   --accent-subtle: rgba(245, 239, 246, 0.07);
+  --role: #c2a0cb;
   --card-feature: #54255a;
   --card-feature-text: #ffffff;
+  --card-feature-muted: rgba(255, 255, 255, 0.68);
   --tag-bg: rgba(194, 160, 203, 0.14);
   --tag-text: #d3bcd9;
   --btn-accent-bg: #c2a0cb;
+  --btn-accent-text: #14060f;
+  --foot-bg: #211a23;
+  --foot-text: #a897ac;
   --live: #4ade80;
   --postit: #d9c46a; /* post-it du cas Huey, jaune assourdi sur dark */
   --postit-text: #2a2210;
-  --btn-accent-text: #14060f;
   --border: rgba(245, 239, 246, 0.09);
   --border-strong: rgba(245, 239, 246, 0.2);
   --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
   --radius: 10px;
   --radius-lg: 18px;
+  --radius-card: 8px;
+  --radius-img: 8px;
   --radius-btn: 999px;
   --letter-tight: -0.035em;
+  --flutter: #54c5f8;
+  --font-body: var(--font-dm-sans), system-ui, sans-serif;
+  --font-h1: var(--font-sora), var(--font-dm-sans), sans-serif;
+  --font-h2: var(--font-sora), var(--font-dm-sans), sans-serif;
+  --font-h3: var(--font-sora), var(--font-dm-sans), sans-serif;
+  --h1-weight: 800;
+  --h1-tracking: -0.035em;
+  --h1-lh: 1.1;
+  --h2-weight: 700;
+  --h2-tracking: -0.035em;
+  --h2-size: 1.875rem;
+  --h2-size-sm: 1.5rem;
+  --h2-lh: 1.25;
+  --h3-weight: 700;
+  --h3-tracking: -0.035em;
+  --h3-size: 1.25rem;
+  --section-gap: 2rem;
+  --hero-title-em: 6.55; /* "Management" fait 6.52 em en Sora, mesuré à 96 px */
   color-scheme: dark;
 }
 
-/* SIGNATURE LIGHT — blanc très légèrement teinté aubergine (mode clair) */
-[data-theme="signature-light"] {
-  --brand: #54255a;
-  --bg: #faf6fb; /* blanc micro-teinté aubergine */
-  --bg-elev: #f3ecf4;
-  --bg-card: #ffffff;
-  --bg-raised: #ffffff; /* boite posee sur un panneau */
-  --text: #241726; /* near-black teinté aubergine */
-  --text-muted: #6b5a6f;
-  --accent: #6a2d75;
-  --accent-text: #ffffff;
-  --accent-subtle: rgba(84, 37, 90, 0.08);
-  --card-feature: #54255a;
-  --card-feature-text: #ffffff;
-  --tag-bg: rgba(84, 37, 90, 0.08);
-  --tag-text: #54255a;
-  --btn-accent-bg: #54255a;
-  --live: #16a34a;
-  --postit: #fbe88a; /* post-it du cas Huey */
-  --postit-text: #3a2f12;
-  --btn-accent-text: #ffffff;
-  --border: rgba(84, 37, 90, 0.12);
-  --border-strong: rgba(84, 37, 90, 0.24);
-  --shadow: 0 8px 26px rgba(84, 37, 90, 0.1), 0 1px 3px rgba(84, 37, 90, 0.06);
-  --radius: 10px;
-  --radius-lg: 18px;
-  --radius-btn: 999px;
-  --letter-tight: -0.035em;
-  color-scheme: light;
-}
-
 /* ============================================================================
-   EFFETS DE MARQUE — signature uniquement (parqués dans /_archive)
+   EFFETS DE MARQUE — aubergine uniquement (parqués dans /_archive)
    ============================================================================ */
 
-/* SIGNATURE LIGHT — halo aubergine très doux sur fond blanc teinté */
-[data-theme="signature-light"] body {
-  background: radial-gradient(
-      1000px 520px at 76% -10%,
-      rgba(84, 37, 90, 0.1) 0%,
-      transparent 62%
-    ),
-    #faf6fb;
-  background-attachment: fixed;
-}
-
-/* SIGNATURE — fond plat, near-black chaud, sans halo */
-[data-theme="signature"] body {
+/* AUBERGINE — fond plat, near-black chaud, sans halo */
+[data-theme="aubergine"] body {
   background: #141015;
 }
 
-/* SIGNATURE — card featured = gradient aubergine profond */
-[data-theme="signature"] .card-featured {
+/* AUBERGINE — card featured = gradient aubergine profond */
+[data-theme="aubergine"] .card-featured {
   background: linear-gradient(140deg, #54255a 0%, #1a0e1c 100%);
   border-color: transparent;
   --text: #ffffff;
@@ -228,31 +315,52 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--accent-label);
   display: inline-block;
   flex-shrink: 0;
   animation: pulse-dot 1.4s ease-in-out infinite;
 }
 
-/* Light mode : glass clair + texte sombre (sinon illisible) */
-[data-theme="signature-light"] .overlay-root {
+/* Light : glass clair + texte sombre (sinon illisible) */
+[data-theme="light"] .overlay-root {
   background: radial-gradient(
       1000px 560px at 50% -5%,
-      rgba(84, 37, 90, 0.1) 0%,
+      rgba(215, 255, 55, 0.18) 0%,
       transparent 60%
     ),
-    rgba(20, 10, 22, 0.26);
+    rgba(18, 18, 18, 0.28);
 }
 
-[data-theme="signature-light"] .overlay-glass {
+[data-theme="light"] .overlay-glass {
   background: linear-gradient(
     160deg,
-    rgba(255, 255, 255, 0.82) 0%,
-    rgba(250, 246, 251, 0.72) 100%
+    rgba(251, 250, 247, 0.88) 0%,
+    rgba(246, 244, 239, 0.78) 100%
   );
-  border: 1px solid rgba(84, 37, 90, 0.14);
-  box-shadow: 0 30px 90px rgba(84, 37, 90, 0.22),
+  border: 1px solid rgba(18, 18, 18, 0.12);
+  box-shadow: 0 30px 90px rgba(18, 18, 18, 0.22),
     inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* Dark : glass encre */
+[data-theme="dark"] .overlay-root {
+  background: radial-gradient(
+      1000px 560px at 50% -5%,
+      rgba(215, 255, 55, 0.1) 0%,
+      transparent 60%
+    ),
+    rgba(10, 10, 10, 0.5);
+}
+
+[data-theme="dark"] .overlay-glass {
+  background: linear-gradient(
+    160deg,
+    rgba(38, 38, 38, 0.72) 0%,
+    rgba(251, 250, 247, 0.06) 100%
+  );
+  border: 1px solid rgba(251, 250, 247, 0.16);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
 /* Sélecteur de langue dans l'overlay */
@@ -345,7 +453,34 @@
 
 .lang-dd-item[data-active="true"] {
   background: var(--accent-subtle);
-  color: var(--accent);
+  color: var(--accent-fg);
+}
+
+/* Pastille d'un thème dans le menu de thème : un aperçu, donc des couleurs en
+   dur (papier + encre, encre + acide, aubergine), pas des tokens. */
+.theme-swatch {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+}
+.theme-swatch[data-swatch="light"] {
+  background: linear-gradient(135deg, #fbfaf7 50%, #d7ff37 50%);
+  border-color: #121212;
+}
+.theme-swatch[data-swatch="dark"] {
+  background: linear-gradient(135deg, #121212 50%, #d7ff37 50%);
+  border-color: #121212;
+}
+.theme-swatch[data-swatch="aubergine"] {
+  background: linear-gradient(135deg, #141015 50%, #54255a 50%);
+  border-color: #54255a;
+}
+.lang-dd-trigger .theme-swatch {
+  width: 14px;
+  height: 14px;
 }
 
 /* ============================================================================
@@ -410,9 +545,9 @@
   animation: shimmer 3s linear infinite;
 }
 
-/* Light mode : blanc invisible sur le glass clair → shimmer aubergine */
-[data-theme="signature-light"] .count-shimmer {
-  background-image: linear-gradient(100deg, #54255a 15%, #9d4edd 50%, #54255a 85%);
+/* Light : blanc invisible sur le glass clair → shimmer encre */
+[data-theme="light"] .count-shimmer {
+  background-image: linear-gradient(100deg, #121212 15%, #5d5b57 50%, #121212 85%);
 }
 
 /* ============================================================================
@@ -495,7 +630,7 @@ body.cursor-hidden * {
 }
 .cursor-poked {
   transform: translateY(-2px) scale(1.08);
-  box-shadow: 0 10px 26px rgba(84, 37, 90, 0.4);
+  box-shadow: 0 10px 26px color-mix(in oklab, var(--brand) 40%, transparent);
 }
 
 /* ============================================================================
@@ -509,13 +644,13 @@ body.cursor-hidden * {
 /* html reçoit la couleur du footer → l'overscroll (bas de page, sous le footer)
    matche le footer, quel que soit le thème. */
 html {
-  background: var(--bg-elev);
+  background: var(--foot-bg);
 }
 
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font-dm-sans), system-ui, sans-serif;
+  font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: color 0.3s ease;
@@ -538,16 +673,80 @@ a {
    ============================================================================ */
 
 .font-display {
-  font-family: var(--font-sora), var(--font-dm-sans), sans-serif;
-  letter-spacing: var(--letter-tight);
+  font-family: var(--font-h3);
+  letter-spacing: var(--h3-tracking);
+}
+
+/* H1 : Space Grotesk 700 serré sur light et dark, Sora 800 sur aubergine. Écrit
+   hors couche pour l'emporter sur font-extrabold et leading-tight. */
+h1.font-display {
+  font-family: var(--font-h1);
+  font-weight: var(--h1-weight);
+  letter-spacing: var(--h1-tracking);
+  line-height: var(--h1-lh);
+}
+
+/* Titres de section. Light et dark : Instrument Serif 400 (une seule graisse,
+   d'où le font-weight écrit ici contre font-bold). Aubergine : Sora 700 aux
+   tailles d'avant. .section-title-sm pour les titres plus discrets (Stack). */
+.section-title,
+.section-title-sm {
+  font-family: var(--font-h2);
+  font-weight: var(--h2-weight);
+  letter-spacing: var(--h2-tracking);
+  line-height: var(--h2-lh);
+}
+.section-title {
+  font-size: var(--h2-size);
+}
+.section-title-sm {
+  font-size: var(--h2-size-sm);
+}
+
+/* Espace sous le titre d'une section de la home, avant ses cartes. */
+.section-head {
+  margin-bottom: var(--section-gap);
+}
+
+/* H3, titres de carte : 27 px sur light et dark. */
+.card-title {
+  font-family: var(--font-h3);
+  font-weight: var(--h3-weight);
+  letter-spacing: var(--h3-tracking);
+  font-size: var(--h3-size);
+  line-height: 1.1;
 }
 
 /* Nav — styles de base ; les thèmes peuvent surcharger sans !important */
 .nav-bar {
   background: color-mix(in oklab, var(--bg-elev) 85%, transparent);
   border-bottom: 1px solid var(--border);
+  transition: background-color 0.2s ease;
   backdrop-filter: blur(12px) saturate(150%);
   -webkit-backdrop-filter: blur(12px) saturate(150%);
+}
+
+/* Light et dark : la nav de la maquette, sur le fond de page et sans filet. */
+[data-theme="light"] .nav-bar,
+[data-theme="dark"] .nav-bar {
+  background: color-mix(in oklab, var(--bg) 88%, transparent);
+  border-bottom-color: transparent;
+}
+
+/* Logo : Instrument Serif 28 px sur light et dark, Sora gras sur aubergine. */
+.nav-logo {
+  font-family: var(--font-h3);
+  letter-spacing: var(--h3-tracking);
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+[data-theme="light"] .nav-logo,
+[data-theme="dark"] .nav-logo {
+  font-family: var(--font-h2);
+  font-weight: 400;
+  font-size: 28px;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
 }
 
 /* Séparateur de section : un filet discret, pas une bordure de boite. */
@@ -559,7 +758,7 @@ a {
 
 /* Captures de /nrc et de la home : la visionneuse est un <dialog> natif. */
 .nrc-slider-handle:focus-visible .nrc-slider-knob {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-label);
   outline-offset: 2px;
 }
 .nrc-lightbox {
@@ -609,7 +808,7 @@ a {
 /* Panneau sans bordure : un aplat teinté, la hiérarchie vient de l'espace. */
 .panel {
   background: var(--bg-elev);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-card);
   transition: background 0.2s ease;
 }
 
@@ -620,6 +819,19 @@ a {
 
 .panel.card-featured {
   background: var(--card-feature);
+}
+
+/* Action tertiaire : un lien en texte, couleur d'accent lisible (ultraviolet
+   sur light, acide sur dark, mauve sur aubergine), souligné au survol. Le même
+   partout : LinkedIn des citations, liens de fin de section, "…" du hero. */
+.link-tertiary {
+  color: var(--accent-label);
+  font-weight: 500;
+  text-decoration: none;
+}
+.link-tertiary:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* Post-it du cas Huey (/nrc/huey) : derogation voulue a "pas de pilules,
@@ -670,8 +882,32 @@ a {
    scopé à #stack pour ne pas toucher .pill ailleurs (music-quality-upgrader, PTR).
    ============================================================================ */
 
+#stack .pill {
+  gap: 8px;
+}
+#stack .pill svg {
+  width: 18px;
+  height: 18px;
+}
+
 #stack .pill[data-fixed="true"] {
   cursor: default;
+}
+
+/* Light et dark : les 14 pastilles, un quart plus petites que la maquette
+   (texte 13.5 px / 500, icône de 19.5 px, 9 px d'écart). Aubergine garde la
+   pastille compacte d'avant. */
+[data-theme="light"] #stack .pill,
+[data-theme="dark"] #stack .pill {
+  gap: 9px;
+  padding: 9px 18px 9px 12px;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+[data-theme="light"] #stack .pill svg,
+[data-theme="dark"] #stack .pill svg {
+  width: 19.5px;
+  height: 19.5px;
 }
 
 #stack .pill[data-fixed="true"]:hover {
@@ -726,7 +962,7 @@ a {
   padding: 3px 10px;
   border-radius: 999px;
   background: var(--accent-subtle);
-  color: var(--accent);
+  color: var(--accent-fg);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.03em;
@@ -801,6 +1037,50 @@ a {
   background: var(--bg-elev);
 }
 
+/* Light et dark : boutons et pastilles de la maquette. Primaire = acide plein
+   à l'encre, secondaire = filet de 1 px à la couleur du texte. Les .btn-ghost
+   de petite taille ailleurs gardent leur gabarit, seul le contour change. */
+[data-theme="light"] .btn-accent,
+[data-theme="dark"] .btn-accent {
+  font-size: 0.875rem; /* le gabarit .cta */
+  font-weight: 600;
+  padding: 12px 20px;
+}
+[data-theme="light"] .btn-ghost,
+[data-theme="dark"] .btn-ghost {
+  border-color: var(--text);
+}
+[data-theme="light"] .btn-ghost:hover,
+[data-theme="dark"] .btn-ghost:hover {
+  background: var(--accent-subtle);
+}
+/* Boutons du hero : "Me contacter" est le primaire acide, l'autre le contour.
+   Sur aubergine les deux restent les contours d'avant. */
+[data-theme="light"] .hero-btn,
+[data-theme="dark"] .hero-btn {
+  font-size: 17px;
+  font-weight: 500;
+  padding: 14px 28px;
+}
+[data-theme="light"] .hero-btn-primary,
+[data-theme="dark"] .hero-btn-primary {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: transparent;
+  padding: 15px 30px;
+}
+[data-theme="light"] .hero-btn-primary:hover,
+[data-theme="dark"] .hero-btn-primary:hover {
+  background: var(--accent);
+  opacity: 0.88;
+}
+
+/* Pastilles : fond transparent et filet, comme la stack de la maquette. */
+[data-theme="light"] .pill,
+[data-theme="dark"] .pill {
+  background: transparent;
+}
+
 /* Dans le verre du disclaimer ou de l'overlay, --bg-elev se lit presque blanc
    en clair : un voile du texte, légèrement plus sombre, au survol et au clic. */
 .overlay-glass .btn-ghost:hover {
@@ -833,7 +1113,9 @@ a {
   --bg-card: var(--card-feature);
   --text: var(--card-feature-text);
   --accent: color-mix(in oklab, var(--card-feature-text) 90%, transparent);
-  --text-muted: color-mix(in oklab, var(--card-feature-text) 62%, transparent);
+  --accent-fg: var(--card-feature-text);
+  --role: var(--card-feature-text);
+  --text-muted: var(--card-feature-muted);
   --tag-bg: color-mix(in oklab, var(--card-feature-text) 18%, var(--card-feature));
   --tag-text: var(--card-feature-text);
   --border: color-mix(in oklab, var(--card-feature-text) 22%, transparent);
@@ -903,19 +1185,35 @@ a {
    celle de la ligne la plus longue du titre ("Management"), mesurée en em de la
    taille du titre (--hero-fs suit text-7xl puis text-8xl), pour que l'intro
    s'aligne sous lui. Sur mobile le bloc reste pleine largeur. "Management"
-   mesure 6.52 em à 96 px, d'où 6.55 : à re-mesurer si la police du titre change. */
+   mesure 6.52 em à 96 px en Sora, d'où 6.55 : --hero-title-em est par thème,
+   à re-mesurer si la police du titre change. */
 .hero-block {
-  --hero-fs: 4.5rem;
-  --hero-title-em: 6.55; /* "Management" fait 6.52 em, mesuré à 96 px */
+  --hero-fs: 3rem; /* text-5xl */
+}
+.hero-block h1 {
+  font-size: var(--hero-fs);
 }
 @media (min-width: 640px) {
   .hero-block {
+    --hero-fs: 4.5rem; /* text-7xl */
     max-width: calc(var(--hero-fs) * var(--hero-title-em));
   }
 }
 @media (min-width: 768px) {
   .hero-block {
-    --hero-fs: 6rem;
+    --hero-fs: 6rem; /* text-8xl */
+  }
+}
+/* Light et dark : le titre de la maquette, de 44 px (mobile) à 112 px. La
+   largeur du bloc suit la même taille, en em, donc l'intro reste sous lui. */
+[data-theme="light"] .hero-block,
+[data-theme="dark"] .hero-block {
+  --hero-fs: clamp(2.75rem, 12vw, 4rem);
+}
+@media (min-width: 640px) {
+  [data-theme="light"] .hero-block,
+  [data-theme="dark"] .hero-block {
+    --hero-fs: clamp(4rem, 8vw, 6rem);
   }
 }
 
@@ -926,7 +1224,8 @@ a {
   display: inline;
   margin: -0.5rem -0.35rem;
   padding: 0.5rem 0.35rem;
-  color: var(--accent);
+  color: var(--accent-label);
+  font-weight: 700;
   font: inherit;
   font-size: 1.25em;
   cursor: pointer;
@@ -945,5 +1244,336 @@ a {
 @media (min-width: 640px) {
   .hero-more-desk {
     display: inline;
+  }
+}
+
+/* ============================================================================
+   CITATIONS, IMPACT, VISUELS DE CARTE — light et dark d'abord, aubergine garde
+   le rendu d'avant dans ses propres règles.
+   ============================================================================ */
+
+/* Citation : pastille acide de 40 px à gauche du texte (light, dark). */
+.quote {
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  padding: 0 8px;
+}
+.quote-mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-family: var(--font-h2);
+  font-size: 34px;
+  line-height: 1;
+  padding-top: 12px;
+  box-sizing: border-box;
+}
+/* Aubergine : le grand guillemet mauve, au-dessus du texte. */
+[data-theme="aubergine"] .quote {
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+}
+[data-theme="aubergine"] .quote-mark {
+  display: block;
+  width: auto;
+  height: auto;
+  background: none;
+  color: var(--accent-fg);
+  font-family: var(--font-h3);
+  font-weight: 700;
+  font-size: 2.75rem;
+  line-height: 1;
+  padding: 0;
+  margin: 0.375rem 0 0.25rem;
+}
+
+/* Impact : plus de libellé, seulement le chiffre, en gras sous un filet (light,
+   dark). Aubergine le garde en texte courant, sans filet. */
+.impact {
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+}
+.impact ul {
+  font-size: 1rem;
+  font-weight: 600;
+}
+[data-theme="aubergine"] .impact {
+  border-top: 0;
+  padding-top: 0;
+}
+[data-theme="aubergine"] .impact ul {
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+/* Capture dans une carte d'expérience : sans cadre sur light et dark, avec
+   le liseré et l'ombre d'avant sur aubergine. */
+.card-shot {
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow);
+}
+[data-theme="light"] .card-shot,
+[data-theme="dark"] .card-shot {
+  border: 0;
+  box-shadow: none;
+}
+
+/* Carte Builder. Aubergine : le gradient aux couleurs du projet, texte blanc.
+   Light et dark : panneau teinté, texte du thème, terminal sombre. Les
+   variables --bc-* sont lues par les enfants (titre, boutons, terminal). */
+.builder-card {
+  --bc-text: #ffffff;
+  --bc-sub: rgba(255, 255, 255, 0.85);
+  --bc-body: rgba(255, 255, 255, 0.78);
+  --bc-line: rgba(255, 255, 255, 0.5);
+  --bc-btn-bg: #ffffff;
+  --bc-btn-fg: var(--builder-b);
+  --bc-term: rgba(10, 6, 14, 0.55);
+  background: linear-gradient(150deg, var(--builder-a) 0%, var(--builder-b) 100%);
+  color: var(--bc-text);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  /* Même marges que la carte SpotA : 48 px en haut et en bas, 40 px sur les côtés. */
+  padding: 48px 40px;
+}
+@media (max-width: 639px) {
+  .builder-card {
+    padding: 32px 24px;
+  }
+}
+[data-theme="light"] .builder-card,
+[data-theme="dark"] .builder-card {
+  --bc-text: var(--text);
+  --bc-sub: var(--text);
+  --bc-body: var(--text-muted);
+  --bc-line: var(--text);
+  --bc-btn-bg: var(--text);
+  --bc-btn-fg: var(--bg);
+  --bc-term: #121212;
+  background: var(--bg-elev);
+  border-radius: var(--radius-card);
+  box-shadow: none;
+}
+[data-theme="aubergine"] .builder-title {
+  font-size: clamp(1.875rem, 1.45rem + 1.5vw, 2.25rem);
+  line-height: 1.2;
+}
+
+/* Pied de page : bandeau encre (light) ou acide (dark) de la maquette, avec le
+   grand titre. Aubergine : le pied discret d'avant, panneau et filet. */
+.site-footer {
+  background: var(--foot-bg);
+  color: var(--foot-text);
+}
+.footer-title {
+  font-family: var(--font-h1);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  font-size: clamp(24px, 3vw, 34px);
+}
+.footer-meta {
+  font-size: 15px;
+}
+[data-theme="aubergine"] .site-footer {
+  border-top: 1px solid var(--border);
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+[data-theme="aubergine"] .footer-title {
+  font-family: var(--font-body);
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.5;
+  font-size: 0.875rem;
+}
+[data-theme="aubergine"] .footer-meta {
+  font-size: 0.75rem;
+}
+
+/* Titres de page des études de cas (light, dark). La maquette va à 104 px sur
+   1120 px de large, les pages étant plus étroites ici (colonne de texte) on
+   plafonne à 80 px, /nrc en tête, les autres un cran sous. Aubergine garde les
+   tailles Tailwind posées sur chaque h1. */
+[data-theme="light"] .page-title-xl,
+[data-theme="dark"] .page-title-xl,
+[data-theme="light"] .page-title,
+[data-theme="dark"] .page-title {
+  font-size: clamp(34px, 4.6vw, 56px);
+  margin-bottom: 1.5rem;
+}
+
+/* Pastilles numérotées des études de cas : 40 px acide à l'encre sur light et
+   dark (28 px pour les étapes d'un écran), le chiffre ou la lettre en couleur
+   d'accent sans pastille sur aubergine. */
+.num-chip {
+  font-family: var(--font-h3);
+  font-weight: 700;
+  font-size: 1.875rem;
+  color: var(--accent-fg);
+}
+.num-chip-arrow {
+  font-size: 1.25rem;
+}
+.case-letter {
+  font-family: var(--font-h3);
+  font-weight: 700;
+  font-size: 0.875rem;
+  color: var(--accent-fg);
+}
+.case-title {
+  font-family: var(--font-h3);
+  font-weight: 700;
+  letter-spacing: var(--h3-tracking);
+  font-size: 1.125rem;
+}
+.step-chip {
+  font-family: var(--font-h3);
+  font-weight: 700;
+  font-size: 0.875rem;
+  color: var(--accent-fg);
+}
+[data-theme="light"] .num-chip,
+[data-theme="dark"] .num-chip,
+[data-theme="light"] .case-letter,
+[data-theme="dark"] .case-letter,
+[data-theme="light"] .step-chip,
+[data-theme="dark"] .step-chip {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-size: 15px;
+  line-height: 1;
+  justify-self: start;
+  flex: none;
+}
+[data-theme="light"] .num-chip-arrow,
+[data-theme="dark"] .num-chip-arrow {
+  font-size: 18px;
+}
+[data-theme="light"] .case-letter,
+[data-theme="dark"] .case-letter {
+  width: 32px;
+  height: 32px;
+  font-size: 14px;
+}
+[data-theme="light"] .step-chip,
+[data-theme="dark"] .step-chip {
+  width: 28px;
+  height: 28px;
+  font-size: 13px;
+}
+[data-theme="light"] .case-title,
+[data-theme="dark"] .case-title {
+  font-size: clamp(21px, 2.2vw, 26px);
+  line-height: 1.15;
+}
+[data-theme="light"] .num-row,
+[data-theme="dark"] .num-row,
+[data-theme="light"] .case-head,
+[data-theme="dark"] .case-head {
+  align-items: center;
+}
+[data-theme="light"] .num-row,
+[data-theme="dark"] .num-row {
+  align-items: start;
+}
+
+/* "Delivered in two years" (/nrc) : sur light et dark une carte encre, titre
+   de 32 px et lignes séparées d'un filet, comme la maquette. Aubergine garde la
+   liste à plat d'avant. La carte redéfinit les variables comme .card-featured. */
+.roadmap-title {
+  font-family: var(--font-h3);
+  font-weight: 700;
+  letter-spacing: var(--h3-tracking);
+  font-size: 1.125rem;
+  margin-bottom: 1rem;
+}
+[data-theme="light"] .roadmap-card,
+[data-theme="dark"] .roadmap-card {
+  --text: var(--card-feature-text);
+  --text-muted: var(--card-feature-muted);
+  --accent-fg: var(--card-feature-text);
+  --border: color-mix(in oklab, var(--card-feature-text) 16%, transparent);
+  background: var(--card-feature);
+  color: var(--card-feature-text);
+  border-radius: var(--radius-card);
+  padding: clamp(24px, 4vw, 40px);
+}
+[data-theme="light"] .roadmap-title,
+[data-theme="dark"] .roadmap-title {
+  font-size: 26px;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+}
+[data-theme="light"] .roadmap-list,
+[data-theme="dark"] .roadmap-list {
+  row-gap: 0;
+}
+[data-theme="light"] .roadmap-cell,
+[data-theme="dark"] .roadmap-cell {
+  border-top: 1px solid var(--border);
+  padding: 14px 0;
+  margin: 0;
+  font-size: 16px;
+}
+[data-theme="light"] dd.roadmap-cell,
+[data-theme="dark"] dd.roadmap-cell {
+  color: var(--text-muted);
+}
+@media (max-width: 639px) {
+  [data-theme="light"] dd.roadmap-cell,
+  [data-theme="dark"] dd.roadmap-cell {
+    border-top: 0;
+    padding-top: 0;
+  }
+}
+
+/* CTA de carte, un seul gabarit pour Builder, SpotA et Days : pastille de
+   14 px / 600, 12 px de haut et 20 px de large de marge. Seules les couleurs
+   changent d'une carte à l'autre, et l'alignement : chaque carte garde le sien. */
+.cta {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* Titre du hero (light, dark) : la police des titres de section, Instrument
+   Serif, plus lourde. Elle n'existe qu'en 400, le poids vient d'un trait de
+   0.02 em dans la couleur du texte (plus propre qu'un gras synthétique). La
+   largeur du bloc suit : --hero-title-em est mesuré pour cette police. */
+[data-theme="light"] .hero-block h1,
+[data-theme="dark"] .hero-block h1 {
+  font-family: var(--font-h2);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  -webkit-text-stroke: 0.022em currentColor;
+  paint-order: stroke fill;
+}
+
+/* Le titre serif est plus étroit que l'ancien : le bloc garde au moins 32 rem
+   pour que l'intro ne se réduise pas à une colonne de mots. */
+@media (min-width: 640px) {
+  [data-theme="light"] .hero-block,
+  [data-theme="dark"] .hero-block {
+    max-width: max(calc(var(--hero-fs) * var(--hero-title-em)), 32rem);
   }
 }

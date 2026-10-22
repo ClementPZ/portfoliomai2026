@@ -9,36 +9,37 @@ import { useLocale } from "./LocaleProvider";
 
 function Quote({ r }: { r: Reco }) {
   return (
-    <blockquote className="flex flex-col">
-      <span
-        aria-hidden
-        className="font-display font-bold leading-none mb-1 mt-1.5"
-        style={{ fontSize: "2.75rem", color: "var(--accent)" }}
-      >
+    <blockquote className="quote">
+      {/* Light et dark : la guillemet ouvrante dans une pastille acide de 40 px,
+          à gauche du texte. Aubergine : le grand guillemet mauve au-dessus. */}
+      <span aria-hidden className="quote-mark">
         &ldquo;
       </span>
-      <p className="text-lg leading-relaxed" style={{ color: "var(--text)" }}>
-        {r.quote}
-      </p>
-      <footer className="mt-4 flex items-baseline gap-2 flex-wrap text-sm">
-        <span className="font-display font-bold">{r.author}</span>
-        <span style={{ color: "var(--text-muted)" }}>· {r.title}</span>
-        <a
-          href={r.linkedin || "#"}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="relative z-20 hover:underline"
-          style={{ color: "var(--accent)" }}
-        >
-          LinkedIn ↗
-        </a>
-      </footer>
+      <div>
+        <p className="text-lg leading-relaxed" style={{ color: "var(--text)" }}>
+          {r.quote}
+        </p>
+        <footer className="mt-4 flex items-baseline gap-2 flex-wrap text-sm">
+          <span className="font-display font-bold">{r.author}</span>
+          <span style={{ color: "var(--text-muted)" }}>· {r.title}</span>
+          <a
+            href={r.linkedin || "#"}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link-tertiary relative z-20"
+          >
+            LinkedIn ↗
+          </a>
+        </footer>
+      </div>
     </blockquote>
   );
 }
 
-// Rayon des cartes d'expérience et de leurs visuels, 8px au plus.
-const CARD_RADIUS = 8;
+// Rayon des cartes d'expérience et de leurs visuels : 28 et 14 px sur light et
+// dark, 8 px sur aubergine, via les tokens du thème.
+const CARD_RADIUS = "var(--radius-card)";
+const IMG_RADIUS = "var(--radius-img)";
 // Les deux expériences santé ouvrent la home, côte à côte, chacune avec sa
 // citation dessous. Les autres passent dans PastExperiences.
 const FEATURED_IDS: WorkId[] = ["nrc", "episource"];
@@ -60,18 +61,17 @@ function ExperienceText({
   children?: React.ReactNode;
   compact?: boolean;
 }) {
-  const { t } = useLocale();
   const bullets = lx?.bullets ?? [];
   const impact = lx?.impact;
   return (
     <>
       <header className="flex items-baseline justify-between gap-4 mb-3">
-        <h3 className="font-display text-xl font-bold">{w.company}</h3>
+        <h3 className="card-title">{w.company}</h3>
         <span className="text-xs whitespace-nowrap" style={{ color: "var(--text-muted)" }}>
           {w.period}
         </span>
       </header>
-      <p className="text-sm font-medium mb-1" style={{ color: "var(--accent)" }}>
+      <p className="text-sm font-medium mb-1" style={{ color: "var(--role)" }}>
         {lx?.role}
       </p>
       <p className="text-xs mb-4" style={{ color: "var(--text-muted)" }}>
@@ -89,10 +89,7 @@ function ExperienceText({
       )}
 
       {!compact && impact && impact.length > 0 && (
-        <div className="mb-4">
-          <p className="text-sm mb-1.5 font-semibold" style={{ color: "var(--accent)" }}>
-            {t.impactLabel}
-          </p>
+        <div className="impact mb-4">
           <ul className="text-sm space-y-1" style={{ color: "var(--text)" }}>
             {impact.map((i) => (
               <li key={i}>{i}</li>
@@ -169,9 +166,9 @@ export function LastExperience() {
   );
 
   return (
-    <section id="work" className="max-w-6xl mx-auto px-6 py-12 sm:py-16">
-      <div className="mb-8">
-        <h2 className="font-display text-2xl sm:text-3xl font-bold">{t.workTitle}</h2>
+    <section id="work" className="max-w-6xl mx-auto px-6 py-16 sm:py-24">
+      <div className="section-head">
+        <h2 className="section-title">{t.workTitle}</h2>
       </div>
 
       <div className="grid gap-x-12 gap-y-6 lg:gap-y-8 lg:grid-flow-col relative lg:grid-cols-2 lg:grid-rows-[auto_1fr]">
@@ -200,12 +197,10 @@ export function LastExperience() {
                       width={visual.width}
                       height={visual.height}
                       loading="lazy"
-                      className="block w-full h-auto"
+                      className="card-shot block w-full h-auto"
                       style={{
-                        borderRadius: CARD_RADIUS,
+                        borderRadius: IMG_RADIUS,
                         ...(visual.white ? { background: "#ffffff" } : null),
-                        border: "1px solid var(--border-strong)",
-                        boxShadow: "var(--shadow)",
                       }}
                     />
                     <figcaption className="text-xs mt-2" style={{ color: "var(--text-muted)" }}>
@@ -231,40 +226,105 @@ export function LastExperience() {
   );
 }
 
+// Le bento de "Earlier experience", pour tous les thèmes : Le Wagon pleine
+// largeur (visuel à gauche, texte à droite), puis une rangée avec Seif sur
+// Welcomhere à gauche, deux cartes de même hauteur, et Devialet à droite à la
+// même hauteur totale, son visuel grandit pour la remplir. Une colonne sur
+// mobile. Une expérience hors de ces trois places passe en grille dessous.
+const BENTO_WIDE: WorkId = "lewagon";
+const BENTO_STACK: WorkId[] = ["seif", "welcomhere"];
+const BENTO_TALL: WorkId = "devialet";
+
 export function PastExperiences() {
   const { locale, t } = useLocale();
   const localized = workText[locale];
   const past = work.filter((x) => !FEATURED_IDS.includes(x.id));
+  const byId = (id: WorkId) => past.find((x) => x.id === id);
+  const wide = byId(BENTO_WIDE);
+  const stacked = BENTO_STACK.map(byId).filter((x): x is WorkItem => Boolean(x));
+  const tall = byId(BENTO_TALL);
+  const placed: WorkId[] = [BENTO_WIDE, ...BENTO_STACK, BENTO_TALL];
+  const rest = past.filter((x) => !placed.includes(x.id));
+
+  const cardClass = (w: WorkItem) => `panel p-6 sm:p-8 flex flex-col${w.link ? " relative" : ""}`;
 
   return (
-    <section id="past" className="max-w-6xl mx-auto px-6 py-12 sm:py-16">
-      <div className="mb-8">
-        <h2 className="font-display text-2xl sm:text-3xl font-bold">{t.pastTitle}</h2>
+    <section id="past" className="max-w-6xl mx-auto px-6 py-16 sm:py-24">
+      <div className="section-head">
+        <h2 className="section-title">{t.pastTitle}</h2>
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2">
-        {past.map((w) => {
-          return (
-            <article
-              key={w.company + w.period}
-              className={`panel p-6 sm:p-7 flex flex-col${w.link ? " relative" : ""}`}
-              style={{ borderRadius: CARD_RADIUS }}
-            >
-              <CardLink w={w} />
-              <ExperienceText w={w} lx={localized[w.id]}>
+      <div className="grid gap-6">
+        {wide && (
+          <article
+            className={`panel p-6 sm:p-8 grid gap-6 md:grid-cols-2 md:gap-8${wide.link ? " relative" : ""}`}
+            style={{ borderRadius: CARD_RADIUS }}
+          >
+            <CardLink w={wide} />
+            {wide.photo && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={wide.photo}
+                alt={wide.company}
+                className="w-full h-full object-cover"
+                style={{ minHeight: 260, borderRadius: IMG_RADIUS }}
+              />
+            )}
+            <div className="flex flex-col">
+              <ExperienceText w={wide} lx={localized[wide.id]} />
+            </div>
+          </article>
+        )}
+
+        {(stacked.length > 0 || tall) && (
+          <div className="grid gap-6 lg:grid-cols-2">
+            <div className="grid gap-6 lg:grid-rows-2">
+              {stacked.map((w) => (
+                <article key={w.id} className={cardClass(w)} style={{ borderRadius: CARD_RADIUS }}>
+                  <CardLink w={w} />
+                  <ExperienceText w={w} lx={localized[w.id]} />
+                </article>
+              ))}
+            </div>
+            {tall && (
+              <article className={cardClass(tall)} style={{ borderRadius: CARD_RADIUS }}>
+                <CardLink w={tall} />
+                <ExperienceText w={tall} lx={localized[tall.id]}>
+                  {tall.photo && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={tall.photo}
+                      alt={tall.company}
+                      className="w-full mb-4 object-cover flex-1"
+                      style={{ minHeight: 227, borderRadius: IMG_RADIUS }}
+                    />
+                  )}
+                </ExperienceText>
+              </article>
+            )}
+          </div>
+        )}
+
+        {rest.length > 0 && (
+          <div className="grid gap-6 md:grid-cols-2">
+            {rest.map((w) => (
+              <article key={w.id} className={cardClass(w)} style={{ borderRadius: CARD_RADIUS }}>
+                <CardLink w={w} />
+                <ExperienceText w={w} lx={localized[w.id]}>
                   {w.photo && (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
                       src={w.photo}
                       alt={w.company}
                       className="w-full mb-4 object-cover"
-                      style={{ aspectRatio: "3 / 2", borderRadius: CARD_RADIUS }}
+                      style={{ aspectRatio: "3 / 2", borderRadius: IMG_RADIUS }}
                     />
                   )}
-              </ExperienceText>
-            </article>
-          );
-        })}
+                </ExperienceText>
+              </article>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

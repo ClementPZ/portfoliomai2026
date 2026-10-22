@@ -23,11 +23,11 @@ export function BuilderContent() {
         </div>
         <p
           className="text-sm font-semibold mb-4"
-          style={{ color: "var(--accent)" }}
+          style={{ color: "var(--accent-fg)" }}
         >
           {t.kicker}
         </p>
-        <h1 className="font-display font-extrabold text-4xl sm:text-6xl leading-tight mb-6">
+        <h1 className="font-display page-title font-extrabold text-4xl sm:text-6xl leading-tight mb-6">
           {t.title}
         </h1>
         <p
@@ -51,7 +51,7 @@ export function BuilderContent() {
         <div className="space-y-12">
           {t.sections.map((s) => (
             <section key={s.heading}>
-              <h2 className="font-display text-xl sm:text-2xl font-bold mb-3">{s.heading}</h2>
+              <h2 className="section-title-sm mb-3">{s.heading}</h2>
               <p className="text-base leading-relaxed" style={{ color: "var(--text-muted)" }}>
                 {s.body}
               </p>
@@ -64,14 +64,14 @@ export function BuilderContent() {
         </div>
 
         <section className="mt-12">
-          <h2 className="font-display text-xl sm:text-2xl font-bold mb-3">{t.status.heading}</h2>
+          <h2 className="section-title-sm mb-3">{t.status.heading}</h2>
           <p className="text-base leading-relaxed" style={{ color: "var(--text-muted)" }}>
             {t.status.body}
           </p>
         </section>
 
         <div className="mt-12">
-          <Link href="/nrc" className="hover:underline" style={{ color: "var(--accent)" }}>
+          <Link href="/nrc" className="link-tertiary">
             {t.nrcCta} →
           </Link>
         </div>

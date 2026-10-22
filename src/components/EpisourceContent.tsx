@@ -33,10 +33,10 @@ export function EpisourceContent() {
           </span>
         </div>
 
-        <p className="text-sm font-semibold mb-4" style={{ color: "var(--accent)" }}>
+        <p className="text-sm font-semibold mb-4" style={{ color: "var(--accent-fg)" }}>
           {t.kicker}
         </p>
-        <h1 className="font-display font-extrabold text-4xl sm:text-5xl leading-tight mb-4">
+        <h1 className="font-display page-title font-extrabold text-4xl sm:text-5xl leading-tight mb-4">
           Episource
         </h1>
         <p className="text-lg leading-relaxed max-w-2xl" style={{ color: "var(--text-muted)" }}>
@@ -51,12 +51,12 @@ export function EpisourceContent() {
           {visualsNotice[locale]}
         </p>
 
-        <hr className="section-rule mt-14" />
-        <section className="pt-14">
+        <hr className="section-rule mt-20" />
+        <section className="pt-20">
           <div className="grid gap-8">
             {bullets.map((body, i) => (
-              <div key={t.sectionTitles[i]} className="grid grid-cols-[3.5rem_1fr] items-baseline">
-                <span className="font-display text-3xl font-bold" style={{ color: "var(--accent)" }}>
+              <div key={t.sectionTitles[i]} className="num-row grid grid-cols-[3.5rem_1fr] items-baseline">
+                <span className="num-chip">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <div>
@@ -70,9 +70,9 @@ export function EpisourceContent() {
           </div>
         </section>
 
-        <hr className="section-rule mt-14" />
+        <hr className="section-rule mt-20" />
         <section id="click-to-code" className="pt-14 scroll-mt-20">
-          <h2 className="font-display text-2xl font-bold mb-2">{t.useCase.title}</h2>
+          <h2 className="section-title mb-2">{t.useCase.title}</h2>
           <p className="text-sm max-w-xl mb-7" style={{ color: "var(--text-muted)" }}>
             {t.useCase.intro}
           </p>

@@ -32,6 +32,12 @@ export const stack: { label: string; icon: string }[] = [
   { label: "Docker", icon: "docker" },
   { label: "VS Code", icon: "vscode" },
   { label: "Notion", icon: "notion" },
+  { label: "Python", icon: "python" },
+  { label: "Swift", icon: "swift" },
+  { label: "Flutter", icon: "flutter" },
+  { label: "Next.js", icon: "nextjs" },
+  { label: "TypeScript", icon: "typescript" },
+  { label: "Terminal", icon: "terminal" },
 ];
 
 // ============================================================================
@@ -340,11 +346,13 @@ export const interiorPhotos: InteriorPhoto[] = [
 ];
 
 // ============================================================================
-// Thèmes — V1 : identité unique "signature" (aubergine) en dark/light.
+// Thèmes — trois, au choix dans le menu de la nav : light et dark (identité
+// Avatar, papier ou encre avec l'acide), aubergine (l'ancien thème sombre).
 // Les 4 thèmes de marque (Spotify/Wise/Apple/Airbnb) sont ARCHIVÉS dans
 // /_archive (hors bundle). Voir _archive/README.md pour les réactiver.
 // ============================================================================
 
-export type ThemeId = "signature" | "signature-light";
+export const themeIds = ["light", "dark", "aubergine"] as const;
+export type ThemeId = (typeof themeIds)[number];
 
-export const defaultTheme: ThemeId = "signature-light";
+export const defaultTheme: ThemeId = "light";
