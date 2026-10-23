@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Lecteur de contrats</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  .result-head { margin-bottom: 20px; }
+  .doc-name { font-weight: 500; }
+  .point-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  .point-head h3 { margin: 0; }
+  .point-main { font-size: 18px; }
+  .tally { display: flex; gap: 8px; flex-wrap: wrap; }
+  .steps-list { list-style: none; padding: 0; margin: 20px 0 0; color: var(--muted); }
+  .steps-list li { padding: 4px 0; }
+  .steps-list li.done { color: var(--ink); }
+  .steps-list li.done::before { content: "✓ "; }
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="back" href="index.html" aria-label="Retour">←</a>
+  <a class="mark" href="index.html">avatar</a>
+  <span class="crumb">Maquette 1 sur 6 · Version générale</span>
+</div></header>
+
+<main>
+  <div class="hero"><div class="wrap">
+    <span class="tag">Lecteur de contrats</span>
+    <h1>Tu as signé quoi, exactement ?</h1>
+    <p class="sub">Dépose ton contrat de shooting, de pub ou de marque. On te dit en mots simples ce que tu as accepté sur ton image. C'est une lecture, pas un avis juridique.</p>
+  </div></div>
+
+  <!-- Step 1: drop -->
+  <section class="block" id="step-drop" style="padding-top:0"><div class="wrap">
+    <label class="drop" id="drop">
+      <input type="file" id="file" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg">
+      <strong>Dépose ton contrat ici</strong>
+      <span class="muted">PDF, Word ou photo du papier. Il reste sur ton ordinateur.</span>
+    </label>
+    <div class="row" style="margin-top:16px; justify-content:center">
+      <button class="btn ghost sm" type="button" id="example">Essayer avec un exemple</button>
+    </div>
+  </div></section>
+
+  <!-- Step 2: reading -->
+  <section class="reading" id="step-reading" hidden><div class="wrap" style="max-width:640px">
+    <p class="doc-name" id="reading-name"></p>
+    <div class="bar"><span id="reading-bar"></span></div>
+    <ul class="steps-list" id="reading-steps">
+      <li>Repérage des clauses sur ton image</li>
+      <li>Traduction en langage courant</li>
+      <li>Niveau de chaque point</li>
+    </ul>
+  </div></section>
+
+  <!-- Step 3: result -->
+  <section class="block" id="step-result" hidden style="padding-top:0"><div class="wrap">
+    <div class="spread result-head">
+      <div>
+        <p class="doc-name" id="result-name" style="margin:0"></p>
+        <p class="muted small" style="margin:4px 0 0">12 pages · 4 points sur ton image</p>
+      </div>
+      <div class="tally">
+        <span class="lvl ok">1 ok</span>
+        <span class="lvl check">1 à vérifier</span>
+        <span class="lvl discuss">2 à discuter</span>
+      </div>
+    </div>
+
+    <div class="grid g2">
+      <article class="card">
+        <div class="point-head"><h3>Ce que tu cèdes</h3><span class="lvl discuss">à discuter</span></div>
+        <p class="point-main">Ton image et ta voix dans les photos et vidéos du shooting, pour la pub de la marque. Et aussi le droit d'en faire des « déclinaisons », y compris par intelligence artificielle.</p>
+        <p class="muted">Les photos, c'est prévu. Les déclinaisons par IA, c'est un usage de plus, que rien ne limite dans le texte.</p>
+        <details><summary>Voir la clause, article 5.2</summary>
+          <blockquote>« Le Modèle autorise la Société à réaliser toute déclinaison, adaptation ou modification des Images, par tout procédé connu ou à venir, y compris par intelligence artificielle. »</blockquote>
+        </details>
+      </article>
+
+      <article class="card">
+        <div class="point-head"><h3>Durée</h3><span class="lvl check">à vérifier</span></div>
+        <p class="point-main">3 ans à partir de la première diffusion, puis 3 ans de plus si personne ne dit rien.</p>
+        <p class="muted">Le renouvellement est automatique. Pour l'arrêter, il faut prévenir 3 mois avant la fin. Note la date.</p>
+        <details><summary>Voir la clause, article 7</summary>
+          <blockquote>« La présente autorisation est consentie pour une durée de trois ans, renouvelable une fois par tacite reconduction, sauf dénonciation par lettre recommandée trois mois avant son terme. »</blockquote>
+        </details>
+      </article>
+
+      <article class="card">
+        <div class="point-head"><h3>Territoire</h3><span class="lvl ok">ok</span></div>
+        <p class="point-main">France, Belgique et Suisse.</p>
+        <p class="muted">C'est cohérent avec une campagne annoncée sur ces trois pays.</p>
+        <details><summary>Voir la clause, article 6</summary>
+          <blockquote>« L'exploitation est autorisée sur les territoires suivants : France métropolitaine, Belgique, Suisse. »</blockquote>
+        </details>
+      </article>
+
+      <article class="card">
+        <div class="point-head"><h3>Retrait possible</h3><span class="lvl discuss">à discuter</span></div>
+        <p class="point-main">Rien n'est prévu pour retirer ton accord avant la fin.</p>
+        <p class="muted">Si tu changes d'avis dans un an, le contrat ne dit pas comment faire. Ça se demande au moment de signer, ou à la prochaine version.</p>
+        <details><summary>Ce que dit le contrat</summary>
+          <blockquote>Aucune clause de retrait ou de résiliation anticipée n'a été trouvée dans les 12 pages.</blockquote>
+        </details>
+      </article>
+    </div>
+
+    <div class="card soft" style="margin-top:28px">
+      <p class="small muted" style="margin-bottom:12px">Une question à poser au client</p>
+      <p class="ask">« Les déclinaisons par IA de l'article 5.2, elles servent à quoi, et est-ce que je peux les valider avant qu'elles sortent ? »</p>
+      <div class="row">
+        <button class="btn ink sm" type="button" id="copy">Copier la question</button>
+        <button class="btn ghost sm" type="button" id="again">Lire un autre contrat</button>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="closing" id="closing" hidden><div class="wrap">
+    <h2>Ton image a de la valeur. Tu veux la garder ?</h2>
+    <p>Crée ton double, vérifié et signé, et décide toi-même de qui l'utilise et pour combien de temps.</p>
+    <a class="btn" href="2-replica.html">Découvrir mon double</a>
+  </div></section>
+</main>
+
+<footer class="foot"><div class="wrap">Maquette · données fictives · cette lecture ne remplace pas un avis juridique. Pour un doute sérieux, parle à un avocat.</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  // Mockup only: the file is never read, only its name is shown.
+  var $ = function (id) { return document.getElementById(id); };
+  function toast(msg) { var t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove('on'); }, 2600); }
+
+  function start(name) {
+    $('step-drop').hidden = true;
+    $('step-reading').hidden = false;
+    $('reading-name').textContent = name;
+    $('result-name').textContent = name;
+    var items = document.querySelectorAll('#reading-steps li');
+    items.forEach(function (li) { li.classList.remove('done'); });
+    $('reading-bar').style.width = '0';
+    items.forEach(function (li, i) {
+      setTimeout(function () { li.classList.add('done'); $('reading-bar').style.width = ((i + 1) / items.length * 100) + '%'; }, 550 * (i + 1));
+    });
+    setTimeout(function () {
+      $('step-reading').hidden = true;
+      $('step-result').hidden = false;
+      $('closing').hidden = false;
+      $('step-result').scrollIntoView({ block: 'start' });
+    }, 550 * items.length + 400);
+  }
+
+  $('file').addEventListener('change', function () { if (this.files[0]) start(this.files[0].name); });
+  var drop = $('drop');
+  drop.addEventListener('dragover', function (e) { e.preventDefault(); drop.classList.add('over'); });
+  drop.addEventListener('dragleave', function () { drop.classList.remove('over'); });
+  drop.addEventListener('drop', function (e) {
+    e.preventDefault(); drop.classList.remove('over');
+    var f = e.dataTransfer.files[0];
+    start(f ? f.name : 'contrat.pdf');
+  });
+  $('example').addEventListener('click', function () { start('Autorisation droit à l\'image, Maison Ortie, campagne automne 2026.pdf'); });
+  $('again').addEventListener('click', function () {
+    $('step-result').hidden = true; $('closing').hidden = true; $('step-drop').hidden = false; $('file').value = '';
+    window.scrollTo(0, 0);
+  });
+  $('copy').addEventListener('click', function () {
+    var text = document.querySelector('.ask').textContent;
+    try { navigator.clipboard.writeText(text).then(function () { toast('Question copiée.'); }, function () { toast('Copie impossible ici, sélectionne le texte.'); }); }
+    catch (e) { toast('Copie impossible ici, sélectionne le texte.'); }
+  });
+</script>
+</body>
+</html>

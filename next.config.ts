@@ -20,7 +20,7 @@ const nextConfig: NextConfig = {
         source: "/.well-known/apple-app-site-association",
         headers: [{ key: "Content-Type", value: "application/json" }],
       },
-      // Unlisted early access page: no sitemap entry, no link from the site.
+      // Unlisted avatar pages (gallery, landing, mockups): no sitemap entry, no link from the site.
       {
         source: "/avatar/:path*",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
@@ -29,8 +29,11 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     return [
-      // Static page in public/avatar, served at /avatar.
+      // Static pages in public/avatar. /avatar is the gallery, and /avatar/<page>
+      // serves public/avatar/<page>.html (landing, 1-contrats, ...). Real files
+      // win over rewrites, so fonts and the .html addresses still resolve.
       { source: "/avatar", destination: "/avatar/index.html" },
+      { source: "/avatar/:page", destination: "/avatar/:page.html" },
     ];
   },
   async redirects() {

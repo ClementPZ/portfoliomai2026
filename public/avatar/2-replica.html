@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Réplica</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  .stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 40px; align-items: center; }
+  .stage .ph { max-width: 420px; width: 100%; margin: 0 auto; }
+  .badges { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0 10px; }
+  .badge-note { min-height: 3.2em; color: var(--muted); margin: 0; }
+  .use { text-align: left; cursor: pointer; width: 100%; transition: border-color .15s ease; }
+  .use:hover { border-color: var(--ink); }
+  .use[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+  .use .n { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 14px; margin-bottom: 22px; }
+  .use .soon { float: right; font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px; }
+  .strip { margin-top: 16px; }
+  .strip .ph { aspect-ratio: 9 / 13; }
+  .phases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; counter-reset: p; }
+  .phase { border-top: 2px solid var(--line); padding: 18px 18px 0 0; }
+  .phase.now { border-top-color: var(--ink); }
+  .phase b { display: block; font-family: var(--serif); font-weight: 400; font-size: 32px; line-height: 1.1; }
+  .phase .when { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  @media (max-width: 760px) { .stage, .phases { grid-template-columns: 1fr; } .phase { padding-bottom: 14px; } }
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="back" href="index.html" aria-label="Retour">←</a>
+  <a class="mark" href="index.html">avatar</a>
+  <span class="crumb">Maquette 2 sur 6 · Version générale</span>
+</div></header>
+
+<main>
+  <div class="hero"><div class="wrap stage">
+    <div class="ph" aria-label="Emplacement de ton double, silhouette"></div>
+    <div>
+      <span class="tag">Réplica</span>
+      <h1>Toi, en mieux disponible.</h1>
+      <p class="sub">Ton double joue les trends pendant que tu vis ta vie. Il ne ressemble qu'à toi, et il ne sort qu'avec ton accord.</p>
+      <div class="badges" role="group" aria-label="Ce que garantit chaque image">
+        <button class="badge" type="button" data-note="Ton identité est contrôlée une fois, avec une pièce et une preuve de vie. Ton double est lié à cette identité." aria-pressed="false"><i></i>Vérifié</button>
+        <button class="badge" type="button" data-note="Chaque export porte une étiquette IA signée (C2PA). Ton public sait que c'est ton double." aria-pressed="false"><i></i>Signé</button>
+        <button class="badge" type="button" data-note="Ton double s'entraîne et tourne sur ton ordinateur. Tes photos ne nourrissent le modèle de personne." aria-pressed="false"><i></i>À toi</button>
+      </div>
+      <p class="badge-note" id="badge-note">Touche un badge pour voir ce qu'il veut dire.</p>
+      <div class="row" style="margin-top:20px">
+        <button class="btn" type="button" id="create">Créer mon double</button>
+      </div>
+    </div>
+  </div></div>
+
+  <section class="block"><div class="wrap">
+    <h2>Ce que ton double fait pour toi</h2>
+    <div class="grid g3" role="group" aria-label="Usages">
+      <button class="card use" type="button" data-use="trend" aria-pressed="true">
+        <span class="n">1</span>
+        <h3>Suivre une trend</h3>
+        <p class="muted">Le vlog du dernier jour de Pompéi, la parodie d'espion de la semaine. Tu choisis la trend, ton double joue dedans.</p>
+      </button>
+      <button class="card use" type="button" data-use="platforms" aria-pressed="false">
+        <span class="n">2</span>
+        <h3>Publier sur tes plateformes</h3>
+        <p class="muted">Instagram, TikTok, Snapchat. Les formats sont prêts, l'étiquette IA est déjà dedans.</p>
+      </button>
+      <button class="card use" type="button" data-use="fans" aria-pressed="false">
+        <span class="soon">Plus tard</span>
+        <span class="n">3</span>
+        <h3>Ouvrir l'accès à tes fans</h3>
+        <p class="muted">Des contenus de ton double réservés à ceux qui te suivent vraiment. Tu fixes le prix.</p>
+      </button>
+    </div>
+    <div class="grid g4 strip" id="strip"></div>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <h2>Dans quel ordre</h2>
+    <div class="phases">
+      <div class="phase now"><span class="when">D'abord</span><b>Photo</b><p class="muted">Ton double en images, pour tes posts et tes stories.</p></div>
+      <div class="phase"><span class="when">Ensuite</span><b>Vidéo</b><p class="muted">Ton double qui bouge et qui parle, pour les formats courts.</p></div>
+      <div class="phase"><span class="when">Plus tard</span><b>Accès payant</b><p class="muted">Tes fans paient pour des contenus de ton double, et tu encaisses.</p></div>
+    </div>
+  </div></section>
+</main>
+
+<dialog id="dlg">
+  <h3>Créer ton double</h3>
+  <p class="muted">Trois étapes, une seule fois.</p>
+  <ol>
+    <li><b>Vérifie ton identité.</b> Une pièce et une preuve de vie.</li>
+    <li><b>Ajoute 5 photos de toi.</b> Des photos de ta vie, pas besoin de studio.</li>
+    <li><b>Ton double s'entraîne sur ta machine.</b> Environ 1 h 30 sur un Mac récent. Tu peux fermer l'écran.</li>
+  </ol>
+  <div class="row">
+    <button class="btn" type="button" id="go">Commencer</button>
+    <button class="btn ghost" type="button" id="cancel">Plus tard</button>
+  </div>
+</dialog>
+
+<footer class="foot"><div class="wrap">Maquette · données fictives · le produit n'est pas encore disponible.</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  var $ = function (id) { return document.getElementById(id); };
+  function toast(msg) { var t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove('on'); }, 2600); }
+
+  // Badges explain themselves.
+  var badges = document.querySelectorAll('.badge');
+  badges.forEach(function (b) {
+    b.addEventListener('click', function () {
+      badges.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+      $('badge-note').textContent = b.dataset.note;
+    });
+  });
+
+  // Usage cards drive the preview strip.
+  var previews = {
+    trend: ['Pompéi, dernier jour', 'Parodie d\'espion', 'Vlog dinosaures', 'Conte de Noël'],
+    platforms: ['Post Instagram', 'Story', 'TikTok', 'Snapchat'],
+    fans: ['Coulisses', 'Série privée', 'Message vidéo', 'Pack du mois']
+  };
+  var tones = [['#ece7dc', '#cdc6b6'], ['#e3e9dc', '#c3cdb6'], ['#ebe1db', '#cdbcb2'], ['#e1e4ea', '#bfc4cf']];
+  function renderStrip(key) {
+    $('strip').innerHTML = previews[key].map(function (label, i) {
+      return '<div class="ph blur" style="--tone-a:' + tones[i][0] + ';--tone-b:' + tones[i][1] + '"><div class="ph-label"><span>' + label + '</span><span>IA · signé</span></div></div>';
+    }).join('');
+  }
+  var uses = document.querySelectorAll('.use');
+  uses.forEach(function (u) {
+    u.addEventListener('click', function () {
+      uses.forEach(function (o) { o.setAttribute('aria-pressed', o === u ? 'true' : 'false'); });
+      renderStrip(u.dataset.use);
+    });
+  });
+  renderStrip('trend');
+
+  var dlg = $('dlg');
+  $('create').addEventListener('click', function () { dlg.showModal(); });
+  $('cancel').addEventListener('click', function () { dlg.close(); });
+  $('go').addEventListener('click', function () { dlg.close(); toast('Maquette : le parcours s\'arrête ici.'); });
+</script>
+</body>
+</html>

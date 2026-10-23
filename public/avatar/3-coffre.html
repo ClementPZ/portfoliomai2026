@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Coffre de droits</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  .alert { display: flex; gap: 18px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; background: var(--discuss-bg); color: var(--discuss-fg); border-radius: 24px; padding: 20px 24px; margin-bottom: 28px; }
+  .alert p { margin: 0; color: var(--ink); max-width: 60ch; }
+  .alert b { display: block; margin-bottom: 4px; color: var(--discuss-fg); }
+  .stats { margin-bottom: 28px; }
+  .stat b { display: block; font-weight: 500; font-size: 44px; font-variant-numeric: tabular-nums; line-height: 1; margin-bottom: 6px; }
+  .vault { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  .deal { width: 100%; text-align: left; cursor: pointer; display: block; margin-bottom: 10px; }
+  .deal[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+  .deal-top { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .deal-who { font-weight: 500; font-size: 18px; }
+  .deal-what { color: var(--muted); margin: 4px 0 14px; font-size: 15px; }
+  .count { font-variant-numeric: tabular-nums; font-size: 14px; white-space: nowrap; }
+  .count.soon { color: var(--discuss-fg); font-weight: 500; }
+  .deal .bar { height: 4px; margin-top: 10px; }
+  .withdrawn { opacity: .55; }
+  .detail { position: sticky; top: 16px; }
+  .detail h3 { margin-bottom: 4px; }
+  @media (max-width: 860px) { .vault { grid-template-columns: 1fr; } .detail { position: static; } }
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="back" href="index.html" aria-label="Retour">←</a>
+  <a class="mark" href="index.html">avatar</a>
+  <span class="crumb">Maquette 3 sur 6 · Version générale</span>
+</div></header>
+
+<main>
+  <div class="hero"><div class="wrap">
+    <span class="tag">Coffre de droits</span>
+    <h1>Qui utilise ton image, en ce moment ?</h1>
+    <p class="sub">Tous tes accords au même endroit. Qui, pour quoi, jusqu'à quand. Et ce que chacun a le droit de voir de toi.</p>
+  </div></div>
+
+  <section class="block" style="padding-top:0"><div class="wrap">
+    <div class="alert" id="alert" role="alert">
+      <div>
+        <b>Ton image est utilisée sans accord enregistré</b>
+        <p>Une publicité de « Vélo Brume » sur Instagram montre une photo de toi. Repérée le 21 octobre. Aucun accord avec cette marque dans ton coffre.</p>
+      </div>
+      <div class="row">
+        <button class="btn ghost sm" type="button" id="forgot">C'est un accord oublié</button>
+        <button class="btn ink sm" type="button" id="takedown">Demander le retrait</button>
+      </div>
+    </div>
+
+    <div class="grid g3 stats">
+      <div class="card soft stat"><b id="stat-active">4</b><span class="muted">accords en cours</span></div>
+      <div class="card soft stat"><b id="stat-soon">1</b><span class="muted">expire dans moins de 30 jours</span></div>
+      <div class="card soft stat"><b id="stat-alerts">1</b><span class="muted">usage sans accord</span></div>
+    </div>
+
+    <div class="vault">
+      <div id="deals" role="group" aria-label="Accords"></div>
+      <aside class="card detail" id="detail" aria-live="polite"></aside>
+    </div>
+  </div></section>
+</main>
+
+<dialog id="dlg">
+  <h3 id="dlg-title">Retirer ton accord</h3>
+  <p class="muted" id="dlg-text"></p>
+  <div class="row">
+    <button class="btn" type="button" id="confirm">Confirmer le retrait</button>
+    <button class="btn ghost" type="button" id="cancel">Garder l'accord</button>
+  </div>
+</dialog>
+
+<footer class="foot"><div class="wrap">Maquette · données fictives · le retrait d'un accord suit ce que prévoit ton contrat.</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  var $ = function (id) { return document.getElementById(id); };
+  function toast(msg) { var t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove('on'); }, 2600); }
+
+  var DAY = 86400000, now = Date.now();
+  // Fictional agreements. End dates are set from today so the countdown always reads plausibly.
+  var deals = [
+    { id: 'tilleul', who: 'Café Tilleul', what: 'Vidéo de 15 secondes, pub Instagram et TikTok', total: 90, left: 12.18, notice: 'Le contrat prévoit un préavis de 7 jours.', reveal: { visage: true, voix: true, nom: false, ville: false, double: false } },
+    { id: 'ortie', who: 'Maison Ortie', what: 'Photos du shooting de septembre, site et réseaux', total: 1095, left: 1052.4, notice: 'Le contrat ne prévoit pas de retrait : ta demande sera une négociation.', reveal: { visage: true, voix: false, nom: true, ville: false, double: false } },
+    { id: 'nord', who: 'Agence Nord et Sel', what: 'Ta voix pour une pub radio', total: 180, left: 58.6, notice: 'Le contrat prévoit un préavis de 30 jours.', reveal: { visage: false, voix: true, nom: false, ville: false, double: false } },
+    { id: 'lumen', who: 'Studio Lumen', what: 'Ton double IA, 3 images pour une trend « Pompéi »', total: 60, left: 41.3, notice: 'Accord passé depuis ton double : le retrait est immédiat.', reveal: { visage: true, voix: false, nom: true, ville: false, double: true } }
+  ];
+  deals.forEach(function (d) { d.end = now + d.left * DAY; });
+  var labels = { visage: 'Ton visage', voix: 'Ta voix', nom: 'Ton nom', ville: 'Ta ville', double: 'Ton double IA' };
+  var selected = 'tilleul';
+
+  function remaining(d) {
+    var ms = Math.max(0, d.end - Date.now());
+    var j = Math.floor(ms / DAY), h = Math.floor(ms % DAY / 3600000), m = Math.floor(ms % 3600000 / 60000), s = Math.floor(ms % 60000 / 1000);
+    function p(n) { return n < 10 ? '0' + n : '' + n; }
+    return j + ' j ' + p(h) + ' h ' + p(m) + ' min ' + p(s) + ' s';
+  }
+  function fmt(t) { return new Date(t).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }); }
+
+  function renderDeals() {
+    $('deals').innerHTML = deals.map(function (d) {
+      var soon = !d.withdrawn && d.end - Date.now() < 30 * DAY;
+      var pct = d.withdrawn ? 0 : Math.max(0, Math.min(100, (d.end - Date.now()) / (d.total * DAY) * 100));
+      return '<button type="button" class="card deal' + (d.withdrawn ? ' withdrawn' : '') + '" data-id="' + d.id + '" aria-pressed="' + (d.id === selected) + '">' +
+        '<div class="deal-top"><span class="deal-who">' + d.who + '</span>' +
+        (d.withdrawn ? '<span class="lvl check">retrait demandé</span>' : '<span class="count' + (soon ? ' soon' : '') + '" data-count="' + d.id + '">' + remaining(d) + '</span>') + '</div>' +
+        '<p class="deal-what">' + d.what + '</p>' +
+        '<span class="small muted">Jusqu\'au ' + fmt(d.end) + '</span>' +
+        '<div class="bar"><span style="width:' + pct + '%"></span></div></button>';
+    }).join('');
+    document.querySelectorAll('.deal').forEach(function (b) {
+      b.addEventListener('click', function () { selected = b.dataset.id; renderDeals(); renderDetail(); });
+    });
+    var active = deals.filter(function (d) { return !d.withdrawn; });
+    $('stat-active').textContent = active.length;
+    $('stat-soon').textContent = active.filter(function (d) { return d.end - Date.now() < 30 * DAY; }).length;
+  }
+
+  function renderDetail() {
+    var d = deals.filter(function (x) { return x.id === selected; })[0];
+    var rows = Object.keys(labels).map(function (k) {
+      return '<label class="switch"><span>' + labels[k] + '</span><input type="checkbox" data-key="' + k + '"' + (d.reveal[k] ? ' checked' : '') + (d.withdrawn ? ' disabled' : '') + '></label>';
+    }).join('');
+    $('detail').innerHTML =
+      '<h3>' + d.who + '</h3><p class="muted small" style="margin-bottom:20px">' + d.what + '</p>' +
+      '<p class="small" style="margin-bottom:4px"><b>Ce que ' + d.who + ' voit de toi</b></p>' + rows +
+      '<div style="margin-top:20px">' + (d.withdrawn
+        ? '<p class="muted small">Retrait demandé. ' + d.notice + '</p>'
+        : '<button class="btn danger sm" type="button" id="withdraw">Retirer mon accord</button>') + '</div>';
+    $('detail').querySelectorAll('input').forEach(function (inp) {
+      inp.addEventListener('change', function () {
+        d.reveal[inp.dataset.key] = inp.checked;
+        toast(d.who + (inp.checked ? ' voit maintenant ' : ' ne voit plus ') + labels[inp.dataset.key].toLowerCase() + '.');
+      });
+    });
+    var w = $('withdraw');
+    if (w) w.addEventListener('click', function () {
+      $('dlg-text').textContent = 'On prévient ' + d.who + '. ' + d.notice;
+      $('dlg').showModal();
+    });
+  }
+
+  $('confirm').addEventListener('click', function () {
+    var d = deals.filter(function (x) { return x.id === selected; })[0];
+    d.withdrawn = true; $('dlg').close(); renderDeals(); renderDetail();
+    toast('Demande de retrait envoyée à ' + d.who + '.');
+  });
+  $('cancel').addEventListener('click', function () { $('dlg').close(); });
+
+  $('forgot').addEventListener('click', function () { toast('Ajoute ce contrat à ton coffre pour suivre l\'accord.'); });
+  $('takedown').addEventListener('click', function () {
+    $('alert').hidden = true; $('stat-alerts').textContent = '0';
+    toast('Demande de retrait préparée. Tu la relis avant l\'envoi.');
+  });
+
+  renderDeals(); renderDetail();
+  setInterval(function () {
+    deals.forEach(function (d) { var el = document.querySelector('[data-count="' + d.id + '"]'); if (el) el.textContent = remaining(d); });
+  }, 1000);
+</script>
+</body>
+</html>
