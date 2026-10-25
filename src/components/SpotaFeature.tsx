@@ -90,6 +90,11 @@ export function SpotaFeature() {
         @media (min-width: 640px) {
           .spota-feature { padding: 48px 40px; }
         }
+        @media (max-width: 767px) {
+          /* One column: the eyebrow runs under the corner status, so the
+             status gets its own row above it. */
+          .spota-feature { padding-top: 64px; }
+        }
 
         .spota-feature h1 { font-size: clamp(30px, 4vw, 46px); }
         .spota-feature .spota-label { margin-bottom: 22px; }

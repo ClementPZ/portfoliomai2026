@@ -261,14 +261,18 @@ export function PastExperiences() {
             style={{ borderRadius: CARD_RADIUS }}
           >
             <CardLink w={wide} />
+            {/* The frame takes the row height, the photo fills it. A photo at
+                h-full straight in the grid overflowed under the text in Safari. */}
             {wide.photo && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={wide.photo}
-                alt={wide.company}
-                className="w-full h-full object-cover"
-                style={{ minHeight: 260, borderRadius: IMG_RADIUS }}
-              />
+              <div className="relative h-[260px] md:h-auto md:min-h-[260px]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={wide.photo}
+                  alt={wide.company}
+                  className="absolute inset-0 w-full h-full object-cover"
+                  style={{ borderRadius: IMG_RADIUS }}
+                />
+              </div>
             )}
             <div className="flex flex-col">
               <ExperienceText w={wide} lx={localized[wide.id]} />
