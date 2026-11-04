@@ -64,7 +64,7 @@ function Reveal({ children }: { children: React.ReactNode }) {
 // rendu d'iPhone de face.
 const PHONES = [
   { src: "/spota/phone-today.webp", alt: "Spot a, the Today screen: today's dare on the mission card, with the Go spot it button" },
-  { src: "/spota/phone-react.webp", alt: "Spot a, a crew member's spot of the day, a car, with the five reactions open" },
+  { src: "/spota/phone-react.webp", alt: "Spot a, a team member's spot of the day, a car, with the five reactions open" },
 ];
 
 export function SpotaContent() {
@@ -89,14 +89,14 @@ export function SpotaContent() {
         </nav>
 
         <header className="spota-hero">
-          <div className="spota-label">A daily dare for you and your crew</div>
+          <div className="spota-label">A daily dare for you and your team</div>
           {/* Tous les defis sont empiles invisibles dans la meme cellule de
               grid (voir SpotaHeadline): la hauteur de la rangee vaut le max de
               tous, donc le titre ne bouge d'un pixel a aucune largeur. */}
           <SpotaHeadline />
           <p className="spota-lede">
             One dare a day. Find it in the real world, shoot it, back camera for the
-            target, front camera for you. Post yours to unlock what your crew spotted.
+            target, front camera for you. Post yours to unlock what your team posted.
           </p>
           <p className="spota-slogan">
             <b>One spot a day</b>, keep the doctor away.
@@ -107,6 +107,12 @@ export function SpotaContent() {
             </a>
             <span className="spota-fine-print">iOS, via TestFlight · ages 16+</span>
           </div>
+          {/* The wake up link of the app lands here. The universal link opens the
+              app when iOS honours it, this is the way in when it does not. Phones
+              only: spota:// means nothing on a computer. */}
+          <p className="spota-fine-print spota-open-app">
+            Already have the app? <a href="spota://today">Open Spot a</a>
+          </p>
         </header>
 
         <Reveal>
@@ -123,7 +129,7 @@ export function SpotaContent() {
               <h2>Not a feed. A dare, once a day.</h2>
               <p>
                 No scrolling, no likes to chase, no strangers. Just today&apos;s dare, your
-                crew, and whether you actually went and found the thing.
+                team, and whether you actually went and found the thing.
               </p>
             </div>
             <div className="spota-steps">
@@ -133,7 +139,7 @@ export function SpotaContent() {
                   <h3>Get today&apos;s dare</h3>
                   <p>
                     One line, written by hand, not generated. The same one for your whole
-                    crew, like &quot;the weirdest door in town&quot; or &quot;a cloud that
+                    team, like &quot;the weirdest door in town&quot; or &quot;a cloud that
                     looks like something.&quot;
                   </p>
                 </div>
@@ -151,7 +157,7 @@ export function SpotaContent() {
               <div className="spota-step">
                 <div className="spota-step-mark">3</div>
                 <div>
-                  <h3>Post to unlock the crew</h3>
+                  <h3>Post to unlock the team</h3>
                   <p>
                     You don&apos;t see anyone else&apos;s spot for today until yours is in.
                     That&apos;s the whole game.
@@ -166,7 +172,7 @@ export function SpotaContent() {
           <section className="spota-section">
             <div className="spota-section-head">
               <h2>Some spots turn out legendary.</h2>
-              <p>Two ways the crew calls out a great spot, both earned, neither bought.</p>
+              <p>Two ways the team calls out a great spot, both earned, neither bought.</p>
             </div>
             <div className="spota-distinctions">
               <div className="spota-dcard">
@@ -178,7 +184,7 @@ export function SpotaContent() {
               </div>
               <div className="spota-dcard">
                 <span className="spota-sticker spota-sticker-top">TOP SPOT</span>
-                <h3>Crew&apos;s favorite</h3>
+                <h3>Team&apos;s favorite</h3>
                 <p>
                   React with 🔥 😍 😂 💅🏼 🫰🏼, as many as you like. The spot the most people
                   react to wears TOP SPOT.
@@ -193,9 +199,9 @@ export function SpotaContent() {
 
         <Reveal>
           <section className="spota-section spota-cta-band">
-            <h2>Your crew is waiting on you to post first.</h2>
+            <h2>Your team is waiting on you to post first.</h2>
             <p className="spota-lede">
-              Testing right now with a small crew. Ask for the beta and you&apos;re in.
+              Testing right now with a small team. Ask for the beta and you&apos;re in.
             </p>
             <div className="spota-hero-ctas">
               <a className="spota-btn" href={BETA_MAILTO} onClick={confetti}>
@@ -268,6 +274,9 @@ export function SpotaContent() {
         }
         .spota-hero-ctas { margin-top: 30px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
         .spota-fine-print { font-size: 12.5px; color: var(--spota-text-2); }
+        .spota-open-app { margin-top: 14px; display: none; }
+        .spota-open-app a { color: var(--spota-text-2); font-weight: 700; text-decoration: underline; }
+        @media (hover: none) and (pointer: coarse) { .spota-open-app { display: block; } }
 
         .spota-stage {
           margin: 46px 0 8px; display: flex; justify-content: space-around;
