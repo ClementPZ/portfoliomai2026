@@ -24,7 +24,7 @@ export function Hero() {
   const tail = full.slice(desktopCut);
 
   return (
-    <section id="top" className="max-w-6xl mx-auto px-6 pt-20 pb-16 sm:pt-32 sm:pb-24">
+    <section id="top" className="max-w-6xl mx-auto px-6 pt-20 pb-[var(--space-sm)] sm:pt-32 sm:pb-24">
       {/* Titre et intro dans un même bloc : dès sm, l'intro prend la largeur du
           titre (voir .hero-block dans globals.css). */}
       <div className="hero-block">

@@ -202,18 +202,21 @@ export function SideProjects() {
   const last = cards.slice(pair.length);
 
   return (
-    <section id="featured" className="max-w-6xl mx-auto px-6 py-16 sm:py-24">
+    <section
+      id="featured"
+      className="max-w-6xl mx-auto px-6 pt-[var(--space-md)] pb-[var(--space-sm)] sm:py-24"
+    >
       <div className="section-head">
         <h2 className="section-title">{title}</h2>
       </div>
 
-      <div className="grid gap-6">
+      <div className="grid gap-6 max-sm:gap-[var(--space-md)]">
         <BuilderFeature />
         <SpotaFeature />
       </div>
 
       {pair.length > 0 && (
-        <div className="grid gap-5 md:grid-cols-2 mt-6">
+        <div className="grid gap-5 md:grid-cols-2 mt-6 max-sm:gap-[var(--space-md)] max-sm:mt-[var(--space-md)]">
           {pair.map((p) => (
             <ProjectCard key={p.id} p={p} />
           ))}
@@ -221,7 +224,7 @@ export function SideProjects() {
       )}
 
       {last.map((p) => (
-        <div key={p.id} className="mt-6">
+        <div key={p.id} className="mt-6 max-sm:mt-[var(--space-md)]">
           <ProjectCard p={p} wide />
         </div>
       ))}

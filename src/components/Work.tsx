@@ -166,24 +166,33 @@ export function LastExperience() {
   );
 
   return (
-    <section id="work" className="max-w-6xl mx-auto px-6 py-16 sm:py-24">
+    <section
+      id="work"
+      className="max-w-6xl mx-auto px-6 pt-[var(--space-md)] pb-[var(--space-sm)] sm:py-24"
+    >
       <div className="section-head">
         <h2 className="section-title">{t.workTitle}</h2>
       </div>
 
-      <div className="grid gap-x-12 gap-y-6 lg:gap-y-8 lg:grid-flow-col relative lg:grid-cols-2 lg:grid-rows-[auto_1fr]">
+      <div className="grid gap-x-12 gap-y-0 lg:gap-y-8 lg:grid-flow-col relative lg:grid-cols-2 lg:grid-rows-[auto_1fr]">
         {featured.flatMap((w, i) => {
           const visual = cardVisual(w.id, locale);
           const quote = pinnedByWork.get(w.id);
           return [
             ...(i > 0
-              ? [<div key={`${w.id}-rule`} aria-hidden className="work-rule lg:hidden h-px" />]
+              ? [
+                  <div
+                    key={`${w.id}-rule`}
+                    aria-hidden
+                    className="work-rule lg:hidden h-px mt-[var(--space-sm)]"
+                  />,
+                ]
               : []),
             <article
               key={w.id}
               className={`panel${w.id === "nrc" ? " card-featured" : ""} p-6 sm:p-8 flex flex-col${
-                w.link ? " relative card-link" : ""
-              }`}
+                i > 0 ? " mt-[var(--space-md)] lg:mt-0" : ""
+              }${w.link ? " relative card-link" : ""}`}
               style={{ borderRadius: CARD_RADIUS }}
             >
               <CardLink w={w} />
@@ -210,7 +219,9 @@ export function LastExperience() {
                 )}
               </ExperienceText>
             </article>,
-            <div key={`${w.id}-quote`}>{quote && <Quote r={quote} />}</div>,
+            <div key={`${w.id}-quote`} className={quote ? "mt-[var(--space-sm)] lg:mt-0" : ""}>
+              {quote && <Quote r={quote} />}
+            </div>,
           ];
         })}
       </div>
@@ -249,12 +260,15 @@ export function PastExperiences() {
   const cardClass = (w: WorkItem) => `panel p-6 sm:p-8 flex flex-col${w.link ? " relative" : ""}`;
 
   return (
-    <section id="past" className="max-w-6xl mx-auto px-6 py-16 sm:py-24">
+    <section
+      id="past"
+      className="max-w-6xl mx-auto px-6 pt-[var(--space-md)] pb-[var(--space-sm)] sm:py-24"
+    >
       <div className="section-head">
         <h2 className="section-title">{t.pastTitle}</h2>
       </div>
 
-      <div className="grid gap-6">
+      <div className="grid gap-6 max-sm:gap-[var(--space-md)]">
         {wide && (
           <article
             className={`panel p-6 sm:p-8 grid gap-6 md:grid-cols-2 md:gap-8${wide.link ? " relative" : ""}`}
@@ -281,8 +295,8 @@ export function PastExperiences() {
         )}
 
         {(stacked.length > 0 || tall) && (
-          <div className="grid gap-6 lg:grid-cols-2">
-            <div className="grid gap-6 lg:grid-rows-2">
+          <div className="grid gap-6 lg:grid-cols-2 max-sm:gap-[var(--space-md)]">
+            <div className="grid gap-6 lg:grid-rows-2 max-sm:gap-[var(--space-md)]">
               {stacked.map((w) => (
                 <article key={w.id} className={cardClass(w)} style={{ borderRadius: CARD_RADIUS }}>
                   <CardLink w={w} />
@@ -310,7 +324,7 @@ export function PastExperiences() {
         )}
 
         {rest.length > 0 && (
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-6 md:grid-cols-2 max-sm:gap-[var(--space-md)]">
             {rest.map((w) => (
               <article key={w.id} className={cardClass(w)} style={{ borderRadius: CARD_RADIUS }}>
                 <CardLink w={w} />

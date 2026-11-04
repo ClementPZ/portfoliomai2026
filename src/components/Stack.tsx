@@ -40,7 +40,7 @@ export function Stack() {
   return (
     <section
       id="stack"
-      className="max-w-6xl mx-auto px-6 py-16 sm:py-24"
+      className="max-w-6xl mx-auto px-6 pt-[var(--space-md)] pb-16 sm:py-24"
     >
       <div className="section-head">
         <h2 className="section-title-sm">{t.stackTitle}</h2>
