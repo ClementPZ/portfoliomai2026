@@ -168,13 +168,13 @@ export function LastExperience() {
   return (
     <section
       id="work"
-      className="max-w-6xl mx-auto px-6 pt-[var(--space-md)] pb-[var(--space-sm)] sm:py-24"
+      className="max-w-6xl mx-auto px-6 pt-[var(--space-sm)] pb-[var(--space-md)]"
     >
       <div className="section-head">
         <h2 className="section-title">{t.workTitle}</h2>
       </div>
 
-      <div className="grid gap-x-12 gap-y-0 lg:gap-y-8 lg:grid-flow-col relative lg:grid-cols-2 lg:grid-rows-[auto_1fr]">
+      <div className="grid gap-x-[var(--space-sm)] gap-y-0 lg:gap-y-[var(--space-sm)] lg:grid-flow-col relative lg:grid-cols-2 lg:grid-rows-[auto_1fr]">
         {featured.flatMap((w, i) => {
           const visual = cardVisual(w.id, locale);
           const quote = pinnedByWork.get(w.id);
@@ -191,7 +191,7 @@ export function LastExperience() {
             <article
               key={w.id}
               className={`panel${w.id === "nrc" ? " card-featured" : ""} p-6 sm:p-8 flex flex-col${
-                i > 0 ? " mt-[var(--space-md)] lg:mt-0" : ""
+                i > 0 ? " mt-[var(--space-sm)] lg:mt-0" : ""
               }${w.link ? " relative card-link" : ""}`}
               style={{ borderRadius: CARD_RADIUS }}
             >
@@ -227,7 +227,7 @@ export function LastExperience() {
       </div>
 
       {loose.length > 0 && (
-        <div className="grid gap-10 sm:grid-cols-2 mt-14">
+        <div className="grid gap-[var(--space-sm)] sm:grid-cols-2 mt-[var(--space-sm)]">
           {loose.map((r) => (
             <Quote key={r.author} r={r} />
           ))}
@@ -262,13 +262,13 @@ export function PastExperiences() {
   return (
     <section
       id="past"
-      className="max-w-6xl mx-auto px-6 pt-[var(--space-md)] pb-[var(--space-sm)] sm:py-24"
+      className="max-w-6xl mx-auto px-6 pt-[var(--space-sm)] pb-[var(--space-md)]"
     >
       <div className="section-head">
         <h2 className="section-title">{t.pastTitle}</h2>
       </div>
 
-      <div className="grid gap-6 max-sm:gap-[var(--space-md)]">
+      <div className="grid gap-[var(--space-sm)]">
         {wide && (
           <article
             className={`panel p-6 sm:p-8 grid gap-6 md:grid-cols-2 md:gap-8${wide.link ? " relative" : ""}`}
@@ -295,8 +295,8 @@ export function PastExperiences() {
         )}
 
         {(stacked.length > 0 || tall) && (
-          <div className="grid gap-6 lg:grid-cols-2 max-sm:gap-[var(--space-md)]">
-            <div className="grid gap-6 lg:grid-rows-2 max-sm:gap-[var(--space-md)]">
+          <div className="grid gap-[var(--space-sm)] lg:grid-cols-2">
+            <div className="grid gap-[var(--space-sm)] lg:grid-rows-2">
               {stacked.map((w) => (
                 <article key={w.id} className={cardClass(w)} style={{ borderRadius: CARD_RADIUS }}>
                   <CardLink w={w} />
@@ -324,7 +324,7 @@ export function PastExperiences() {
         )}
 
         {rest.length > 0 && (
-          <div className="grid gap-6 md:grid-cols-2 max-sm:gap-[var(--space-md)]">
+          <div className="grid gap-[var(--space-sm)] md:grid-cols-2">
             {rest.map((w) => (
               <article key={w.id} className={cardClass(w)} style={{ borderRadius: CARD_RADIUS }}>
                 <CardLink w={w} />

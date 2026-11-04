@@ -20,8 +20,9 @@
    ============================================================================ */
 
 /* ESPACEMENT — deux pas, communs aux trois thèmes.
-   small  : fin de section avant son filet, carte et sa citation.
-   medium : sous un titre, entre éléments, début de section après un filet. */
+   small  : sous un titre, entre éléments, début de section après un filet.
+   medium : fin de section avant son filet.
+   Même valeur sur mobile et sur desktop. */
 :root {
   --space-sm: 32px;
   --space-md: 64px;
@@ -80,7 +81,7 @@
   --h3-weight: 600;
   --h3-tracking: -0.03em;
   --h3-size: 22px;
-  --section-gap: var(--space-md); /* sous un titre de section, avant ses cartes */
+  --section-gap: var(--space-sm); /* sous un titre de section, avant ses cartes */
   --hero-title-em: 4.4; /* "Design × AI ×" fait 4.30 em en Instrument Serif, plus large que "Management" (4.27 em) */
   color-scheme: light;
 }
@@ -172,7 +173,7 @@
   --h3-weight: 700;
   --h3-tracking: -0.035em;
   --h3-size: 1.25rem;
-  --section-gap: var(--space-md);
+  --section-gap: var(--space-sm);
   --hero-title-em: 6.55; /* "Management" fait 6.52 em en Sora, mesuré à 96 px */
   color-scheme: dark;
 }
