@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ton corps. Ta voix. Tes choix.</title>
+<meta name="description" content="Liberté absolue de créer. Contrôle absolu de ton image.">
+<meta name="robots" content="noindex, nofollow">
+<style>
+  /* V2, one product page. Copy in LANDING.md, section V2. Fonts are V1's self-hosted files (SIL OFL 1.1), relative path. */
+  @font-face { font-family: "Instrument Serif"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/instrument-serif-400.woff2") format("woff2"); }
+  @font-face { font-family: "Space Grotesk"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("fonts/space-grotesk-latin.woff2") format("woff2"); }
+
+  :root {
+    --paper: #FBFAF7; --ink: #121212; --muted: #5d5b57;
+    --accent: #D7FF37; --on-accent: #121212;
+    --line: #e4e1da; --surface: #ffffff; --surface-2: #F3F1EC;
+    --tone-a: #ece7dc; --tone-b: #cdc6b6;
+    --ok-bg: #E7F1D6; --ok-fg: #34552A;
+    --check-bg: #F6EBCB; --check-fg: #6C5214;
+    --discuss-bg: #F5DDD4; --discuss-fg: #7D3929;
+    --sil: rgba(18,18,18,.26);
+    --serif: "Instrument Serif", "Times New Roman", serif;
+    --sans: "Space Grotesk", system-ui, sans-serif;
+  }
+  /* Adult mode is the dark version of the page. The dark band in general mode uses the same tokens. */
+  html.adult, .band-dark {
+    --paper: #121212; --ink: #FBFAF7; --muted: #a8a6a0;
+    --line: #2b2b2b; --surface: #181818; --surface-2: #202020;
+    --tone-a: #2c2c2a; --tone-b: #1b1b1a;
+    --ok-bg: #233019; --ok-fg: #C8E6A4;
+    --check-bg: #33291262; --check-fg: #EFD58C;
+    --discuss-bg: #3a1f1980; --discuss-fg: #F2B4A2;
+  }
+  html.adult .band-dark { --paper: #0a0a0a; }
+  html:not(.adult) .only-a, html.adult .only-g { display: none !important; }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 18px; line-height: 1.55; -webkit-font-smoothing: antialiased; transition: background-color .4s ease, color .4s ease; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.025em; margin: 0; }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+  /* top bar */
+  .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 5; background: color-mix(in srgb, var(--paper) 82%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid transparent; transition: background-color .4s ease; }
+  .nav.scrolled { border-bottom-color: var(--line); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 68px; }
+  .left { display: flex; align-items: center; gap: 14px; }
+  .back { display: inline-grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; color: inherit; font-size: 18px; flex: none; }
+  .back:hover { border-color: var(--ink); }
+  .mark { font-family: var(--serif); font-size: 28px; letter-spacing: -0.01em; text-decoration: none; color: inherit; }
+  .controls { display: flex; align-items: center; gap: 10px; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+  .seg button { font-size: 14px; border: 0; background: transparent; color: var(--muted); padding: 6px 13px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  .mode button[data-mode="adult"][aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+
+  /* buttons */
+  .btn { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; font-size: 17px; text-decoration: none; color: var(--on-accent); background: var(--accent); border: 1px solid transparent; border-radius: 999px; padding: 15px 30px; cursor: pointer; transition: transform .15s ease; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+  .btn.sm { font-size: 13px; padding: 7px 14px; }
+  .btn.sm:hover { transform: none; border-color: var(--ink); }
+
+  /* hero */
+  .hero { min-height: 100vh; display: flex; align-items: center; text-align: center; padding: 120px 0 80px; }
+  .hero .wrap { width: 100%; }
+  .tag { display: inline-block; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; color: var(--muted); margin-bottom: 28px; }
+  h1 { font-size: clamp(54px, 10vw, 128px); line-height: .98; margin: 0 auto 30px; }
+  .hl { background: linear-gradient(transparent 62%, var(--accent) 62%, var(--accent) 92%, transparent 92%); padding: 0 .06em; }
+  html.adult .hl { background: none; color: var(--accent); }
+  .sub { max-width: 54ch; margin: 0 auto 36px; color: var(--muted); font-size: clamp(17px, 2vw, 21px); }
+  .light-line { margin-top: 22px; color: var(--muted); font-size: 15px; }
+
+  /* features */
+  section { padding: clamp(72px, 10vw, 128px) 0; }
+  .feature + .feature { border-top: 1px solid var(--line); }
+  .feature .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
+  .feature.flip .copy { order: 2; }
+  .kicker { display: inline-flex; align-items: center; gap: 12px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 22px; }
+  .kicker b { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 14px; letter-spacing: 0; }
+  h2 { font-size: clamp(40px, 5.6vw, 68px); line-height: 1.02; margin-bottom: 24px; }
+  .copy p { margin: 0; color: var(--muted); max-width: 46ch; }
+  .lock { display: flex; gap: 12px; margin-top: 26px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 18px; font-size: 15px; color: var(--ink); max-width: 46ch; }
+  .lock svg { flex: none; margin-top: 2px; }
+
+  /* product windows, the mockup excerpts */
+  .window { background: var(--surface); border: 1px solid var(--line); border-radius: 28px; padding: 22px; box-shadow: 0 30px 60px -40px rgba(0,0,0,.35); transition: background-color .4s ease; }
+  .win-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--muted); padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid var(--line); }
+  .win-head .fake { font-size: 12px; border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px; }
+  .lvl { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500; border-radius: 999px; padding: 4px 11px; white-space: nowrap; }
+  .lvl::before { content: ""; width: 7px; height: 7px; border-radius: 999px; background: currentColor; }
+  .lvl.ok { background: var(--ok-bg); color: var(--ok-fg); }
+  .lvl.check { background: var(--check-bg); color: var(--check-fg); }
+  .lvl.discuss { background: var(--discuss-bg); color: var(--discuss-fg); }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; border-radius: 999px; padding: 6px 12px; background: var(--ink); color: var(--paper); }
+  .badge i { width: 8px; height: 8px; border-radius: 999px; background: var(--accent); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { border: 1px solid var(--line); border-radius: 999px; padding: 6px 13px; font-size: 14px; color: var(--muted); }
+  .chip.on { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  .chip.no { background: var(--discuss-bg); color: var(--discuss-fg); border-color: transparent; }
+  .group + .group { margin-top: 18px; }
+  .group-label { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+  .scale { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; border: 1px solid var(--line); border-radius: 999px; padding: 4px; }
+  .scale span { text-align: center; font-size: 13px; padding: 7px 4px; border-radius: 999px; color: var(--muted); }
+  .scale span.upto { background: color-mix(in srgb, var(--accent) 22%, transparent); color: var(--ink); }
+  .scale span.max { background: var(--accent); color: var(--on-accent); }
+  .price { display: flex; align-items: baseline; justify-content: space-between; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+  .price b { font-family: var(--serif); font-weight: 400; font-size: 34px; color: var(--ink); }
+
+  /* 1, identity rows */
+  .id-top { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+  .id-avatar { width: 56px; height: 56px; border-radius: 999px; overflow: hidden; background: linear-gradient(160deg, var(--tone-a), var(--tone-b)); position: relative; flex: none; }
+  .id-avatar::after { content: ""; position: absolute; inset: 18% 10% 0; background: var(--sil-svg) center bottom / contain no-repeat; }
+  .id-top strong { display: block; font-weight: 500; }
+  .id-top span { font-size: 14px; color: var(--muted); }
+  .rows { list-style: none; margin: 0 0 18px; padding: 0; }
+  .rows li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 15px; }
+
+  /* 2, style tiles: silhouettes only, never a face */
+  :root { --sil-svg: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='rgba(18,18,18,0.26)'><circle cx='50' cy='34' r='17'/><path d='M12 100C12 70 29 57 50 57s38 13 38 43z'/></svg>"); }
+  html.adult { --sil-svg: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='rgba(251,250,247,0.16)'><circle cx='50' cy='34' r='17'/><path d='M12 100C12 70 29 57 50 57s38 13 38 43z'/></svg>"); }
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
+  .tile { position: relative; overflow: hidden; border-radius: 18px; aspect-ratio: 3 / 4; background: linear-gradient(160deg, var(--tone-a), var(--tone-b)); }
+  .tile::after { content: ""; position: absolute; inset: 16% 6% 0; background: var(--sil-svg) center bottom / contain no-repeat; }
+  .tile.manga { background: radial-gradient(circle, rgba(18,18,18,.22) 1.1px, transparent 1.4px) 0 0 / 7px 7px, #f4f1ea; }
+  .tile.manga::after { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='white' stroke='%23121212' stroke-width='2.5'><circle cx='50' cy='34' r='17'/><path d='M12 100C12 70 29 57 50 57s38 13 38 43z'/></svg>"); }
+  .tile.comics { background: var(--accent); }
+  .tile.comics::after { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='%23ff6b4a' stroke='%23121212' stroke-width='4'><circle cx='50' cy='34' r='17'/><path d='M12 100C12 70 29 57 50 57s38 13 38 43z'/></svg>"); }
+  .tile.paint { background: linear-gradient(170deg, #e9c9a8, #a8705d 70%, #6e4a44); }
+  .tile.paint::after { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='rgba(60,30,30,0.45)'><circle cx='50' cy='34' r='17'/><path d='M12 100C12 70 29 57 50 57s38 13 38 43z'/></svg>"); filter: blur(1.5px); }
+  .tile.blur { background: linear-gradient(160deg, #3a302c, #1b1717); }
+  .tile.blur.b2 { background: linear-gradient(160deg, #2f2a3a, #15131b); }
+  .tile.blur.b3 { background: linear-gradient(160deg, #3d2a26, #1a1210); }
+  .tile.blur::after { filter: blur(10px); }
+  /* Real images: a fictional AI person, adult mode always blurred. */
+  .tile img, .id-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .id-avatar img { object-position: 50% 18%; }
+  .tile.photo::after, .id-avatar.photo::after { content: none; }
+  .tile.photo.blur img { filter: blur(14px); transform: scale(1.15); }
+  .tile .lbl { position: absolute; left: 8px; bottom: 8px; z-index: 1; font-size: 11px; background: rgba(18,18,18,.78); color: #FBFAF7; border-radius: 999px; padding: 3px 8px; }
+  .order { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+  .order div { border-top: 2px solid var(--line); padding-top: 8px; font-size: 14px; }
+  .order div:first-child { border-top-color: var(--accent); }
+  .order .k { display: block; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+
+  /* 4, alerts */
+  .alert { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .alert:first-of-type { border-top: 0; padding-top: 0; }
+  .alert .lvl { grid-row: span 3; align-self: start; }
+  .alert strong { font-weight: 500; font-size: 16px; line-height: 1.35; }
+  .alert p { margin: 0; font-size: 14px; color: var(--muted); }
+  .alert .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; }
+  .stats div { background: var(--surface-2); border-radius: 16px; padding: 14px; font-size: 13px; color: var(--muted); line-height: 1.35; }
+  .stats b { display: block; font-family: var(--serif); font-weight: 400; font-size: 38px; line-height: 1; color: var(--ink); margin-bottom: 6px; }
+
+  /* 5, contract */
+  .clauses { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .clause { background: var(--surface-2); border-radius: 18px; padding: 16px; }
+  .clause .spread { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .clause h3 { font-size: 22px; line-height: 1.1; }
+  .clause p { margin: 0; font-size: 14px; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; vertical-align: top; padding: 11px 8px; border-top: 1px solid var(--line); }
+  thead th { border-top: 0; font-weight: 500; color: var(--muted); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+  tbody th { font-weight: 500; color: var(--ink); width: 26%; }
+  td { color: var(--muted); }
+
+  /* how it works */
+  .how h2 { margin-bottom: 48px; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .step { border-top: 1px solid var(--ink); padding-top: 20px; }
+  .step b { display: block; font-family: var(--serif); font-weight: 400; font-size: 38px; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 10px; }
+  .step p { margin: 0; color: var(--muted); }
+
+  /* questions */
+  .band-dark { background: var(--paper); color: var(--ink); }
+  .faq { max-width: 780px; margin-top: 40px; }
+  details { border-top: 1px solid var(--line); }
+  details:last-child { border-bottom: 1px solid var(--line); }
+  summary { list-style: none; cursor: pointer; padding: 22px 48px 22px 0; font-size: 20px; font-weight: 500; position: relative; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font-size: 28px; color: var(--accent); transition: transform .2s ease; }
+  details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+  details p { margin: 0 0 24px; color: var(--muted); max-width: 62ch; }
+
+  /* closing */
+  .closing { background: var(--accent); color: var(--on-accent); text-align: center; }
+  .closing h2 { margin: 0 auto 36px; max-width: 14ch; }
+  .closing .btn { background: #121212; color: #FBFAF7; }
+  footer { padding: 28px 0; font-size: 14px; color: var(--muted); }
+
+  /* age prompt */
+  dialog { border: 0; border-radius: 28px; padding: 32px; max-width: 460px; width: calc(100% - 32px); background: #181818; color: #FBFAF7; }
+  dialog::backdrop { background: rgba(0,0,0,.6); backdrop-filter: blur(4px); }
+  dialog .age { font-family: var(--serif); font-size: 56px; line-height: 1; color: var(--accent); margin-bottom: 14px; }
+  dialog p { margin: 0 0 26px; font-size: 19px; }
+  dialog .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  dialog .btn.ghost { color: #FBFAF7; border-color: #3a3a3a; }
+
+  @media (max-width: 900px) {
+    .feature .wrap { grid-template-columns: 1fr; }
+    .feature.flip .copy { order: 0; }
+  }
+  @media (max-width: 760px) {
+    .wrap { padding: 0 16px; }
+    .steps { grid-template-columns: 1fr; gap: 28px; }
+    .tiles { grid-template-columns: repeat(2, 1fr); }
+    .clauses, .stats { grid-template-columns: 1fr; }
+    .window { padding: 18px; border-radius: 24px; }
+    .table-wrap { overflow-x: auto; }
+  }
+  @media (max-width: 440px) {
+    .mark { font-size: 24px; }
+    .left { gap: 8px; }
+    .back { width: 34px; height: 34px; font-size: 16px; }
+    .controls { gap: 6px; }
+    .seg button { font-size: 13px; padding: 6px 9px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    body, .nav, .window, .btn, summary::after { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <div class="left"><a class="back" href="/avatar" aria-label="Retour aux pages">←</a><a class="mark" href="#top">avatar</a></div>
+    <div class="controls">
+      <div class="seg mode" role="group" aria-label="Mode">
+        <button type="button" data-mode="general" aria-pressed="true" data-en="General">Général</button>
+        <button type="button" data-mode="adult" aria-pressed="false" data-en="Adult 18+">Adulte 18+</button>
+      </div>
+      <div class="seg lang" role="group" aria-label="Langue / Language">
+        <button type="button" data-set="fr" aria-pressed="true">FR</button>
+        <button type="button" data-set="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero -->
+  <div class="hero">
+    <div class="wrap">
+      <span class="tag" data-en="In preparation">En préparation</span>
+      <h1 data-en="Your body.<br>Your voice.<br>Your <span class=&quot;hl&quot;>choices.</span>">Ton corps.<br>Ta voix.<br>Tes <span class="hl">choix.</span></h1>
+      <p class="sub"
+         data-en="Absolute freedom to create. Absolute control over your image. Verify once, and the only avatar anyone can make of you is yours."
+         data-fr-a="Liberté absolue de créer, l'explicite compris. Contrôle absolu sur qui le voit, qui le vend, et ce que tu as signé."
+         data-en-a="Absolute freedom to create, explicit included. Absolute control over who sees it, who sells it, and what you signed.">Liberté absolue de créer. Contrôle absolu de ton image. Vérifie-toi une fois, et le seul double que l'on peut faire de toi, c'est le tien.</p>
+      <a class="btn" href="#acces" data-en="Get early access">Accès anticipé</a>
+      <p class="light-line"
+         data-en="Don't borrow the trend. Star in it."
+         data-fr-a="Rien ne sort sans ton oui."
+         data-en-a="Nothing leaves without your yes.">Ne copie pas la tendance. Joue dedans.</p>
+    </div>
+  </div>
+
+  <!-- 1. Verify -->
+  <section class="feature" id="verifie">
+    <div class="wrap">
+      <div class="copy">
+        <div class="kicker"><b>1</b><span data-en="Verify">Vérifie</span></div>
+        <h2 data-en="Prove it's you. Once."
+            data-fr-a="Prouve que c'est toi. Prouve ton âge."
+            data-en-a="Prove it's you. Prove your age.">Prouve que c'est toi. Une fois.</h2>
+        <p data-en="An ID and a few seconds of video to prove you are really there. From then on, your avatar answers to one person: you."
+           data-fr-a="Une pièce d'identité et une preuve de vie, une seule fois. Ton double ne crée que toi, une personne adulte qui a dit oui. Aucun visage volé, personne sans son accord."
+           data-en-a="An ID and a proof of life, once. Your avatar only ever creates you, an adult who said yes. No stolen face, no one made without consent.">Une pièce d'identité et quelques secondes de vidéo pour prouver que tu es bien là. Dès lors, ton double ne répond qu'à une personne : toi.</p>
+      </div>
+      <figure class="window" style="margin:0">
+        <div class="win-head"><span data-en="Identity">Identité</span><span class="fake" data-en="fictional person, AI generated">personne fictive, générée par IA</span></div>
+        <div class="id-top">
+          <div class="id-avatar photo" aria-hidden="true"><img src="img/base.jpg" alt=""></div>
+          <div><strong data-en="Your identity">Ton identité</strong><span data-en="Checked once, kept on your machine">Vérifiée une fois, gardée sur ta machine</span></div>
+        </div>
+        <ul class="rows">
+          <li><span data-en="ID document">Pièce d'identité</span><span class="lvl ok" data-en="Verified">Vérifiée</span></li>
+          <li><span data-en="Proof of life">Preuve de vie</span><span class="lvl ok" data-en="Verified">Vérifiée</span></li>
+          <li><span data-en="Face match">Correspondance du visage</span><span class="lvl ok" data-en="Verified">Vérifiée</span></li>
+          <li class="only-a"><span data-en="Age">Âge</span><span class="lvl ok">18+</span></li>
+        </ul>
+        <div class="badges">
+          <span class="badge"><i></i><span data-en="Verified">Vérifié</span></span>
+          <span class="badge"><i></i><span data-en="Signed">Signé</span></span>
+          <span class="badge"><i></i><span data-en="Yours">À toi</span></span>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 2. Create -->
+  <section class="feature flip" id="cree">
+    <div class="wrap">
+      <div class="copy">
+        <div class="kicker"><b>2</b><span data-en="Create">Crée</span></div>
+        <h2 data-en="You, only more available.">Toi, en plus disponible.</h2>
+        <p data-en="Photos first, then video. Hyperreal to start, then manga, comic book, animation, painting, any style you want. Pick a trend, drop yourself in: the last day of Pompeii, a spy-movie parody, the dinosaur vlog."
+           data-fr-a="Des photos d'abord, de la vidéo ensuite. Hyperréaliste, anime, BD, ce que tes fans demandent, du suggestif à l'explicite si c'est ton choix. Chaque export est étiqueté IA et signé comme venant de ton double."
+           data-en-a="Photos first, then video. Hyperreal, anime, comic book, whatever your fans ask for, from suggestive to explicit if that is your choice. Every export labelled AI and signed as coming from your avatar.">Des photos d'abord, de la vidéo ensuite. Hyperréaliste pour commencer, puis manga, BD, animation, peinture, le style que tu veux. Choisis une trend, mets-toi dedans : le dernier jour de Pompéi, une parodie d'espion, le vlog des dinosaures.</p>
+      </div>
+      <figure class="window" style="margin:0">
+        <div class="win-head"><span data-en="Your avatar">Ton double</span><span class="fake" data-en="fictional person, AI generated">personne fictive, générée par IA</span></div>
+        <div class="tiles only-g" aria-hidden="true">
+          <div class="tile photo"><img src="img/base.jpg" alt=""><span class="lbl" data-en="Hyperreal">Hyperréaliste</span></div>
+          <div class="tile photo"><img src="img/manga.jpg" alt=""><span class="lbl">Manga</span></div>
+          <div class="tile photo"><img src="img/comics.jpg" alt=""><span class="lbl" data-en="Comics">BD</span></div>
+          <div class="tile photo"><img src="img/paint.jpg" alt=""><span class="lbl" data-en="Painting">Peinture</span></div>
+        </div>
+        <div class="tiles only-a" aria-hidden="true">
+          <div class="tile photo blur"><img src="img/a-real.jpg" alt=""><span class="lbl" data-en="Hyperreal">Hyperréaliste</span></div>
+          <div class="tile photo blur b2"><img src="img/a-anime.jpg" alt=""><span class="lbl">Anime</span></div>
+          <div class="tile photo blur b3"><img src="img/a-comics.jpg" alt=""><span class="lbl" data-en="Comics">BD</span></div>
+          <div class="tile photo blur"><img src="img/a-sheet.jpg" alt=""><span class="lbl" data-en="Explicit, blurred">Explicite, flouté</span></div>
+        </div>
+        <div class="order">
+          <div><span class="k" data-en="First">D'abord</span>Photo</div>
+          <div><span class="k" data-en="Next">Ensuite</span><span data-en="Video">Vidéo</span></div>
+          <div><span class="k" data-en="Later">Plus tard</span><span data-en="Fan access">Accès fans</span></div>
+        </div>
+        <div class="badges"><span class="badge"><i></i><span data-en="AI labelled, C2PA signed">Étiqueté IA, signé C2PA</span></span></div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 3. Fan limits -->
+  <section class="feature" id="limites">
+    <div class="wrap">
+      <div class="copy">
+        <div class="kicker"><b>3</b><span data-en="Fan limits">Limites pour tes fans</span></div>
+        <h2 data-en="Your fans ask. You set the rules."
+            data-fr-a="Tes limites. Pas les leurs."
+            data-en-a="Your limits. Not theirs.">Tes fans demandent. Tu fixes les règles.</h2>
+        <p data-en="Open your avatar to your fans: a photo, a video, a message. You decide once what they can ask for, which styles, which themes, at what price. Anything outside your frame is refused, without you lifting a finger."
+           data-fr-a="Tenues, poses, niveau d'explicitité, thèmes interdits. Fixe-les une fois, d'habillé à explicite. Tes fans paient pour ce que tu autorises, et ton double ne produit rien au-delà."
+           data-en-a="Outfits, poses, explicitness level, forbidden themes. Set them once, from dressed to explicit. Your fans pay for what you allow, and your avatar makes nothing beyond it.">Ouvre ton double à tes fans : une photo, une vidéo, un message. Tu décides une fois ce qu'ils peuvent demander, quels styles, quels thèmes, à quel prix. Tout ce qui sort de ton cadre est refusé, sans que tu lèves le petit doigt.</p>
+        <div class="lock">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          <span data-en="Two limits no one can change: nothing that sexualises minors, and no other face than yours without that person's verified consent.">Deux limites que personne ne peut changer : rien qui sexualise des mineurs, et aucun autre visage que le tien sans l'accord vérifié de la personne.</span>
+        </div>
+      </div>
+      <figure class="window" style="margin:0">
+        <div class="win-head"><span data-en="Your frame">Ton cadre</span><span class="fake" data-en="made-up data">données fictives</span></div>
+        <div class="only-g">
+          <div class="group">
+            <div class="group-label" data-en="Allowed styles">Styles autorisés</div>
+            <div class="chips"><span class="chip on" data-en="Hyperreal">Hyperréaliste</span><span class="chip on">Manga</span><span class="chip on" data-en="Comics">BD</span><span class="chip" data-en="Painting">Peinture</span></div>
+          </div>
+          <div class="group">
+            <div class="group-label" data-en="Forbidden themes">Thèmes interdits</div>
+            <div class="chips"><span class="chip no" data-en="Politics">Politique</span><span class="chip no" data-en="Brands">Marques</span><span class="chip no">Violence</span></div>
+          </div>
+          <div class="price"><span data-en="Price per request">Prix par demande</span><b>12 €</b></div>
+        </div>
+        <div class="only-a">
+          <div class="group">
+            <div class="group-label" data-en="Outfits">Tenues</div>
+            <div class="chips"><span class="chip on" data-en="Streetwear">Tenue de ville</span><span class="chip on">Lingerie</span><span class="chip on">Cosplay</span><span class="chip" data-en="Nude">Nu</span></div>
+          </div>
+          <div class="group">
+            <div class="group-label" data-en="Explicitness, maximum">Niveau d'explicitité, maximum</div>
+            <div class="scale"><span class="upto" data-en="Dressed">Habillé</span><span class="upto" data-en="Suggestive">Suggestif</span><span class="max" data-en="Undressed">Dénudé</span><span data-en="Explicit">Explicite</span></div>
+          </div>
+          <div class="group">
+            <div class="group-label" data-en="Forbidden themes">Thèmes interdits</div>
+            <div class="chips"><span class="chip no">Violence</span><span class="chip no" data-en="Coercion">Contrainte</span><span class="chip no" data-en="Recognisable places">Lieux reconnaissables</span></div>
+          </div>
+          <div class="price"><span data-en="Price per request">Prix par demande</span><b>25 €</b></div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 4. Who uses your image -->
+  <section class="feature flip" id="usages">
+    <div class="wrap">
+      <div class="copy">
+        <div class="kicker"><b>4</b><span data-en="Who uses your image">Qui utilise ton image</span></div>
+        <h2 data-en="Who is using your image, right now?"
+            data-fr-a="Qui revend ton contenu, en ce moment ?"
+            data-en-a="Who is reselling your content, right now?">Qui utilise ton image, en ce moment ?</h2>
+        <p data-en="Your avatar searches the web for your face. A brand ad you never signed, a lookalike account, a deepfake: you get the alert, the proof, and a takedown request ready to send. Your signed exports tell the real you from the fakes."
+           data-fr-a="Fuites, packs revendus, republications sur des sites gratuits, deepfakes que tu n'as jamais faits. Ton coffre les retrouve par empreinte, sans jamais envoyer tes contenus, et prépare le retrait. Tu relis, tu envoies."
+           data-en-a="Leaks, resold packs, reposts on free sites, deepfakes you never made. Your vault finds them by fingerprint, never by sending your content, and prepares the takedown. You read it, you send it.">Ton double cherche ton visage sur le web. Une pub que tu n'as jamais signée, un compte sosie, un deepfake : tu reçois l'alerte, la preuve, et une demande de retrait prête à partir. Tes exports signés distinguent le vrai toi des faux.</p>
+      </div>
+      <figure class="window" style="margin:0">
+        <div class="win-head"><span data-en="Rights vault">Coffre de droits</span><span class="fake" data-en="made-up data">données fictives</span></div>
+        <div class="only-g">
+          <div class="alert">
+            <span class="lvl discuss" data-en="Alert">Alerte</span>
+            <strong data-en="Your image is used without a registered agreement">Ton image est utilisée sans accord enregistré</strong>
+            <p data-en="An ad for “Vélo Brume” on Instagram shows a photo of you. Spotted on 21 October. No agreement with this brand in your vault.">Une publicité de « Vélo Brume » sur Instagram montre une photo de toi. Repérée le 21 octobre. Aucun accord avec cette marque dans ton coffre.</p>
+            <div class="acts"><span class="btn sm" data-en="Request takedown">Demander le retrait</span><span class="btn sm ghost" data-en="It's a forgotten agreement">C'est un accord oublié</span></div>
+          </div>
+          <div class="stats">
+            <div><b>4</b><span data-en="active agreements">accords en cours</span></div>
+            <div><b>1</b><span data-en="expires in under 30 days">expire dans moins de 30 jours</span></div>
+            <div><b>1</b><span data-en="use without agreement">usage sans accord</span></div>
+          </div>
+        </div>
+        <div class="only-a">
+          <div class="alert">
+            <span class="lvl discuss" data-en="Leak">Fuite</span>
+            <strong data-en="12 media from your “Atelier” series reposted">12 médias de ta série « Atelier » republiés</strong>
+            <p data-en="On a free sharing site, since 22 October. Only your MYM subscribers could see them.">Sur un site de partage gratuit, depuis le 22 octobre. Seuls tes abonnés MYM pouvaient les voir.</p>
+            <div class="acts"><span class="btn sm" data-en="Prepare takedown">Préparer le retrait</span></div>
+          </div>
+          <div class="alert">
+            <span class="lvl discuss">Deepfake</span>
+            <strong data-en="An explicit video with your face, that you never made">Une vidéo explicite avec ton visage, que tu n'as pas faite</strong>
+            <p data-en="No C2PA signature: it does not come from your avatar.">Aucune signature C2PA : elle ne vient pas de ton double.</p>
+            <div class="acts"><span class="btn sm" data-en="Prepare takedown">Préparer le retrait</span></div>
+          </div>
+          <div class="alert">
+            <span class="lvl check" data-en="Resale">Revente</span>
+            <strong data-en="A pack of 8 photos resold on a private channel">Un pack de 8 photos revendu sur un canal privé</strong>
+            <p data-en="A subscriber sells it for 15 euros, since 18 October.">Un abonné le vend 15 euros, depuis le 18 octobre.</p>
+            <div class="acts"><span class="btn sm" data-en="Prepare takedown">Préparer le retrait</span></div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 5. What you signed -->
+  <section class="feature" id="contrats">
+    <div class="wrap">
+      <div class="copy">
+        <div class="kicker"><b>5</b><span data-en="What you signed">Ce que tu as signé</span></div>
+        <h2 data-en="What did you sign, exactly?"
+            data-fr-a="Ce que tu as accordé en t'inscrivant."
+            data-en-a="What you agreed to when you signed up.">Tu as signé quoi, exactement ?</h2>
+        <p data-en="Drop a shoot, ad or brand contract. We tell you in plain words what you gave away on your image: AI variations, duration, territory, a way out. A reading, not legal advice."
+           data-fr-a="CGU d'OnlyFans et de MYM, contrats d'agence, collaborations. Licence, durée, revenus, retrait, IA : chaque clause lue et dite clairement. Une lecture, pas un avis juridique."
+           data-en-a="OnlyFans and MYM terms, agency contracts, collabs. Licence, duration, revenue, withdrawal, AI: every clause read and said clearly. A reading, not legal advice.">Dépose ton contrat de shooting, de pub ou de marque. On te dit en mots simples ce que tu as cédé sur ton image : les déclinaisons par IA, la durée, le territoire, la sortie. Une lecture, pas un avis juridique.</p>
+      </div>
+      <figure class="window" style="margin:0">
+        <div class="win-head only-g"><span data-en="Contract reader, 12 pages">Lecteur de contrats, 12 pages</span><span class="fake" data-en="made-up contract">contrat fictif</span></div>
+        <div class="win-head only-a"><span data-en="OnlyFans and MYM, side by side">OnlyFans et MYM, côte à côte</span><span class="fake" data-en="full terms read">textes intégraux lus</span></div>
+        <div class="clauses only-g">
+          <div class="clause"><div class="spread"><h3 data-en="What you give">Ce que tu cèdes</h3><span class="lvl discuss" data-en="to discuss">à discuter</span></div><p data-en="Your image and voice, plus AI variations that nothing limits.">Ton image et ta voix, plus des déclinaisons par IA que rien ne limite.</p></div>
+          <div class="clause"><div class="spread"><h3 data-en="Duration">Durée</h3><span class="lvl check" data-en="to check">à vérifier</span></div><p data-en="3 years, renewed automatically unless someone objects.">3 ans, renouvelés tout seuls si personne ne dit rien.</p></div>
+          <div class="clause"><div class="spread"><h3 data-en="Territory">Territoire</h3><span class="lvl ok">ok</span></div><p data-en="France, Belgium, Switzerland.">France, Belgique, Suisse.</p></div>
+          <div class="clause"><div class="spread"><h3 data-en="Withdrawal">Retrait</h3><span class="lvl discuss" data-en="to discuss">à discuter</span></div><p data-en="Nothing lets you withdraw your consent before the end.">Rien n'est prévu pour retirer ton accord avant la fin.</p></div>
+        </div>
+        <div class="table-wrap only-a">
+          <table>
+            <thead><tr><th></th><th data-en="OnlyFans · Aug 2024">OnlyFans · août 2024</th><th data-en="MYM · 24 Jul 2025">MYM · 24 juil. 2025</th></tr></thead>
+            <tbody>
+              <tr><th data-en="Ownership">Propriété</th><td data-en="You stay the owner">Tu restes propriétaire</td><td data-en="You stay the owner">Tu restes propriétaire</td></tr>
+              <tr><th data-en="What you grant">Ce que tu accordes</th><td data-en="A licence for the platform and related services, derivative works included">Une licence pour la plateforme et ses services liés, œuvres dérivées comprises</td><td data-en="A limited, free, non-exclusive grant, to run and promote the platform only">Une cession limitée, gratuite, non exclusive, pour la plateforme seulement</td></tr>
+              <tr><th data-en="Duration">Durée</th><td data-en="Perpetual">Perpétuelle</td><td data-en="As long as you are registered">Le temps de ton inscription</td></tr>
+              <tr><th data-en="Resale">Revente</th><td data-en="Sublicence and transfer possible">Sous-licence et transfert possibles</td><td data-en="No sublicence to a third party">Pas de sous-licence à un tiers</td></tr>
+              <tr><th data-en="AI">IA</th><td data-en="#ai caption required">Légende #ai obligatoire</td><td data-en="Written consent of anyone shown">Accord écrit de toute personne montrée</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="how" style="border-top:1px solid var(--line)">
+    <div class="wrap">
+      <h2 data-en="How it works">Comment ça marche</h2>
+      <div class="steps">
+        <div class="step">
+          <b data-en="Verify">Vérifie</b>
+          <p data-en="An ID and a proof of life, once.">Une pièce d'identité et une preuve de vie, une seule fois.</p>
+        </div>
+        <div class="step">
+          <b data-en="Create">Crée</b>
+          <p data-en="Your avatar trains on your own machine, then photos, then video, in any style.">Ton double s'entraîne sur ta machine, puis des photos, puis de la vidéo, dans tous les styles.</p>
+        </div>
+        <div class="step">
+          <b data-en="Protect">Protège</b>
+          <p data-en="Every export signed, every use tracked, every contract read."
+             data-fr-a="Chaque export signé, chaque fuite suivie, chaque consentement enregistré."
+             data-en-a="Every export signed, every leak tracked, every consent on record.">Chaque export signé, chaque usage suivi, chaque contrat lu.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Questions -->
+  <section class="band-dark">
+    <div class="wrap">
+      <h2 data-en="Questions">Questions fréquentes</h2>
+      <div class="faq">
+        <details>
+          <summary data-en="Is it really local?">C'est vraiment en local ?</summary>
+          <p data-en="Generation and training run on your computer. The one step with a third party is the identity check, and we will say who does it.">La génération et l'entraînement tournent sur ton ordinateur. La seule étape avec un tiers est la vérification d'identité, et nous dirons qui la fait.</p>
+        </details>
+        <details>
+          <summary data-en="What can I make?">Que puis-je créer ?</summary>
+          <p data-en="Anything legal about you, in any style. Never another person's face, never anything that sexualises minors. The rest is your call."
+             data-fr-a="Tout ce qui est légal sur toi, l'explicite compris si tu le choisis. Jamais le visage d'une autre personne, jamais rien qui sexualise des mineurs. Le reste, c'est ton choix."
+             data-en-a="Anything legal about you, explicit included if you choose. Never another person's face, never anything that sexualises minors. The rest is your call.">Tout ce qui est légal sur toi, dans tous les styles. Jamais le visage d'une autre personne, jamais rien qui sexualise des mineurs. Le reste, c'est ton choix.</p>
+        </details>
+        <details>
+          <summary data-en="Can my fans use my avatar?">Mes fans peuvent utiliser mon double ?</summary>
+          <p data-en="Only inside the frame you set, at the price you set. You close access whenever you want.">Seulement dans le cadre que tu fixes, au prix que tu fixes. Tu fermes l'accès quand tu veux.</p>
+        </details>
+        <details>
+          <summary data-en="How do you find copies of me?">Comment trouvez-vous les copies de moi ?</summary>
+          <p data-en="With fingerprints of your face and your content, compared online. Your images never leave your machine for it.">Avec des empreintes de ton visage et de tes contenus, comparées en ligne. Tes images ne quittent jamais ta machine pour ça.</p>
+        </details>
+        <details>
+          <summary data-en="Who owns what I make?">À qui appartient ce que je crée ?</summary>
+          <p data-en="You decide what you do with your image. What the law says about copyright on AI images is still moving, and we will not promise more than that.">Tu décides de ce que tu fais de ton image. Ce que dit la loi sur le droit d'auteur des images IA évolue encore, nous ne promettrons rien de plus.</p>
+        </details>
+        <details>
+          <summary data-en="Is it labelled as AI?">C'est étiqueté IA ?</summary>
+          <p data-en="Yes, every export, signed.">Oui, chaque export, avec une signature.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Early access -->
+  <section class="closing" id="acces">
+    <div class="wrap">
+      <h2 data-en="Be the only one who can make you."
+          data-fr-a="Ton corps. Tes règles. Tes revenus."
+          data-en-a="Your body. Your rules. Your revenue.">Sois la seule personne à pouvoir te créer.</h2>
+      <a class="btn" href="#acces" data-en="Get early access">Accès anticipé</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap" data-en="Early access page. The product is not available yet. Illustrations use made-up data.">Page d'accès anticipé. Le produit n'est pas encore disponible. Les illustrations utilisent des données fictives.</div>
+</footer>
+
+<dialog id="age" aria-labelledby="age-q">
+  <div class="age" aria-hidden="true">18+</div>
+  <p id="age-q" data-en="This mode talks openly about adult content. Are you 18 or older?">Ce mode parle ouvertement de contenu adulte. Tu as 18 ans ou plus ?</p>
+  <div class="row">
+    <button type="button" class="btn" id="age-yes" data-en="I'm 18 or older">J'ai 18 ans ou plus</button>
+    <button type="button" class="btn ghost" id="age-no" data-en="Go back">Retour</button>
+  </div>
+</dialog>
+
+<script>
+  // Two axes: language (fr, en) and mode (general, adult).
+  // French general is the markup. data-en, data-fr-a, data-en-a hold the other versions,
+  // a missing adult version falls back to the general one of the same language.
+  // innerHTML is safe here, every string is written in this file.
+  var state = { lang: 'fr', adult: false };
+  var titles = { fr: 'Ton corps. Ta voix. Tes choix.', en: 'Your body. Your voice. Your choices.' };
+  var root = document.documentElement;
+
+  function render() {
+    root.lang = state.lang;
+    root.classList.toggle('adult', state.adult);
+    document.querySelectorAll('[data-en], [data-fr-a], [data-en-a]').forEach(function (el) {
+      if (!el.hasAttribute('data-fr')) el.setAttribute('data-fr', el.innerHTML);
+      var v = state.adult ? el.getAttribute('data-' + state.lang + '-a') : null;
+      if (v === null) v = el.getAttribute('data-' + state.lang);
+      el.innerHTML = v;
+    });
+    document.title = titles[state.lang];
+    document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.set === state.lang)); });
+    document.querySelectorAll('.mode button').forEach(function (b) { b.setAttribute('aria-pressed', String((b.dataset.mode === 'adult') === state.adult)); });
+  }
+
+  // The age prompt shows on the first switch to adult only, self declared, not a real age check.
+  var dialog = document.getElementById('age');
+  var confirmed = false;
+  document.querySelectorAll('.mode button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (b.dataset.mode === 'general') { state.adult = false; render(); return; }
+      if (state.adult) return;
+      if (confirmed) { state.adult = true; render(); return; }
+      dialog.showModal();
+    });
+  });
+  document.getElementById('age-yes').addEventListener('click', function () {
+    confirmed = true; state.adult = true; dialog.close(); render();
+  });
+  document.getElementById('age-no').addEventListener('click', function () { dialog.close(); });
+
+  document.querySelectorAll('.lang button').forEach(function (b) {
+    b.addEventListener('click', function () { state.lang = b.dataset.set; render(); });
+  });
+
+  var nav = document.getElementById('nav');
+  window.addEventListener('scroll', function () { nav.classList.toggle('scrolled', window.scrollY > 8); }, { passive: true });
+</script>
+</body>
+</html>
