@@ -17,7 +17,7 @@
     wmA: $("wmA"), wmB: $("wmB"), kicker: $("kicker"), cue: $("cue"),
     labReal: $("labReal"), labAvatar: $("labAvatar"), capL: $("capL"), capR: $("capR"),
     items: $("items"), hotspots: $("hotspots"), hsMobile: $("hsMobile"), track: $("track"),
-    idPhoto: $("idPhoto")
+    idPhoto: $("idPhoto"), heroCopy: $("heroCopy")
   };
 
   /* ---------- copy, from config (textContent only) ---------- */
@@ -29,6 +29,7 @@
     el.wmA.textContent = n.slice(0, mid); el.wmB.textContent = n.slice(mid);
     $("wmText").textContent = n.charAt(0) + n.slice(1).toLowerCase() + ", " + k.tag.toLowerCase();
     el.kicker.textContent = k.kicker; $("cueText").textContent = k.cue;
+    $("heroTitle").textContent = k.heroTitle;
     el.labReal.textContent = k.labelReal; el.labAvatar.textContent = k.labelAvatar;
     el.capL.textContent = k.captionLeft; el.capR.textContent = k.captionRight;
     $("closingTitle").textContent = k.closingTitle; $("closingBody").textContent = k.closingBody;
@@ -63,6 +64,33 @@
       d.appendChild(line); d.appendChild(dot); d.appendChild(card);
       h.node = d; h.on = false; el.hotspots.appendChild(d);
     });
+  }
+
+  /* ---------- general / adult mode ----------
+     Adult keeps the light page and the same visual, only the copy changes for now.
+     The age prompt is self declared, shown on the first switch to adult, not a real check. */
+  var adult = false, ageOk = false;
+  function setMode(a) {
+    adult = a; root.classList.toggle("adult", a);
+    var sub = a ? C.copy.heroSubA : C.copy.heroSubG;
+    $("heroSub").textContent = sub; $("svSub").textContent = sub;
+    $("modeG").setAttribute("aria-pressed", String(!a)); $("modeA").setAttribute("aria-pressed", String(a));
+  }
+  function initMode() {
+    var k = C.copy, dlg = $("age");
+    $("modeG").textContent = k.modeGeneral; $("modeA").textContent = k.modeAdult;
+    $("ageQ").textContent = k.ageQuestion; $("ageYes").textContent = k.ageYes; $("ageNo").textContent = k.ageNo;
+    $("modeG").addEventListener("click", function () { setMode(false); });
+    $("modeA").addEventListener("click", function () {
+      if (adult) return;
+      if (ageOk) { setMode(true); return; }
+      if (dlg.showModal) { dlg.showModal(); if (lenis) lenis.stop(); }
+      else if (window.confirm(k.ageQuestion)) { ageOk = true; setMode(true); }
+    });
+    $("ageYes").addEventListener("click", function () { ageOk = true; dlg.close(); setMode(true); });
+    $("ageNo").addEventListener("click", function () { dlg.close(); });
+    dlg.addEventListener("close", function () { if (lenis) lenis.start(); });
+    setMode(false);
   }
 
   /* ---------- frames helpers ---------- */
@@ -247,7 +275,8 @@
     var stageW = el.stage.clientWidth, stageH = el.stage.clientHeight;
     var fw = el.frame.offsetWidth, fh = el.frame.offsetHeight;
     var cr = C.idCrop;
-    var s0 = (C.idWindowHeight * stageH) / (cr.h / 100 * fh);
+    var wh = layoutV && C.idWindowHeightV ? C.idWindowHeightV : C.idWindowHeight;
+    var s0 = (wh * stageH) / (cr.h / 100 * fh);
     var idw = cr.w / 100 * fw * s0, idh = cr.h / 100 * fh * s0;
     root.style.setProperty("--id-w", idw + "px"); root.style.setProperty("--id-h", idh + "px");
     var ox = cr.x + cr.w / 2, oy = cr.y + cr.h / 2;
@@ -277,7 +306,7 @@
         tl.to(el.wmA, { x: -stageW * 0.7, opacity: 0, ease: "power1.in", duration: S.lift * 0.9 }, A);
         tl.to(el.wmB, { x: stageW * 0.7, opacity: 0, ease: "power1.in", duration: S.lift * 0.9 }, A);
       }
-      tl.to([el.kicker, el.cue], { opacity: 0, duration: S.lift * 0.3 }, A);
+      tl.to([el.kicker, el.cue, el.heroCopy], { opacity: 0, duration: S.lift * 0.3 }, A);
       // The sharp close-up fades into the full-body crop as the zoom out starts
       if (el.idPhoto) {
         gsap.set(el.idPhoto, { opacity: 1, scale: 1 });
@@ -351,6 +380,7 @@
 
   /* ---------- start ---------- */
   applyCopy();
+  initMode();
   makeGrain();
   initBg();
 

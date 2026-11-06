@@ -8,7 +8,7 @@ window.AVATAR_CONFIG = {
   // If the video fails to load, switch to "frames" by itself.
   autoFallback: true,
 
-  NAME: "AVATAR",            // placeholder name, split in two around the head
+  NAME: "AVA.AI",            // split in two around the head: AVA | .AI
   showConceptTag: true,      // the small "Concept mockup" tag, false removes it
 
   // Page background. "auto" samples the top corners of the turn media (video
@@ -24,6 +24,7 @@ window.AVATAR_CONFIG = {
   // Aim for a crop close to 3:4 in pixels (width% * W) : (height% * H).
   idCrop: { x: 31.5, y: 1.5, w: 37, h: 36.7 },
   idWindowHeight: 0.46,      // ID photo height, as a fraction of the screen height
+  idWindowHeightV: 0.40,     // same, vertical layout (phones), leaves room for the hero copy
 
   // Optional sharp close-up shown in the ID window at the start, then faded
   // into the full-body crop as the zoom out begins. A missing file falls back
@@ -43,7 +44,15 @@ window.AVATAR_CONFIG = {
   frames: { dir: "/avatar/scroll/assets/turn-frames/", prefix: "frame-", digits: 3, ext: "webp", count: 36, preload: 8 },
 
   copy: {
-    kicker: "Concept for a verified creator avatar",
+    kicker: "",                // the hero headline replaces it
+    heroTitle: "Your body, your image, your choices",
+    heroSubG: "Absolute freedom to create, absolute control over your image, who sees it, who sells it, and what you signed.",
+    heroSubA: "Absolute freedom to create, explicit included, absolute control over your image, who sees it, who sells it, and what you signed.",
+    modeGeneral: "General",
+    modeAdult: "Adult 18+",
+    ageQuestion: "This mode talks openly about adult content. Are you 18 or older?",
+    ageYes: "I'm 18 or older",
+    ageNo: "Go back",
     cue: "Scroll",
     tag: "Concept mockup",
     labelReal: "Real",

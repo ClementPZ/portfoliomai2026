@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Avatar, concept mockup</title>
+<title>Ava.ai, concept mockup</title>
 <meta name="description" content="Visual mockup of a verified creator avatar, scroll-driven. The product generates nothing yet.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#E9E6DF">
@@ -12,13 +12,24 @@
 </head>
 <body>
 <a class="skip" href="#access">Skip to access</a>
-<div class="tag" id="tag" hidden></div>
+<div class="topbar">
+  <div class="seg mode" role="group" aria-label="Content mode">
+    <button type="button" id="modeG" data-mode="general" aria-pressed="true"></button>
+    <button type="button" id="modeA" data-mode="adult" aria-pressed="false"></button>
+  </div>
+  <div class="tag" id="tag" hidden></div>
+</div>
 
 <main>
   <div class="track" id="track">
     <div class="stage" id="stage" data-layout="h">
 
       <p class="kicker" id="kicker"></p>
+
+      <div class="hero-copy" id="heroCopy">
+        <h2 id="heroTitle"></h2>
+        <p id="heroSub"></p>
+      </div>
 
       <h1 class="wordmark" id="wordmark">
         <span class="sr-only" id="wmText"></span>
@@ -56,6 +67,7 @@
 
   <section class="static-view" id="staticView" hidden>
     <h2 class="sv-title" id="svTitle"></h2>
+    <p class="sv-sub" id="svSub"></p>
     <div class="sv-grid">
       <figure><img id="svReal" src="/avatar/scroll/assets/real.jpg" alt="Full-body photo of the person, standing, front view, plain background"><figcaption id="svCapReal"></figcaption></figure>
       <figure><img id="svAvatar" src="/avatar/scroll/assets/avatar.jpg" alt="AI-generated avatar of the same person, same pose and framing"><figcaption id="svCapAvatar"></figcaption></figure>
@@ -77,6 +89,15 @@
 </main>
 
 <footer><div class="wrap" id="footer"></div></footer>
+
+<dialog id="age" aria-labelledby="ageQ">
+  <div class="age" aria-hidden="true">18+</div>
+  <p id="ageQ"></p>
+  <div class="row">
+    <button type="button" class="btn" id="ageYes"></button>
+    <button type="button" class="btn ghost" id="ageNo"></button>
+  </div>
+</dialog>
 
 <script src="/avatar/scroll/vendor/gsap.min.js"></script>
 <script src="/avatar/scroll/vendor/ScrollTrigger.min.js"></script>
