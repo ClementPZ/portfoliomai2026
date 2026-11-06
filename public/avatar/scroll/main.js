@@ -69,13 +69,37 @@
   /* ---------- general / adult mode ----------
      Adult keeps the light page and the same visual, only the copy changes for now.
      The age prompt is self declared, shown on the first switch to adult, not a real check. */
-  var adult = false, ageOk = false;
+  var adult = false, ageOk = false, lightBg = null, darkBg = null, firstMode = true;
+  var lightSrc = el.real.getAttribute("src"), lightAlt = el.real.alt;
   function setMode(a) {
     adult = a; root.classList.toggle("adult", a);
     var sub = a ? C.copy.heroSubA : C.copy.heroSubG;
     $("heroSub").textContent = sub; $("svSub").textContent = sub;
     $("modeG").setAttribute("aria-pressed", String(!a)); $("modeA").setAttribute("aria-pressed", String(a));
+    if (firstMode) { firstMode = false; return; }
+    applyVisual();
   }
+  /* Adult is the dark version: another still, another page color, a shorter scroll (intro, zoom out,
+     hold) because there is no dark turn video yet. Switching rebuilds the timeline and returns to the top. */
+  function applyVisual() {
+    var D = C.dark; if (!D || !gctx) return;
+    var done = function () { rebuild(); if (lenis) lenis.scrollTo(0, { immediate: true }); };
+    if (!adult) {
+      el.real.src = lightSrc; el.real.alt = lightAlt;
+      if (lightBg) setBg(lightBg);
+      done(); return;
+    }
+    var im = new Image();
+    im.onload = function () {
+      if (!adult) return;
+      el.real.src = D.src; el.real.alt = D.alt;
+      darkBg = sampleCorners(im, im.naturalWidth, im.naturalHeight, 0.45) || D.bgFallback;
+      setBg(darkBg); done();
+    };
+    im.onerror = function () { setMode(false); };
+    im.src = D.src;
+  }
+  function rebuild() { gctx.revert(); build(); sizeCanvas(); ScrollTrigger.refresh(); }
   function initMode() {
     var k = C.copy, dlg = $("age");
     $("modeG").textContent = k.modeGeneral; $("modeA").textContent = k.modeAdult;
@@ -116,11 +140,13 @@
     var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", hex);
   }
   function hex2(n) { n = Math.round(n); return (n < 16 ? "0" : "") + n.toString(16); }
-  function sampleCorners(src, w, h) {
+  // yf = 0 samples the top corners, 0.45 samples the left and right edges at mid height (vignetted photos)
+  function sampleCorners(src, w, h, yf) {
     try {
       var c = document.createElement("canvas"); c.width = 1; c.height = 1;
       var x = c.getContext("2d", { willReadFrequently: true }); x.imageSmoothingQuality = "high";
-      var r = 0, g = 0, b = 0, spots = [[0, 0], [w - 24, 0]];
+      var y = Math.round((yf || 0) * (h - 24));
+      var r = 0, g = 0, b = 0, spots = [[0, y], [w - 24, y]];
       spots.forEach(function (p) {
         x.clearRect(0, 0, 1, 1); x.drawImage(src, p[0], p[1], 24, 24, 0, 0, 1, 1);
         var d = x.getImageData(0, 0, 1, 1).data; r += d[0]; g += d[1]; b += d[2];
@@ -130,10 +156,12 @@
   }
   function sampleBgFrom(node, w, h) {
     if (C.bg !== "auto") return;
-    var hex = sampleCorners(node, w, h); if (hex) setBg(hex);
+    var hex = sampleCorners(node, w, h);
+    if (hex) { lightBg = hex; if (!adult) setBg(hex); }
   }
   function initBg() {
-    setBg(C.bg === "auto" ? C.bgFallback : C.bg);
+    lightBg = C.bg === "auto" ? C.bgFallback : C.bg;
+    setBg(lightBg);
     if (C.bg !== "auto") return;
     var r = el.real;
     var go = function () { sampleBgFrom(r, r.naturalWidth, r.naturalHeight); };
@@ -245,7 +273,7 @@
   function updateHotspots() {
     var latest = -1;
     C.hotspots.forEach(function (h, i) {
-      var on = tp >= h.at && tp < h.until;
+      var on = !adult && tp >= h.at && tp < h.until;
       if (on !== h.on) { h.on = on; h.node.classList.toggle("on", on); }
       if (on) latest = i;
     });
@@ -266,7 +294,8 @@
   var tl = null, gctx = null, lenis = null, layoutV = false;
 
   function build() {
-    var S = C.scenes, total = S.hero + S.lift + S.reveal + S.turn;
+    var dark = adult && !!C.dark;
+    var S = dark ? C.dark.scenes : C.scenes, total = S.hero + S.lift + S.reveal + S.turn;
     var A = S.hero, B = A + S.lift, Cc = B + S.reveal;
     layoutV = window.innerWidth / window.innerHeight < 1.05;
     el.stage.dataset.layout = layoutV ? "v" : "h";
@@ -312,6 +341,9 @@
         gsap.set(el.idPhoto, { opacity: 1, scale: 1 });
         tl.to(el.idPhoto, { opacity: 0, scale: 0.9, ease: "power1.in", duration: S.lift * C.portrait.fade }, A);
       }
+
+      // Dark version: one still, nothing after the zoom out but a hold
+      if (dark) return;
 
       // 3. Real to avatar, grain rises
       tl.to(el.labReal, { opacity: 1, duration: 20 }, B - 30);

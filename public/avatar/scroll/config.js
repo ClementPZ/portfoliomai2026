@@ -38,6 +38,15 @@ window.AVATAR_CONFIG = {
   smoothing: 9,              // scrub smoothing for the turn, higher = snappier
   grainMax: 0.4,            // film grain opacity reached at the end of "reveal"
 
+  // Dark version, shown in adult mode. One still for now (no dark turn video yet), so its scroll is
+  // the intro, the zoom out and a hold. Same ratio and head position as real.jpg, idCrop is shared.
+  dark: {
+    src: "/avatar/scroll/assets/dark.jpg",
+    alt: "Full-body photo of the AI-generated person, front view, black dress, dark studio background",
+    bgFallback: "#3a3436",
+    scenes: { hero: 80, lift: 120, reveal: 0, turn: 120 }
+  },
+
   video: { src: "/avatar/scroll/assets/turn.mp4", poster: "/avatar/scroll/assets/poster.jpg" },
 
   // frames mode: assets/turn-frames/frame-000.webp ... frame-(count-1).webp
