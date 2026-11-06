@@ -63,6 +63,11 @@ img { -webkit-user-drag: none; user-select: none; }
   50% { background-position: -18px -41px; } 67% { background-position: 29px 38px; } 83% { background-position: -52px 7px; }
 }
 
+/* optional sharp close-up, sits exactly on the ID window */
+.idphoto { position: absolute; z-index: 4; left: calc(50% - var(--id-w) / 2); top: calc(50% - var(--id-h) / 2); width: var(--id-w); height: var(--id-h); overflow: hidden; pointer-events: none; will-change: transform, opacity; }
+.idphoto[hidden] { display: none; }
+.idphoto img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+
 /* floating items */
 .items { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
 .items img { position: absolute; height: auto; width: calc(var(--w) * 1vw); opacity: 0; will-change: transform, opacity; }

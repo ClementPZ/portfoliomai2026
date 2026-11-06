@@ -18,12 +18,18 @@ window.AVATAR_CONFIG = {
   bgFallback: "#E9E6DF",
 
   // Width / height of the media frame. All three images and the video must share it.
-  frameRatio: 2 / 3,
+  frameRatio: 3 / 4,
 
   // The ID photo is a crop of the full-body image, in % of the frame.
   // Aim for a crop close to 3:4 in pixels (width% * W) : (height% * H).
-  idCrop: { x: 34, y: 2, w: 32, h: 27.5 },
+  idCrop: { x: 31.5, y: 1.5, w: 37, h: 36.7 },
   idWindowHeight: 0.46,      // ID photo height, as a fraction of the screen height
+
+  // Optional sharp close-up shown in the ID window at the start, then faded
+  // into the full-body crop as the zoom out begins. A missing file falls back
+  // to the crop alone. fade: share of the "lift" scene used by the fade.
+  // null = no close-up, the intro is the crop of real.jpg zooming out (current choice, 6 Nov).
+  portrait: null, // was { src: "/avatar/scroll/assets/portrait.jpg", fade: 0.3 }
 
   // Scroll length of each scene, in screen heights x 100 (120 = 1.2 screens).
   scenes: { hero: 80, lift: 120, reveal: 140, turn: 420 },
@@ -54,19 +60,20 @@ window.AVATAR_CONFIG = {
   // Floating items, optional. x, y in % of the screen, w in % of screen width,
   // depth sets the parallax drift. A missing image is simply skipped.
   items: [
-    { src: "/avatar/scroll/assets/items/sunglasses.webp", alt: "", x: 10, y: 15, w: 11, depth: 1.0 },
-    { src: "/avatar/scroll/assets/items/top.webp",        alt: "", x: 77, y: 20, w: 12, depth: 0.7 },
-    { src: "/avatar/scroll/assets/items/trousers.webp",   alt: "", x: 8,  y: 55, w: 11, depth: 0.5 },
-    { src: "/avatar/scroll/assets/items/shoes.webp",      alt: "", x: 79, y: 64, w: 11, depth: 1.2 }
+    { src: "/avatar/scroll/assets/items/identity.svg", alt: "", x: 10, y: 14, w: 11, depth: 1.0 },
+    { src: "/avatar/scroll/assets/items/voice.svg",    alt: "", x: 78, y: 20, w: 10, depth: 0.7 },
+    { src: "/avatar/scroll/assets/items/image.svg",    alt: "", x: 8,  y: 44, w: 11, depth: 0.5 },
+    { src: "/avatar/scroll/assets/items/view.svg",     alt: "", x: 80, y: 52, w: 11, depth: 1.2 },
+    { src: "/avatar/scroll/assets/items/label.svg",    alt: "", x: 11, y: 72, w: 11, depth: 0.8 }
   ],
 
   // Hotspots. x, y in % of the media frame. at / until are turn progress, 0 to 1.
   // side is where the card sits relative to the dot.
   hotspots: [
-    { title: "Image control",              text: "Concept: set how the avatar looks.",             x: 47, y: 9,  side: "l", at: 0.06, until: 0.36 },
-    { title: "View control",               text: "Concept: choose the angle and the framing.",     x: 66, y: 40, side: "r", at: 0.24, until: 0.54 },
-    { title: "Voice control",              text: "Concept: decide how the voice is used.",         x: 51, y: 13, side: "r", at: 0.42, until: 0.72 },
-    { title: "Identity verified",          text: "Concept: one verified person, one avatar.",      x: 44, y: 27, side: "l", at: 0.60, until: 0.90 },
-    { title: "AI label and C2PA signature", text: "Concept: exports labelled as AI and signed.",   x: 40, y: 55, side: "l", at: 0.78, until: 0.97 }
+    { title: "Identity verified",          text: "Concept: one verified person, one avatar.",      x: 40, y: 26, side: "l", at: 0.02, until: 0.18 },
+    { title: "Voice control",              text: "Concept: decide how the voice is used.",         x: 48, y: 17, side: "r", at: 0.14, until: 0.34 },
+    { title: "Image control",              text: "Concept: set how the avatar looks.",             x: 50, y: 11, side: "l", at: 0.30, until: 0.50 },
+    { title: "AI label and C2PA signature", text: "Concept: exports labelled as AI and signed.",   x: 45, y: 50, side: "l", at: 0.48, until: 0.74 },
+    { title: "View control",               text: "Concept: choose the angle and the framing.",     x: 56, y: 28, side: "r", at: 0.72, until: 0.98 }
   ]
 };

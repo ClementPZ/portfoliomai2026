@@ -16,7 +16,8 @@
     real: $("imgReal"), avatar: $("imgAvatar"), turn: $("turn"), grain: $("grain"),
     wmA: $("wmA"), wmB: $("wmB"), kicker: $("kicker"), cue: $("cue"),
     labReal: $("labReal"), labAvatar: $("labAvatar"), capL: $("capL"), capR: $("capR"),
-    items: $("items"), hotspots: $("hotspots"), hsMobile: $("hsMobile"), track: $("track")
+    items: $("items"), hotspots: $("hotspots"), hsMobile: $("hsMobile"), track: $("track"),
+    idPhoto: $("idPhoto")
   };
 
   /* ---------- copy, from config (textContent only) ---------- */
@@ -33,6 +34,14 @@
     $("closingTitle").textContent = k.closingTitle; $("closingBody").textContent = k.closingBody;
     $("cta").textContent = k.button; $("footer").textContent = k.footer;
     $("cta").addEventListener("click", function () { $("ctaStatus").textContent = k.buttonDone; });
+
+    if (C.portrait && C.portrait.src) {
+      var pi = new Image();
+      pi.alt = "Close-up portrait of the person, front view, plain background"; pi.decoding = "async"; pi.draggable = false;
+      pi.onload = function () { el.idPhoto.hidden = false; };
+      pi.onerror = function () { el.idPhoto.remove(); el.idPhoto = null; };
+      pi.src = C.portrait.src; el.idPhoto.appendChild(pi);
+    } else { el.idPhoto.remove(); el.idPhoto = null; }
 
     C.items.forEach(function (it) {
       var im = new Image();
@@ -269,6 +278,11 @@
         tl.to(el.wmB, { x: stageW * 0.7, opacity: 0, ease: "power1.in", duration: S.lift * 0.9 }, A);
       }
       tl.to([el.kicker, el.cue], { opacity: 0, duration: S.lift * 0.3 }, A);
+      // The sharp close-up fades into the full-body crop as the zoom out starts
+      if (el.idPhoto) {
+        gsap.set(el.idPhoto, { opacity: 1, scale: 1 });
+        tl.to(el.idPhoto, { opacity: 0, scale: 0.9, ease: "power1.in", duration: S.lift * C.portrait.fade }, A);
+      }
 
       // 3. Real to avatar, grain rises
       tl.to(el.labReal, { opacity: 1, duration: 20 }, B - 30);
