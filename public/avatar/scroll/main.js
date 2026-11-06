@@ -75,6 +75,7 @@
      hold) because there is no dark turn video yet. Switching rebuilds the timeline and returns to the top. */
   function applyVisual() {
     var D = C.dark; if (!D || !gctx) return;
+    clearEdges();
     var done = function () { rebuild(); if (lenis) lenis.scrollTo(0, { immediate: true, force: true }); };
     if (!adult) {
       el.real.src = lightSrc; el.real.alt = lightAlt;
@@ -158,6 +159,41 @@
     var r = el.real;
     var go = function () { sampleBgFrom(r, r.naturalWidth, r.naturalHeight); };
     if (r.complete && r.naturalWidth) go(); else r.addEventListener("load", go, { once: true });
+  }
+
+  /* ---------- page color follows the video edges ----------
+     The backdrop is darker in the corners than at the sides and changes from one shot to the next, so a
+     single page color left a pale band along the frame. Every 100 ms the left and right edges of the
+     current video frame are sampled at the top, middle and bottom, and the left and right halves of the
+     stage take those colors as two vertical gradients. A sample that is not a light, almost neutral grey is the subject (an arm at the edge) or
+     the watermark, it is skipped and the last good color stays. Video mode, light version only. */
+  var edgeCvs = null, edgeCtx = null, lastEdge = 0, edgeCol = [[null, null], [null, null], [null, null]];
+  var EDGE_VARS = ["--bgl-top", "--bgl-mid", "--bgl-bot", "--bgr-top", "--bgr-mid", "--bgr-bot"];
+  function rgb(c) { return "rgb(" + Math.round(c[0]) + "," + Math.round(c[1]) + "," + Math.round(c[2]) + ")"; }
+  function clearEdges() { EDGE_VARS.forEach(function (n) { root.style.removeProperty(n); }); edgeCol = [[null, null], [null, null], [null, null]]; }
+  function sampleEdges() {
+    var now = performance.now();
+    if (turnMode !== "video" || !vidReady || (adult && C.dark) || now - lastEdge < 100) return;
+    lastEdge = now;
+    try {
+      if (!edgeCvs) { edgeCvs = document.createElement("canvas"); edgeCvs.width = 16; edgeCvs.height = 21; edgeCtx = edgeCvs.getContext("2d", { willReadFrequently: true }); }
+      edgeCtx.drawImage(vid, 0, 0, 16, 21);
+      var d = edgeCtx.getImageData(0, 0, 16, 21).data;
+      [1, 10, 19].forEach(function (row, i) {
+        [0, 15].forEach(function (col, side) {
+          var o = (row * 16 + col) * 4, r = d[o], g = d[o + 1], b = d[o + 2];
+          if (Math.max(r, g, b) - Math.min(r, g, b) < 22 && (r + g + b) / 3 > 170) edgeCol[i][side] = [r, g, b];
+        });
+      });
+      var ok = edgeCol.every(function (r) { return r[0] && r[1]; });
+      if (!ok) return;
+      ["top", "mid", "bot"].forEach(function (k, i) {
+        root.style.setProperty("--bgl-" + k, rgb(edgeCol[i][0]));
+        root.style.setProperty("--bgr-" + k, rgb(edgeCol[i][1]));
+      });
+      var m = edgeCol[1]; // the page UI (tags, switcher) takes the average of the two middle samples
+      root.style.setProperty("--stage-bg", rgb([(m[0][0] + m[1][0]) / 2, (m[0][1] + m[1][1]) / 2, (m[0][2] + m[1][2]) / 2]));
+    } catch (e) { /* cosmetic, the fixed page color stays */ }
   }
 
   /* ---------- turn media ---------- */
@@ -316,6 +352,7 @@
     }
     if (lenis && !reduce) maybeAutoplay();
     updateOverlays(cur);
+    sampleEdges();
     if (turnMode === "video") {
       if (!vidReady && vid.readyState >= 2 && isFinite(vid.duration)) {
         vidReady = true; vidDur = vid.duration;
@@ -350,7 +387,7 @@
         n.hidden = true; n.setAttribute("aria-hidden", "true");
         for (var t = 0; t < 5; t++) n.appendChild(mk("i", "tear"));
       } else if (o.type === "claim") {
-        n.style.left = o.x + "%"; n.style.top = o.y + "%";
+        n.style.left = o.x + "%"; n.style.bottom = o.bottom + "%";
         o.wordNode = mk("span", "word", o.words[0].text);
         var p = mk("p", "claim");
         p.appendChild(document.createTextNode(o.before)); p.appendChild(o.wordNode); p.appendChild(document.createTextNode(o.after));
@@ -409,7 +446,7 @@
           o.idx = idx; o.wordNode.textContent = o.words[idx].text;
           o.wordNode.classList.remove("swap"); void o.wordNode.offsetWidth; o.wordNode.classList.add("swap");
         }
-        o.node.style.setProperty("--rise", ((1 - clamp((p - o.at) / (1 - o.at), 0, 1)) * 28).toFixed(1) + "px");
+        o.node.querySelector(".claim").style.setProperty("--rise", ((1 - clamp((p - o.at) / (o.reveal - o.at), 0, 1)) * 110).toFixed(1) + "%");
       } else {
         var from = o.cardAt != null ? o.cardAt : o.at, on = live && p >= from;
         setOn(o.node, "on", on);

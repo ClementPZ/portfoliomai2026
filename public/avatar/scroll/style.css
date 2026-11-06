@@ -56,7 +56,11 @@ dialog .row { display: flex; flex-wrap: wrap; gap: 10px; }
 /* pinned scroll track */
 .track { position: relative; height: calc(var(--track-vh) * 1vh); }
 @supports (height: 100svh) { .track { height: calc(var(--track-vh) * 1svh); } }
-.stage { position: sticky; top: 0; height: 100vh; height: var(--sh); overflow: hidden; }
+.stage { position: sticky; top: 0; height: 100vh; height: var(--sh); overflow: hidden;
+  background:
+    linear-gradient(to bottom, var(--bgl-top, var(--stage-bg)), var(--bgl-mid, var(--stage-bg)) 50%, var(--bgl-bot, var(--stage-bg))) left / 50% 100% no-repeat,
+    linear-gradient(to bottom, var(--bgr-top, var(--stage-bg)), var(--bgr-mid, var(--stage-bg)) 50%, var(--bgr-bot, var(--stage-bg))) right / 50% 100% no-repeat,
+    var(--stage-bg); }
 
 .kicker { position: absolute; z-index: 6; left: 24px; top: 20px; margin: 0; max-width: 34ch; font-size: 14px; letter-spacing: .02em; color: var(--ink); }
 
@@ -77,9 +81,9 @@ dialog .row { display: flex; flex-wrap: wrap; gap: 10px; }
 /* the media frame: same box for the pictures and the hotspots */
 .fbox { position: absolute; top: 0; height: 100%; width: calc(var(--sh) * var(--ratio)); left: 50%; margin-left: calc(var(--sh) * var(--ratio) / -2); }
 .frame { z-index: 2; }
-.media { position: absolute; inset: 0; will-change: transform, clip-path;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
-          mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent); }
+/* No edge fade: it blended the video into a page color that never matched the backdrop (a pale band on
+   each side). The page now takes the video's own edge color, see "page color follows the video edges". */
+.media { position: absolute; inset: 0; will-change: transform, clip-path; }
 .layer, .turn, .turn video, .turn canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .avatar { opacity: 0; }
 .turn { opacity: 0; }
@@ -156,9 +160,10 @@ dialog .row { display: flex; flex-wrap: wrap; gap: 10px; }
 @keyframes scr-tear { 0% { transform: translateX(-3%); } 20% { transform: translateX(5%); } 40% { transform: translateX(-6%); } 60% { transform: translateX(2%); } 80% { transform: translateX(7%); } }
 
 /* claim: "Your [body / voice / content], your choice." */
-.ov-claim { transform: translate(-50%, calc(-50% + var(--rise, 28px))); width: max-content; max-width: 96%; text-align: center; opacity: 0; transition: opacity .4s; }
+/* at the bottom of the frame, unveiled from below as the camera pulls back (--rise runs from 110% to 0) */
+.ov-claim { transform: translateX(-50%); width: max-content; max-width: 96%; text-align: center; overflow: hidden; padding: .1em .3em .18em; opacity: 0; transition: opacity .25s; }
 .ov-claim.on { opacity: 1; }
-.claim { margin: 0; font-family: var(--serif); font-size: clamp(30px, 4.4vw, 58px); line-height: 1; letter-spacing: -.02em; }
+.claim { margin: 0; font-family: var(--serif); font-size: clamp(30px, 4.4vw, 58px); line-height: 1; letter-spacing: -.02em; transform: translateY(var(--rise, 110%)); }
 .claim .word { display: inline-block; color: var(--ink); border-bottom: 3px solid var(--ok); }
 .claim .word.swap { animation: word-in .35s ease-out; }
 @keyframes word-in { from { opacity: 0; transform: translateY(.3em); } to { opacity: 1; transform: none; } }

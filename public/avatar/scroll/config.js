@@ -108,10 +108,12 @@ window.AVATAR_CONFIG = {
       title: "Who is using your image right now?", text: "" },
     { id: "scramble", type: "scramble", at: 0.57, until: 0.77,
       ramp: [[0.57, 0], [0.60, 1], [0.73, 1], [0.77, 0]] },
-    { id: "consent", type: "card", at: 0.77, until: 0.86, x: 76, y: 17,
+    { id: "consent", type: "card", at: 0.77, until: 0.83, x: 76, y: 17,
       title: "With your consent.", text: "Or not at all." },
-    { id: "claim", type: "claim", at: 0.86, until: 1, x: 50, y: 12,
+    // bottom: % of the frame height from the bottom edge. The line is unveiled from below between
+    // at and reveal, as the drone pulls back, then the word swaps at each words[].from.
+    { id: "claim", type: "claim", at: 0.83, until: 1, x: 50, bottom: 6, reveal: 0.90,
       before: "Your ", after: ", your choice.",
-      words: [{ text: "body", from: 0.86 }, { text: "voice", from: 0.91 }, { text: "content", from: 0.96 }] }
+      words: [{ text: "body", from: 0.83 }, { text: "face", from: 0.875 }, { text: "voice", from: 0.915 }, { text: "content", from: 0.955 }] }
   ]
 };
