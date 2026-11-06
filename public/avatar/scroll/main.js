@@ -83,7 +83,7 @@
      hold) because there is no dark turn video yet. Switching rebuilds the timeline and returns to the top. */
   function applyVisual() {
     var D = C.dark; if (!D || !gctx) return;
-    var done = function () { rebuild(); if (lenis) lenis.scrollTo(0, { immediate: true }); };
+    var done = function () { rebuild(); if (lenis) lenis.scrollTo(0, { immediate: true, force: true }); };
     if (!adult) {
       el.real.src = lightSrc; el.real.alt = lightAlt;
       if (lightBg) setBg(lightBg);
@@ -249,11 +249,32 @@
     ctx2d.globalAlpha = 1;
   }
 
+  /* ---------- end of turn lock ----------
+     The speed ceiling makes the video lag behind a fast scroll. Reaching the bottom of the pinned
+     track before the video is done holds the page there until the turn has played to its end. */
+  var anchored = false;
+  function anchor() {
+    if (!lenis || !tl) return;
+    // Dark version: one still, no turn video, so nothing to wait for
+    if (adult && C.dark) { if (anchored) { anchored = false; lenis.start(); } return; }
+    var st = tl.scrollTrigger;
+    if (!anchored) {
+      if (tp >= 0.9999 && cur < 0.999 && lenis.scroll >= st.end - 1) {
+        anchored = true; lenis.scrollTo(st.end, { immediate: true, force: true }); lenis.stop();
+      }
+    } else if (cur >= 0.999 || tp < 0.9999) {
+      anchored = false; lenis.start();
+    }
+  }
+
   // One rAF loop (GSAP ticker). Lerp toward the scroll target, never seek while seeking.
   function tick(time, dtMs) {
-    var k = 1 - Math.exp(-(dtMs / 1000) * C.smoothing);
-    cur += (tp - cur) * k;
+    var dt = dtMs / 1000, k = 1 - Math.exp(-dt * C.smoothing);
+    // Speed ceiling: progress per second = maxSpeed / clip duration (7 s until the video reports its own)
+    var maxStep = C.maxSpeed / (vidDur || 7) * dt;
+    cur += clamp((tp - cur) * k, -maxStep, maxStep);
     if (Math.abs(tp - cur) < 0.0003) cur = tp;
+    anchor();
     if (turnMode === "video") {
       if (!vidReady && vid.readyState >= 2 && isFinite(vid.duration)) {
         vidReady = true; vidDur = vid.duration;
@@ -327,7 +348,8 @@
       tl.to({}, { duration: 0.001 }, total - 0.001);
 
       // 2. Lift: ID framing zooms out to the full body, wordmark moves away
-      tl.to(el.media, { clipPath: "inset(0% 0% 0% 0%)", scale: 1, x: 0, y: 0, ease: "power2.inOut", duration: S.lift }, A);
+      // clipPath starts from an explicit 4 value string: the browser shortens equal left and right to 3 values, which made GSAP jump the left edge to 0
+      tl.fromTo(el.media, { clipPath: inset0 }, { clipPath: "inset(0% 0% 0% 0%)", scale: 1, x: 0, y: 0, ease: "power2.inOut", duration: S.lift }, A);
       if (layoutV) {
         tl.to(el.wmA, { y: -stageH * 0.5, opacity: 0, ease: "power1.in", duration: S.lift * 0.9 }, A);
         tl.to(el.wmB, { y: stageH * 0.5, opacity: 0, ease: "power1.in", duration: S.lift * 0.9 }, A);

@@ -35,7 +35,8 @@ window.AVATAR_CONFIG = {
   // Scroll length of each scene, in screen heights x 100 (120 = 1.2 screens).
   scenes: { hero: 80, lift: 120, reveal: 140, turn: 420 },
   turnHold: 8,               // scroll held on the first and last turn frame
-  smoothing: 9,              // scrub smoothing for the turn, higher = snappier
+  smoothing: 14,             // scrub smoothing for the turn, higher = snappier (Lenis already smooths the scroll, this only softens the video seek)
+  maxSpeed: 1.75,            // ceiling on the turn playback speed, in times real time: a fast scroll never plays the turn faster than this (1.75 = 7 s video in 4 s at least)
   grainMax: 0,              // film grain opacity reached at the end of "reveal", 0 = no noise (Clement, 6 Nov)
 
   // Dark version, shown in adult mode. One still for now (no dark turn video yet), so its scroll is
