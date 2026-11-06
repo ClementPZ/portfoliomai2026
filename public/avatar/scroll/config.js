@@ -36,7 +36,7 @@ window.AVATAR_CONFIG = {
   scenes: { hero: 80, lift: 120, reveal: 140, turn: 420 },
   turnHold: 8,               // scroll held on the first and last turn frame
   smoothing: 9,              // scrub smoothing for the turn, higher = snappier
-  grainMax: 0.4,            // film grain opacity reached at the end of "reveal"
+  grainMax: 0,              // film grain opacity reached at the end of "reveal", 0 = no noise (Clement, 6 Nov)
 
   // Dark version, shown in adult mode. One still for now (no dark turn video yet), so its scroll is
   // the intro, the zoom out and a hold. Same ratio and head position as real.jpg, idCrop is shared.
@@ -77,13 +77,9 @@ window.AVATAR_CONFIG = {
 
   // Floating items, optional. x, y in % of the screen, w in % of screen width,
   // depth sets the parallax drift. A missing image is simply skipped.
-  items: [
-    { src: "/avatar/scroll/assets/items/identity.svg", alt: "", x: 10, y: 14, w: 11, depth: 1.0 },
-    { src: "/avatar/scroll/assets/items/voice.svg",    alt: "", x: 78, y: 20, w: 10, depth: 0.7 },
-    { src: "/avatar/scroll/assets/items/image.svg",    alt: "", x: 8,  y: 44, w: 11, depth: 0.5 },
-    { src: "/avatar/scroll/assets/items/view.svg",     alt: "", x: 80, y: 52, w: 11, depth: 1.2 },
-    { src: "/avatar/scroll/assets/items/label.svg",    alt: "", x: 11, y: 72, w: 11, depth: 0.8 }
-  ],
+  // Empty on purpose (Clement, 6 Nov): the floating icons are removed, the icons come back as the
+  // steps of the stepper (identity, image, voice, view, AI label), not as decoration.
+  items: [],
 
   // Hotspots. x, y in % of the media frame. at / until are turn progress, 0 to 1.
   // side is where the card sits relative to the dot.
