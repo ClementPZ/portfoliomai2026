@@ -91,7 +91,7 @@
     im.onerror = function () { setMode(false); };
     im.src = D.src;
   }
-  function rebuild() { gctx.revert(); lastP = -1; build(); sizeCanvas(); ScrollTrigger.refresh(); }
+  function rebuild() { toScrub(); gctx.revert(); lastP = -1; build(); sizeCanvas(); ScrollTrigger.refresh(); }
   function initMode() {
     var k = C.copy, dlg = $("age");
     $("modeG").textContent = k.modeGeneral; $("modeA").textContent = k.modeAdult;
@@ -259,21 +259,69 @@
     }
   }
 
+  /* ---------- autoplay, then scroll control ----------
+     Scrubbing seeks the video once per frame, which stutters. So the first scroll that reaches the
+     start of the turn plays the video by itself at normal speed (native playback, smooth) and holds
+     the page. A second, separate scroll gesture pauses it and hands the video to the scroll, forward
+     and back. When the video ends the page is released at the end of the turn. Video mode only. */
+  var auto = false, autoAt = 0, lastIn = 0, prevY = 0, geom = null;
+  function yFor(p) {
+    var st = tl.scrollTrigger, g = geom;
+    return st.start + (g.Cc + g.hold + p * (g.T - 2 * g.hold)) / g.total * (st.end - st.start);
+  }
+  function startAuto(ys) {
+    auto = true; autoAt = performance.now();
+    lenis.scrollTo(ys, { immediate: true, force: true }); lenis.stop();
+    var pr = vid.play();
+    if (pr && pr.catch) pr.catch(function (e) { console.warn("[avatar] autoplay refused, scroll control only", e); toScrub(cur); });
+  }
+  // Hand the video to the scroll at progress p (default: where the video is now)
+  function toScrub(p) {
+    if (!auto) return;
+    auto = false;
+    if (p == null) p = vidReady ? vid.currentTime / vidDur : 0;
+    p = clamp(p, 0, 1); cur = p;
+    vid.pause();
+    if (tl && geom) lenis.scrollTo(yFor(p), { immediate: true, force: true });
+    lenis.start();
+  }
+  function maybeAutoplay() {
+    var y = lenis.scroll, ok = turnMode === "video" && vidReady && tl && geom && !(adult && C.dark) && !anchored;
+    if (ok && !auto) {
+      var ys = yFor(0);
+      // forward across the start of the turn, near it (an anchor jump far below does not play), video parked on its first frame
+      if (prevY < ys && y >= ys && y - ys < innerHeight * 0.6 && cur < 0.02) startAuto(ys);
+    }
+    prevY = y;
+  }
+  // A second gesture is one that starts after a quiet gap: the momentum of the first one never counts
+  function onGesture(newGesture) {
+    var now = performance.now(), fresh = newGesture || now - lastIn > 220;
+    lastIn = now;
+    if (auto && fresh && now - autoAt > 400) toScrub();
+  }
+
   // One rAF loop (GSAP ticker). Lerp toward the scroll target, never seek while seeking.
   function tick(time, dtMs) {
     var dt = dtMs / 1000, k = 1 - Math.exp(-dt * C.smoothing);
-    // Speed ceiling: progress per second = maxSpeed / clip duration (7 s until the video reports its own)
-    var maxStep = C.maxSpeed / (vidDur || 7) * dt;
-    cur += clamp((tp - cur) * k, -maxStep, maxStep);
-    if (Math.abs(tp - cur) < 0.0003) cur = tp;
-    anchor();
+    if (auto) {
+      // autoplay: the screen position is the video's own clock, nothing is seeked
+      if (vidReady) cur = clamp(vid.currentTime / vidDur, 0, 1);
+    } else {
+      // Speed ceiling: progress per second = maxSpeed / clip duration (7 s until the video reports its own)
+      var maxStep = C.maxSpeed / (vidDur || 7) * dt;
+      cur += clamp((tp - cur) * k, -maxStep, maxStep);
+      if (Math.abs(tp - cur) < 0.0003) cur = tp;
+      anchor();
+    }
+    if (lenis && !reduce) maybeAutoplay();
     updateOverlays(cur);
     if (turnMode === "video") {
       if (!vidReady && vid.readyState >= 2 && isFinite(vid.duration)) {
         vidReady = true; vidDur = vid.duration;
         sampleBgFrom(vid, vid.videoWidth, vid.videoHeight);
       }
-      if (vidReady && !vid.seeking) {
+      if (vidReady && !vid.seeking && !auto) {
         var t = clamp(cur, 0, 1) * (vidDur - 0.04);
         if (Math.abs(vid.currentTime - t) > 0.004) vid.currentTime = t;
       }
@@ -427,6 +475,7 @@
     var tx = fw / 2 - ox / 100 * fw, ty = fh / 2 - oy / 100 * fh;
     var inset0 = "inset(" + cr.y + "% " + (100 - cr.x - cr.w) + "% " + (100 - cr.y - cr.h) + "% " + cr.x + "%)";
     var T = S.turn, hold = C.turnHold;
+    geom = { total: total, Cc: Cc, hold: hold, T: T };
 
     gctx = gsap.context(function () {
       gsap.set(el.media, { transformOrigin: ox + "% " + oy + "%", clipPath: inset0, scale: s0, x: tx, y: ty });
@@ -553,6 +602,18 @@
   build();
   gsap.ticker.add(tick);
 
+  // Gestures that hand the video back to the scroll during autoplay (see "autoplay, then scroll control")
+  window.addEventListener("wheel", function () { onGesture(false); }, { passive: true });
+  window.addEventListener("touchstart", function () { onGesture(true); }, { passive: true });
+  window.addEventListener("keydown", function (e) {
+    if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", " ", "Home", "End"].indexOf(e.key) >= 0) onGesture(true);
+  });
+  if (vid) {
+    vid.addEventListener("ended", function () { toScrub(1); });
+    // the browser stopped the video by itself (tab hidden, system pause): give control back
+    vid.addEventListener("pause", function () { if (auto && !vid.ended) toScrub(); });
+  }
+
   var lastW = window.innerWidth, lastLayout = layoutV, rt = 0;
   window.addEventListener("resize", function () {
     clearTimeout(rt);
@@ -560,7 +621,7 @@
       var v = window.innerWidth / window.innerHeight < 1.05;
       if (window.innerWidth === lastW && v === lastLayout) { sizeCanvas(); return; }
       lastW = window.innerWidth; lastLayout = v;
-      gctx.revert(); build(); sizeCanvas(); ScrollTrigger.refresh();
+      toScrub(); gctx.revert(); build(); sizeCanvas(); ScrollTrigger.refresh();
     }, 150);
   });
 })();
