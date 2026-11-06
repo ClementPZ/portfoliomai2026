@@ -48,6 +48,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Third party minified files copied as is for the unlisted /avatar/scroll page.
+    "public/avatar/scroll/vendor/**",
   ]),
 ]);
 

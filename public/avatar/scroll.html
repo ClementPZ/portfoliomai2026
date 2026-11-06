@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Avatar, concept mockup</title>
+<meta name="description" content="Visual mockup of a verified creator avatar, scroll-driven. The product generates nothing yet.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#E9E6DF">
+<link rel="stylesheet" href="/avatar/scroll/vendor/lenis.css">
+<link rel="stylesheet" href="/avatar/scroll/style.css">
+</head>
+<body>
+<a class="skip" href="#access">Skip to access</a>
+<div class="tag" id="tag" hidden></div>
+
+<main>
+  <div class="track" id="track">
+    <div class="stage" id="stage" data-layout="h">
+
+      <p class="kicker" id="kicker"></p>
+
+      <h1 class="wordmark" id="wordmark">
+        <span class="sr-only" id="wmText"></span>
+        <span class="wm wm-a" id="wmA" aria-hidden="true"></span>
+        <span class="wm wm-b" id="wmB" aria-hidden="true"></span>
+      </h1>
+
+      <div class="fbox frame" id="frame">
+        <div class="media" id="media">
+          <img class="layer real" id="imgReal" src="/avatar/scroll/assets/real.jpg" alt="Full-body photo of the person, standing, front view, plain background" decoding="async" draggable="false">
+          <img class="layer avatar" id="imgAvatar" src="/avatar/scroll/assets/avatar.jpg" alt="AI-generated avatar of the same person, same pose and framing" decoding="async" draggable="false">
+          <div class="turn" id="turn"></div>
+          <div class="grain" id="grain" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="items" id="items" aria-hidden="true"></div>
+
+      <div class="fbox frame-ui" id="frameUi" aria-live="off">
+        <div class="hotspots" id="hotspots"></div>
+      </div>
+      <div class="hs-mobile" id="hsMobile" aria-hidden="true"></div>
+
+      <div class="labels" aria-hidden="true">
+        <span class="lab" id="labReal"></span>
+        <span class="lab" id="labAvatar"></span>
+      </div>
+      <p class="cap cap-l" id="capL"></p>
+      <p class="cap cap-r" id="capR"></p>
+      <div class="cue" id="cue" aria-hidden="true"><span id="cueText"></span><i></i></div>
+    </div>
+  </div>
+
+  <section class="static-view" id="staticView" hidden>
+    <h2 class="sv-title" id="svTitle"></h2>
+    <div class="sv-grid">
+      <figure><img id="svReal" src="/avatar/scroll/assets/real.jpg" alt="Full-body photo of the person, standing, front view, plain background"><figcaption id="svCapReal"></figcaption></figure>
+      <figure><img id="svAvatar" src="/avatar/scroll/assets/avatar.jpg" alt="AI-generated avatar of the same person, same pose and framing"><figcaption id="svCapAvatar"></figcaption></figure>
+      <figure><img id="svTurn" alt="One frame of the avatar turning around"><figcaption id="svCapTurn"></figcaption></figure>
+    </div>
+    <ul class="sv-list" id="svList"></ul>
+  </section>
+
+  <noscript><p class="noscript">This page needs JavaScript for its scroll experience.</p></noscript>
+
+  <section class="closing" id="access" aria-labelledby="closingTitle">
+    <div class="wrap">
+      <h2 id="closingTitle"></h2>
+      <p id="closingBody"></p>
+      <button class="btn" id="cta" type="button"></button>
+      <p class="status" id="ctaStatus" role="status"></p>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap" id="footer"></div></footer>
+
+<script src="/avatar/scroll/vendor/gsap.min.js"></script>
+<script src="/avatar/scroll/vendor/ScrollTrigger.min.js"></script>
+<script src="/avatar/scroll/vendor/lenis.min.js"></script>
+<script src="/avatar/scroll/config.js"></script>
+<script src="/avatar/scroll/main.js"></script>
+</body>
+</html>
