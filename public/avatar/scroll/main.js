@@ -520,7 +520,9 @@
       }
 
       // 4. Turn: the media swaps to the turn, items drift in, captions appear
-      tl.to(el.turn, { opacity: 1, duration: 10 }, Cc);
+      // The fade must end inside the hold: autoplay parks the page at the end of the hold, and a
+      // video still at 80% lets the real still under it show through as a ghost.
+      tl.to(el.turn, { opacity: 1, duration: Math.min(10, hold) }, Cc);
       tl.set(el.avatar, { opacity: 0 }, Cc + 10);
       tl.to(el.labAvatar, { opacity: 0, duration: 12 }, Cc);
       C.items.forEach(function (it) {
