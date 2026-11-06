@@ -98,24 +98,70 @@ dialog .row { display: flex; flex-wrap: wrap; gap: 10px; }
 .items { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
 .items img { position: absolute; height: auto; width: calc(var(--w) * 1vw); opacity: 0; will-change: transform, opacity; }
 
-/* hotspots */
+/* overlays: cards, scan, scramble, claim. Positions come from config.overlays (% of the frame) */
+:root { --ok: #1fbf6a; }
 .frame-ui { z-index: 5; pointer-events: none; }
-.hotspots { position: absolute; inset: 0; }
-.hs { position: absolute; width: 0; height: 0; }
-.hs .dot { position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); border: 2px solid var(--ink); opacity: 0; transform: scale(.4); transition: opacity .3s, transform .3s; }
-.hs .dot::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; border: 1px solid var(--ink); opacity: .35; }
-.hs .line { position: absolute; top: 0; height: 1px; width: 64px; background: var(--ink); transform: scaleX(0); transition: transform .35s .1s; }
-.hs[data-side="r"] .line { left: 7px; transform-origin: left center; }
-.hs[data-side="l"] .line { right: 7px; transform-origin: right center; }
-.hs .card { position: absolute; top: 0; width: 200px; transform: translateY(-50%) translateX(var(--shift, 0)); background: var(--paper); color: var(--ink); border: 1px solid var(--ink); border-radius: 14px; padding: 10px 14px; opacity: 0; transition: opacity .3s .2s, transform .35s .2s; }
-.hs[data-side="r"] .card { left: 71px; --shift: -8px; }
-.hs[data-side="l"] .card { right: 71px; --shift: 8px; }
-.hs .card b { display: block; font-weight: 600; font-size: 14px; line-height: 1.25; }
-.hs .card span { display: block; font-size: 13px; line-height: 1.35; color: var(--muted); margin-top: 3px; }
-.hs.on .dot { opacity: 1; transform: scale(1); }
-.hs.on .line { transform: scaleX(1); }
-.hs.on .card { opacity: 1; --shift: 0; }
+.overlays { position: absolute; inset: 0; }
+.ov { position: absolute; z-index: 1; }
+.ov-card { width: 0; height: 0; }
+.ov .dot { position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: var(--ok); border: 2px solid var(--ink); opacity: 0; transform: scale(.4); transition: opacity .3s, transform .3s; }
+.ov .dot::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; border: 1px solid var(--ink); opacity: .35; }
+.ov .line { position: absolute; top: 0; height: 1px; width: 64px; background: var(--ink); transform: scaleX(0); transition: transform .35s .1s; }
+.ov[data-side="r"] .line { left: 7px; transform-origin: left center; }
+.ov[data-side="l"] .line { right: 7px; transform-origin: right center; }
+.ov .card { position: absolute; top: 0; width: 210px; transform: translateY(-50%) translateX(var(--shift, 0)); background: var(--paper); color: var(--ink); border: 1px solid var(--ink); border-radius: 14px; padding: 10px 14px; opacity: 0; transition: opacity .3s .2s, transform .35s .2s; }
+.ov[data-side="r"] .card { left: 71px; --shift: -8px; }
+.ov[data-side="l"] .card { right: 71px; --shift: 8px; }
+.ov[data-side="c"] .card { left: 0; transform: translate(-50%, calc(-50% + var(--shift, 0px))); --shift: 8px; }
+.ov .card b { display: block; font-weight: 600; font-size: 14px; line-height: 1.25; }
+.ov .card .txt { display: block; font-size: 13px; line-height: 1.35; color: var(--muted); margin-top: 3px; min-height: 1.35em; }
+.ov .card .txt:empty { display: none; }
+.ov.on .dot { opacity: 1; transform: scale(1); }
+.ov.on .line { transform: scaleX(1); }
+.ov.on .card { opacity: 1; --shift: 0; }
+.ov[data-side="c"].on .card { --shift: 0px; }
 .hs-mobile { display: none; }
+
+/* check list inside a card, ticks fill one by one */
+.ticks { list-style: none; margin: 8px 0 0; padding: 0; display: none; gap: 6px; font-size: 13px; line-height: 1.3; }
+.ticks.on, .ticks.plain { display: grid; }
+.ticks li { display: flex; align-items: center; gap: 8px; }
+.ticks .box { position: relative; flex: none; width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid var(--ink); transition: background .2s, border-color .2s; }
+.ticks .box::after { content: ""; position: absolute; left: 3.5px; top: 1px; width: 4px; height: 8px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg) scale(0); transition: transform .2s; }
+.ticks li.done .box { background: var(--ok); border-color: var(--ok); }
+.ticks li.done .box::after { transform: rotate(45deg) scale(1); }
+.ticks.plain li::before { content: ""; flex: none; width: 5px; height: 5px; border-radius: 50%; background: var(--ink); margin: 0 4.5px; }
+.ticks.plain .box { display: none; }
+
+/* face scan: viewfinder corners and a sweeping line around the mask, scrubbed by progress (placeholder look) */
+.scan { position: absolute; z-index: 1; transform: translate(-50%, -50%); opacity: 0; transition: opacity .25s; }
+.scan.on { opacity: 1; }
+.scan .corner { position: absolute; width: 14px; height: 14px; border: 0 solid var(--ok); }
+.scan .tl { left: 0; top: 0; border-width: 2px 0 0 2px; } .scan .tr { right: 0; top: 0; border-width: 2px 2px 0 0; }
+.scan .bl { left: 0; bottom: 0; border-width: 0 0 2px 2px; } .scan .br { right: 0; bottom: 0; border-width: 0 2px 2px 0; }
+.scan .sweep { position: absolute; left: 0; right: 0; top: var(--sy, 0%); height: 2px; background: var(--ok); box-shadow: 0 0 10px var(--ok); }
+
+/* scrambled channel: blurred stripes, colour shift and torn bands, over the video and under the cards */
+.ov-scramble { inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+  -webkit-backdrop-filter: blur(9px) saturate(2.2) hue-rotate(35deg); backdrop-filter: blur(9px) saturate(2.2) hue-rotate(35deg);
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .5) 0 2px, rgba(255, 255, 255, .28) 2px 4px, transparent 4px 9px),
+              linear-gradient(90deg, rgba(255, 0, 90, .28), rgba(0, 210, 255, .28));
+  animation: scr-roll .5s steps(5) infinite; }
+.ov-scramble[hidden] { display: none; }
+.ov-scramble .tear { position: absolute; left: -6%; right: -6%; height: 7%; background: rgba(255, 255, 255, .18); -webkit-backdrop-filter: blur(3px) hue-rotate(-70deg); backdrop-filter: blur(3px) hue-rotate(-70deg); animation: scr-tear .6s steps(1) infinite; }
+.ov-scramble .tear:nth-child(1) { top: 8%; } .ov-scramble .tear:nth-child(2) { top: 27%; animation-delay: -.2s; }
+.ov-scramble .tear:nth-child(3) { top: 49%; animation-delay: -.4s; } .ov-scramble .tear:nth-child(4) { top: 66%; animation-delay: -.1s; }
+.ov-scramble .tear:nth-child(5) { top: 86%; animation-delay: -.3s; }
+@keyframes scr-roll { 0% { background-position: 0 0, 0 0; } 100% { background-position: 0 18px, 0 0; } }
+@keyframes scr-tear { 0% { transform: translateX(-3%); } 20% { transform: translateX(5%); } 40% { transform: translateX(-6%); } 60% { transform: translateX(2%); } 80% { transform: translateX(7%); } }
+
+/* claim: "Your [body / voice / content], your choice." */
+.ov-claim { transform: translate(-50%, calc(-50% + var(--rise, 28px))); width: max-content; max-width: 96%; text-align: center; opacity: 0; transition: opacity .4s; }
+.ov-claim.on { opacity: 1; }
+.claim { margin: 0; font-family: var(--serif); font-size: clamp(30px, 4.4vw, 58px); line-height: 1; letter-spacing: -.02em; }
+.claim .word { display: inline-block; color: var(--ink); border-bottom: 3px solid var(--ok); }
+.claim .word.swap { animation: word-in .35s ease-out; }
+@keyframes word-in { from { opacity: 0; transform: translateY(.3em); } to { opacity: 1; transform: none; } }
 
 /* labels and captions */
 .labels { position: absolute; z-index: 6; left: 0; right: 0; bottom: 28px; text-align: center; height: 28px; pointer-events: none; }
@@ -129,7 +175,8 @@ dialog .row { display: flex; flex-wrap: wrap; gap: 10px; }
 
 /* vertical layout: phones and portrait screens */
 [data-layout="v"] .kicker { max-width: 24ch; }
-[data-layout="v"] .hs .line, [data-layout="v"] .hs .card { display: none; }
+[data-layout="v"] .ov .line, [data-layout="v"] .ov .card { display: none; }
+[data-layout="v"] .claim { font-size: clamp(26px, 8vw, 40px); }
 [data-layout="v"] .items img { width: calc(var(--w) * 1.9vw) !important; }
 [data-layout="v"] .cap { font-size: 11px; max-width: 16ch; bottom: 22px; }
 [data-layout="v"] .cap-l { left: 16px; } [data-layout="v"] .cap-r { right: 16px; }

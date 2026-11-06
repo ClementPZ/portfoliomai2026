@@ -33,7 +33,8 @@ window.AVATAR_CONFIG = {
   portrait: null, // was { src: "/avatar/scroll/assets/portrait.jpg", fade: 0.3 }
 
   // Scroll length of each scene, in screen heights x 100 (120 = 1.2 screens).
-  scenes: { hero: 80, lift: 120, reveal: 140, turn: 420 },
+  // reveal 0 = no real to avatar crossfade, the video starts on the real still (8 s clip of 6 Nov).
+  scenes: { hero: 80, lift: 120, reveal: 0, turn: 480 },
   turnHold: 8,               // scroll held on the first and last turn frame
   smoothing: 14,             // scrub smoothing for the turn, higher = snappier (Lenis already smooths the scroll, this only softens the video seek)
   maxSpeed: 1.75,            // ceiling on the turn playback speed, in times real time: a fast scroll never plays the turn faster than this (1.75 = 7 s video in 4 s at least)
@@ -65,10 +66,10 @@ window.AVATAR_CONFIG = {
     ageNo: "Go back",
     cue: "Scroll",
     tag: "Concept mockup",
-    labelReal: "Real",
-    labelAvatar: "Avatar",
-    captionLeft: "Concept: one identity, one avatar",
-    captionRight: "Concept: every export labelled as AI",
+    labelReal: "",             // empty = hidden (removed, Clement 6 Nov)
+    labelAvatar: "",
+    captionLeft: "",
+    captionRight: "",
     closingTitle: "Your image, under your control.",
     closingBody: "A concept for an avatar owned by the person it looks like. This page generates nothing.",
     button: "Request access",
@@ -82,13 +83,35 @@ window.AVATAR_CONFIG = {
   // steps of the stepper (identity, image, voice, view, AI label), not as decoration.
   items: [],
 
-  // Hotspots. x, y in % of the media frame. at / until are turn progress, 0 to 1.
-  // side is where the card sits relative to the dot.
-  hotspots: [
-    { title: "Identity verified",          text: "Concept: one verified person, one avatar.",      x: 40, y: 26, side: "l", at: 0.02, until: 0.18 },
-    { title: "Voice control",              text: "Concept: decide how the voice is used.",         x: 48, y: 17, side: "r", at: 0.14, until: 0.34 },
-    { title: "Image control",              text: "Concept: set how the avatar looks.",             x: 50, y: 11, side: "l", at: 0.30, until: 0.50 },
-    { title: "AI label and C2PA signature", text: "Concept: exports labelled as AI and signed.",   x: 45, y: 50, side: "l", at: 0.48, until: 0.74 },
-    { title: "View control",               text: "Concept: choose the angle and the framing.",     x: 56, y: 28, side: "r", at: 0.72, until: 0.98 }
+  // Overlays, the elements drawn over the video (scenario of 6 Nov, section 4). at / until are the
+  // progress of the video, 0 to 1 (t / 15 s), and follow the frame on screen. x, y are in % of the
+  // media frame. POSITIONS ARE PROVISIONAL, set once the 15 s video exists. One card at a time.
+  //  card: title, text, optional lines (ticks: true checks them one by one from linesAt to ticksUntil).
+  //        With a scan the card sits on its side ("l" or "r") of a dot at x, y, with a line to it.
+  //        Without a scan x, y is the centre of the card. typing: share of the video used to type the
+  //        text, 0 = shown whole. scan: a sweep around the dot from at to scan.until (w, h in % of the
+  //        frame), the dot, line and card then appear at cardAt.
+  //  scramble: old scrambled TV channel over the frame, opacity follows ramp, [progress, strength].
+  //  claim: "before" + the current word + "after", the word swaps at each words[].from.
+  // Not shown in the adult (dark) version. Phones: the cards become a strip at the bottom.
+  overlays: [
+    // Timed on the 8 s clip of 6 Nov (p = t / 8 s): mask to 1.2 s, face 2 s, copies 2.3 to 3.4 s,
+    // thinker 3.7 to 4.4 s, doubt 4.7 s, X arms 5 to 5.7 s, dressed 6 s, drone 6.3 to 8 s.
+    { id: "identity", type: "card", at: 0.01, until: 0.30, x: 50, y: 16, side: "r",
+      scan: { until: 0.06, w: 26, h: 13 }, cardAt: 0.06, typing: 0.03,
+      title: "Identity check", text: "Verifying...",
+      lines: ["ID card", "Proof of life", "Face recognition"], ticks: true, linesAt: 0.10, ticksUntil: 0.27 },
+    { id: "available", type: "card", at: 0.30, until: 0.55, x: 80, y: 15,
+      title: "Be more available", text: "",
+      lines: ["Schedule posts", "Join a trend"], ticks: false },
+    { id: "using", type: "card", at: 0.58, until: 0.77, x: 22, y: 80,
+      title: "Who is using your image right now?", text: "" },
+    { id: "scramble", type: "scramble", at: 0.57, until: 0.77,
+      ramp: [[0.57, 0], [0.60, 1], [0.73, 1], [0.77, 0]] },
+    { id: "consent", type: "card", at: 0.77, until: 0.86, x: 76, y: 17,
+      title: "With your consent.", text: "Or not at all." },
+    { id: "claim", type: "claim", at: 0.86, until: 1, x: 50, y: 12,
+      before: "Your ", after: ", your choice.",
+      words: [{ text: "body", from: 0.86 }, { text: "voice", from: 0.91 }, { text: "content", from: 0.96 }] }
   ]
 };

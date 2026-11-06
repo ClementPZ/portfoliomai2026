@@ -16,7 +16,7 @@
     real: $("imgReal"), avatar: $("imgAvatar"), turn: $("turn"), grain: $("grain"),
     wmA: $("wmA"), wmB: $("wmB"), kicker: $("kicker"), cue: $("cue"),
     labReal: $("labReal"), labAvatar: $("labAvatar"), capL: $("capL"), capR: $("capR"),
-    items: $("items"), hotspots: $("hotspots"), hsMobile: $("hsMobile"), track: $("track"),
+    items: $("items"), overlays: $("overlays"), hsMobile: $("hsMobile"), track: $("track"),
     idPhoto: $("idPhoto"), heroCopy: $("heroCopy")
   };
 
@@ -32,6 +32,9 @@
     $("heroTitle").textContent = k.heroTitle;
     el.labReal.textContent = k.labelReal; el.labAvatar.textContent = k.labelAvatar;
     el.capL.textContent = k.captionLeft; el.capR.textContent = k.captionRight;
+    // An empty label or caption is hidden, not drawn as an empty pill
+    el.labReal.hidden = !k.labelReal; el.labAvatar.hidden = !k.labelAvatar;
+    el.capL.hidden = !k.captionLeft; el.capR.hidden = !k.captionRight;
     $("closingTitle").textContent = k.closingTitle; $("closingBody").textContent = k.closingBody;
     $("cta").textContent = k.button; $("footer").textContent = k.footer;
     $("cta").addEventListener("click", function () { $("ctaStatus").textContent = k.buttonDone; });
@@ -52,18 +55,7 @@
       im.src = it.src; it.node = im; el.items.appendChild(im);
     });
 
-    C.hotspots.forEach(function (h) {
-      var d = document.createElement("div");
-      d.className = "hs"; d.dataset.side = h.side; d.style.left = h.x + "%"; d.style.top = h.y + "%";
-      var dot = document.createElement("span"); dot.className = "dot";
-      var line = document.createElement("span"); line.className = "line";
-      var card = document.createElement("div"); card.className = "card";
-      var b = document.createElement("b"); b.textContent = h.title;
-      var s = document.createElement("span"); s.textContent = h.text;
-      card.appendChild(b); card.appendChild(s);
-      d.appendChild(line); d.appendChild(dot); d.appendChild(card);
-      h.node = d; h.on = false; el.hotspots.appendChild(d);
-    });
+    buildOverlays();
   }
 
   /* ---------- general / adult mode ----------
@@ -72,7 +64,7 @@
   var adult = false, ageOk = false, lightBg = null, darkBg = null, firstMode = true;
   var lightSrc = el.real.getAttribute("src"), lightAlt = el.real.alt;
   function setMode(a) {
-    adult = a; root.classList.toggle("adult", a);
+    adult = a; lastP = -1; root.classList.toggle("adult", a);
     var sub = a ? C.copy.heroSubA : C.copy.heroSubG;
     $("heroSub").textContent = sub; $("svSub").textContent = sub;
     $("modeG").setAttribute("aria-pressed", String(!a)); $("modeA").setAttribute("aria-pressed", String(a));
@@ -99,7 +91,7 @@
     im.onerror = function () { setMode(false); };
     im.src = D.src;
   }
-  function rebuild() { gctx.revert(); build(); sizeCanvas(); ScrollTrigger.refresh(); }
+  function rebuild() { gctx.revert(); lastP = -1; build(); sizeCanvas(); ScrollTrigger.refresh(); }
   function initMode() {
     var k = C.copy, dlg = $("age");
     $("modeG").textContent = k.modeGeneral; $("modeA").textContent = k.modeAdult;
@@ -275,6 +267,7 @@
     cur += clamp((tp - cur) * k, -maxStep, maxStep);
     if (Math.abs(tp - cur) < 0.0003) cur = tp;
     anchor();
+    updateOverlays(cur);
     if (turnMode === "video") {
       if (!vidReady && vid.readyState >= 2 && isFinite(vid.duration)) {
         vidReady = true; vidDur = vid.duration;
@@ -289,25 +282,126 @@
     }
   }
 
-  /* ---------- hotspots ---------- */
-  var lastMobile = -1;
-  function updateHotspots() {
-    var latest = -1;
-    C.hotspots.forEach(function (h, i) {
-      var on = !adult && tp >= h.at && tp < h.until;
-      if (on !== h.on) { h.on = on; h.node.classList.toggle("on", on); }
-      if (on) latest = i;
-    });
-    if (latest !== lastMobile) {
-      lastMobile = latest;
-      var m = el.hsMobile;
-      if (latest < 0) { m.classList.remove("on"); }
-      else {
-        var h = C.hotspots[latest]; m.textContent = "";
-        var b = document.createElement("b"); b.textContent = h.title;
-        var s = document.createElement("span"); s.textContent = h.text;
-        m.appendChild(b); m.appendChild(s); m.classList.add("on");
+  /* ---------- overlays ----------
+     The elements drawn over the video, listed in config.overlays. They follow `cur`, the video
+     position on screen, so they stay in step with the frame even when the speed ceiling holds it back. */
+  var lastP = -1, lastStrip = null;
+  function mk(tag, cls, txt) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (txt) n.textContent = txt;
+    return n;
+  }
+  function setOn(node, cls, on) { if (node.classList.contains(cls) !== on) node.classList.toggle(cls, on); }
+
+  function buildOverlays() {
+    C.overlays.forEach(function (o) {
+      var n = mk("div", "ov ov-" + o.type);
+      o.node = n; o.k = -1; o.typed = -1; o.idx = -2;
+      if (o.type === "scramble") {
+        n.hidden = true; n.setAttribute("aria-hidden", "true");
+        for (var t = 0; t < 5; t++) n.appendChild(mk("i", "tear"));
+      } else if (o.type === "claim") {
+        n.style.left = o.x + "%"; n.style.top = o.y + "%";
+        o.wordNode = mk("span", "word", o.words[0].text);
+        var p = mk("p", "claim");
+        p.appendChild(document.createTextNode(o.before)); p.appendChild(o.wordNode); p.appendChild(document.createTextNode(o.after));
+        n.appendChild(p);
+      } else {
+        var dotted = !!o.scan;
+        n.dataset.side = dotted ? (o.side || "r") : "c";
+        n.style.left = o.x + "%"; n.style.top = o.y + "%";
+        if (dotted) {
+          n.appendChild(mk("span", "line")); n.appendChild(mk("span", "dot"));
+          var sc = mk("div", "scan"); sc.setAttribute("aria-hidden", "true");
+          sc.style.left = o.x + "%"; sc.style.top = o.y + "%"; sc.style.width = o.scan.w + "%"; sc.style.height = o.scan.h + "%";
+          ["tl", "tr", "bl", "br"].forEach(function (c) { sc.appendChild(mk("b", "corner " + c)); });
+          sc.appendChild(mk("i", "sweep"));
+          o.scanNode = sc; el.overlays.appendChild(sc);
+        }
+        var card = mk("div", "card");
+        card.appendChild(mk("b", null, o.title));
+        o.textNode = mk("span", "txt", o.typing ? "" : o.text); card.appendChild(o.textNode);
+        if (o.lines) {
+          var ul = mk("ul", "ticks" + (o.ticks ? "" : " plain"));
+          o.items = o.lines.map(function (txt) {
+            var li = mk("li"); li.appendChild(mk("i", "box")); li.appendChild(mk("span", null, txt)); ul.appendChild(li); return li;
+          });
+          o.ul = ul; card.appendChild(ul);
+        }
+        n.appendChild(card);
       }
+      el.overlays.appendChild(n);
+    });
+  }
+
+  // linear interpolation along [[progress, value], ...]
+  function ramp(pts, p) {
+    if (p <= pts[0][0]) return pts[0][1];
+    for (var i = 1; i < pts.length; i++) {
+      if (p <= pts[i][0]) { var a = pts[i - 1], b = pts[i]; return a[1] + (b[1] - a[1]) * (p - a[0]) / (b[0] - a[0]); }
+    }
+    return pts[pts.length - 1][1];
+  }
+
+  function updateOverlays(p) {
+    if (p === lastP) return;
+    lastP = p;
+    var strip = null, sum = "";
+    C.overlays.forEach(function (o) {
+      var live = !adult && p >= o.at && (p < o.until || o.until >= 1);
+      if (o.type === "scramble") {
+        var k = live ? Math.round(ramp(o.ramp, p) * 100) / 100 : 0;
+        if (k !== o.k) { o.k = k; o.node.style.opacity = String(k); o.node.hidden = k <= 0; }
+      } else if (o.type === "claim") {
+        setOn(o.node, "on", live);
+        if (!live) return;
+        var idx = 0; o.words.forEach(function (w, i) { if (p >= w.from) idx = i; });
+        if (idx !== o.idx) {
+          o.idx = idx; o.wordNode.textContent = o.words[idx].text;
+          o.wordNode.classList.remove("swap"); void o.wordNode.offsetWidth; o.wordNode.classList.add("swap");
+        }
+        o.node.style.setProperty("--rise", ((1 - clamp((p - o.at) / (1 - o.at), 0, 1)) * 28).toFixed(1) + "px");
+      } else {
+        var from = o.cardAt != null ? o.cardAt : o.at, on = live && p >= from;
+        setOn(o.node, "on", on);
+        if (o.scanNode) {
+          var sOn = live && p < o.scan.until + 0.012;
+          setOn(o.scanNode, "on", sOn);
+          if (sOn) {
+            var s = clamp((p - o.at) / (o.scan.until - o.at), 0, 1), tri = s * 4 % 2;
+            o.scanNode.style.setProperty("--sy", ((tri > 1 ? 2 - tri : tri) * 100).toFixed(1) + "%");
+          }
+        }
+        var txt = o.text;
+        if (o.typing) {
+          var cnt = on ? Math.floor(clamp((p - from) / o.typing, 0, 1) * o.text.length) : 0;
+          if (cnt !== o.typed) { o.typed = cnt; o.textNode.textContent = o.text.slice(0, cnt); }
+          txt = o.text.slice(0, cnt);
+        }
+        var shown = [];
+        if (o.ul) {
+          var la = o.linesAt != null ? o.linesAt : from, lOn = on && p >= la;
+          setOn(o.ul, "on", lOn);
+          o.items.forEach(function (li, i) {
+            var done = lOn && (!o.ticks || p >= la + (i + 1) / o.items.length * (o.ticksUntil - la));
+            if (o.ticks) setOn(li, "done", done);
+            if (lOn && (!o.ticks || done)) shown.push(o.lines[i]);
+          });
+        }
+        if (on) { strip = o; sum = [txt].concat(shown).filter(Boolean).join(" · "); }
+      }
+    });
+    // phones: the live card goes to a strip at the bottom
+    var key = strip ? strip.title + "|" + sum : "";
+    if (key !== lastStrip) {
+      lastStrip = key;
+      var m = el.hsMobile;
+      if (!strip) { m.classList.remove("on"); return; }
+      m.textContent = "";
+      var b = document.createElement("b"); b.textContent = strip.title;
+      var sp = document.createElement("span"); sp.textContent = sum;
+      m.appendChild(b); m.appendChild(sp); m.classList.add("on");
     }
   }
 
@@ -367,12 +461,14 @@
       // Dark version: one still, nothing after the zoom out but a hold
       if (dark) return;
 
-      // 3. Real to avatar, grain rises
-      tl.to(el.labReal, { opacity: 1, duration: 20 }, B - 30);
-      tl.to(el.labReal, { opacity: 0, duration: 15 }, B + S.reveal * 0.4);
-      tl.to(el.avatar, { opacity: 1, ease: "sine.inOut", duration: S.reveal * 0.6 }, B + S.reveal * 0.25);
-      tl.to(el.labAvatar, { opacity: 1, duration: 15 }, B + S.reveal * 0.7);
-      tl.to(el.grain, { opacity: C.grainMax, duration: S.reveal }, B);
+      // 3. Real to avatar, grain rises. Skipped when reveal is 0: the video starts on the real still.
+      if (S.reveal > 0) {
+        tl.to(el.labReal, { opacity: 1, duration: 20 }, B - 30);
+        tl.to(el.labReal, { opacity: 0, duration: 15 }, B + S.reveal * 0.4);
+        tl.to(el.avatar, { opacity: 1, ease: "sine.inOut", duration: S.reveal * 0.6 }, B + S.reveal * 0.25);
+        tl.to(el.labAvatar, { opacity: 1, duration: 15 }, B + S.reveal * 0.7);
+        tl.to(el.grain, { opacity: C.grainMax, duration: S.reveal }, B);
+      }
 
       // 4. Turn: the media swaps to the turn, items drift in, captions appear
       tl.to(el.turn, { opacity: 1, duration: 10 }, Cc);
@@ -409,7 +505,6 @@
     function onProgress() {
       var t = tl.time();
       tp = clamp((t - Cc - hold) / (T - 2 * hold), 0, 1);
-      updateHotspots();
     }
     onProgress();
   }
@@ -425,9 +520,16 @@
     t.onerror = function () { t.onerror = null; t.src = C.video.poster; };
     t.src = frameUrl(idx);
     var ul = $("svList");
-    C.hotspots.forEach(function (h) {
+    C.overlays.forEach(function (o) {
+      if (o.type !== "card" && o.type !== "claim") return;
       var li = document.createElement("li"), b = document.createElement("b"), s = document.createElement("span");
-      b.textContent = h.title + ". "; s.textContent = h.text; li.appendChild(b); li.appendChild(s); ul.appendChild(li);
+      if (o.type === "claim") {
+        b.textContent = (o.before + o.words.map(function (w) { return w.text; }).join(" / ") + o.after).trim();
+      } else {
+        b.textContent = o.title + " ";
+        s.textContent = [o.text].concat(o.lines || []).filter(Boolean).join(", ");
+      }
+      li.appendChild(b); li.appendChild(s); ul.appendChild(li);
     });
     $("staticView").hidden = false;
   }
