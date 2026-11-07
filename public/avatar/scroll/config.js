@@ -9,7 +9,7 @@ window.AVATAR_CONFIG = {
   autoFallback: true,
 
   NAME: "AVA.AI",            // split in two around the head: AVA | .AI
-  showConceptTag: true,      // the small "Concept mockup" tag, false removes it
+  showConceptTag: false,     // the small "Concept mockup" tag, false removes it
 
   // Page background. "auto" samples the top corners of the turn media (video
   // first frame, or the first still in frames mode, else real.jpg), so page and
@@ -34,10 +34,9 @@ window.AVATAR_CONFIG = {
 
   // Scroll length of each scene, in screen heights x 100 (120 = 1.2 screens).
   // reveal 0 = no real to avatar crossfade, the video starts on the real still (8 s clip of 6 Nov).
-  scenes: { hero: 80, lift: 120, reveal: 0, turn: 480 },
+  // turn 250 = 2.5 screens for the 8 s clip, the video follows the scroll directly (Lenis is the only smoothing).
+  scenes: { hero: 80, lift: 120, reveal: 0, turn: 250 },
   turnHold: 8,               // scroll held on the first and last turn frame
-  smoothing: 14,             // scrub smoothing for the turn, higher = snappier (Lenis already smooths the scroll, this only softens the video seek)
-  maxSpeed: 1.75,            // ceiling on the turn playback speed, in times real time: a fast scroll never plays the turn faster than this (1.75 = 7 s video in 4 s at least)
   grainMax: 0,              // film grain opacity reached at the end of "reveal", 0 = no noise (Clement, 6 Nov)
 
   // Dark version, shown in adult mode. One still for now (no dark turn video yet), so its scroll is
@@ -56,9 +55,9 @@ window.AVATAR_CONFIG = {
 
   copy: {
     kicker: "",                // the hero headline replaces it
-    heroTitle: "Your body, your image, your choices",
-    heroSubG: "Absolute freedom to create, absolute control over your image, who sees it, who sells it, and what you signed.",
-    heroSubA: "Absolute freedom to create, explicit included, absolute control over your image, who sees it, who sells it, and what you signed.",
+    heroTitle: "Me, my selves, AI",
+    heroSubG: "Verify your identity, generate your avatar, and create with absolute control",
+    heroSubA: "Verify your identity, generate your avatar, and create with absolute freedom and control",
     modeGeneral: "General",
     modeAdult: "Adult 18+",
     ageQuestion: "This mode talks openly about adult content. Are you 18 or older?",
@@ -83,37 +82,41 @@ window.AVATAR_CONFIG = {
   // steps of the stepper (identity, image, voice, view, AI label), not as decoration.
   items: [],
 
-  // Overlays, the elements drawn over the video (scenario of 6 Nov, section 4). at / until are the
-  // progress of the video, 0 to 1 (t / 15 s), and follow the frame on screen. x, y are in % of the
-  // media frame. POSITIONS ARE PROVISIONAL, set once the 15 s video exists. One card at a time.
+  // Overlays, the elements drawn over and beside the video (scenario of 6 Nov, section 4). at / until
+  // are the progress of the video, 0 to 1 (t / 8 s for the current clip), and follow the frame on
+  // screen. x, y are in % of the media frame. POSITIONS ARE PROVISIONAL. One card at a time.
   //  card: title, text, optional lines (ticks: true checks them one by one from linesAt to ticksUntil).
-  //        With a scan the card sits on its side ("l" or "r") of a dot at x, y, with a line to it.
-  //        Without a scan x, y is the centre of the card. typing: share of the video used to type the
-  //        text, 0 = shown whole. scan: a sweep around the dot from at to scan.until (w, h in % of the
-  //        frame), the dot, line and card then appear at cardAt.
+  //        The card sits beside the video on its side ("l" or "r"), centred on height y: a column
+  //        outside the frame on wide screens, a compact card at the screen edge on phones. With a scan
+  //        the card also has a dot on the body at x, y and a line to it. typing: share of the video used
+  //        to type the text, 0 = shown whole. scan: a sweep around the dot from at to scan.until (w, h
+  //        in % of the frame), the dot, line and card then appear at cardAt.
   //  scramble: old scrambled TV channel over the frame, opacity follows ramp, [progress, strength].
   //  claim: "before" + the current word + "after", the word swaps at each words[].from.
-  // Not shown in the adult (dark) version. Phones: the cards become a strip at the bottom.
+  // Not shown in the adult (dark) version.
   overlays: [
     // Timed on the 8 s clip of 6 Nov (p = t / 8 s): mask to 1.2 s, face 2 s, copies 2.3 to 3.4 s,
-    // thinker 3.7 to 4.4 s, doubt 4.7 s, X arms 5 to 5.7 s, dressed 6 s, drone 6.3 to 8 s.
+    // thinker 3.7 to 4.4 s, doubt 4.7 s, black top 4.92 to 6.06 s (arms crossed about 5.3 to 5.9 s),
+    // dressed 6.08 s, drone 6.3 to 8 s (frame by frame, 7 Nov).
     { id: "identity", type: "card", at: 0.01, until: 0.30, x: 50, y: 16, side: "r",
       scan: { until: 0.06, w: 26, h: 13 }, cardAt: 0.06, typing: 0.03,
       title: "Identity check", text: "Verifying...",
       lines: ["ID card", "Proof of life", "Face recognition"], ticks: true, linesAt: 0.10, ticksUntil: 0.27 },
-    { id: "available", type: "card", at: 0.30, until: 0.55, x: 80, y: 15,
+    { id: "available", type: "card", at: 0.30, until: 0.55, y: 15, side: "l",
       title: "Be more available", text: "",
       lines: ["Schedule posts", "Join a trend"], ticks: false },
-    { id: "using", type: "card", at: 0.58, until: 0.77, x: 22, y: 80,
+    { id: "using", type: "card", at: 0.58, until: 0.77, y: 80, side: "r",
       title: "Who is using your image right now?", text: "" },
-    { id: "scramble", type: "scramble", at: 0.57, until: 0.77,
-      ramp: [[0.57, 0], [0.60, 1], [0.73, 1], [0.77, 0]] },
-    { id: "consent", type: "card", at: 0.77, until: 0.83, x: 76, y: 17,
+    // Full strength 4.87 to 6.07 s (p x 8 s), the black top is on screen 4.92 to 6.06 s (frame by frame, 7 Nov)
+    { id: "scramble", type: "scramble", at: 0.575, until: 0.775,
+      ramp: [[0.575, 0], [0.609, 1], [0.759, 1], [0.775, 0]] },
+    { id: "consent", type: "card", at: 0.77, until: 0.83, y: 17, side: "l",
       title: "With your consent.", text: "Or not at all." },
     // bottom: % of the frame height from the bottom edge. The line is unveiled from below between
-    // at and reveal, as the drone pulls back, then the word swaps at each words[].from.
-    { id: "claim", type: "claim", at: 0.83, until: 1, x: 50, bottom: 6, reveal: 0.90,
+    // at and reveal, as the drone pulls back, then the word swaps at each words[].from. The first
+    // swap waits for the line to be fully up, so "body" is read whole (7 Nov).
+    { id: "claim", type: "claim", at: 0.83, until: 1, x: 50, bottom: 6, reveal: 0.86,
       before: "Your ", after: ", your choice.",
-      words: [{ text: "body", from: 0.83 }, { text: "face", from: 0.875 }, { text: "voice", from: 0.915 }, { text: "content", from: 0.955 }] }
+      words: [{ text: "body", from: 0.83 }, { text: "face", from: 0.89 }, { text: "voice", from: 0.93 }, { text: "content", from: 0.97 }] }
   ]
 };

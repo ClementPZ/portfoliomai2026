@@ -56,11 +56,8 @@ dialog .row { display: flex; flex-wrap: wrap; gap: 10px; }
 /* pinned scroll track */
 .track { position: relative; height: calc(var(--track-vh) * 1vh); }
 @supports (height: 100svh) { .track { height: calc(var(--track-vh) * 1svh); } }
-.stage { position: sticky; top: 0; height: 100vh; height: var(--sh); overflow: hidden;
-  background:
-    linear-gradient(to bottom, var(--bgl-top, var(--stage-bg)), var(--bgl-mid, var(--stage-bg)) 50%, var(--bgl-bot, var(--stage-bg))) left / 50% 100% no-repeat,
-    linear-gradient(to bottom, var(--bgr-top, var(--stage-bg)), var(--bgr-mid, var(--stage-bg)) 50%, var(--bgr-bot, var(--stage-bg))) right / 50% 100% no-repeat,
-    var(--stage-bg); }
+/* one flat page colour: the video backdrop is flattened to it at encode time (scripts/flatten.py) */
+.stage { position: sticky; top: 0; height: 100vh; height: var(--sh); overflow: hidden; background: var(--stage-bg); }
 
 .kicker { position: absolute; z-index: 6; left: 24px; top: 20px; margin: 0; max-width: 34ch; font-size: 14px; letter-spacing: .02em; color: var(--ink); }
 
@@ -81,8 +78,8 @@ dialog .row { display: flex; flex-wrap: wrap; gap: 10px; }
 /* the media frame: same box for the pictures and the hotspots */
 .fbox { position: absolute; top: 0; height: 100%; width: calc(var(--sh) * var(--ratio)); left: 50%; margin-left: calc(var(--sh) * var(--ratio) / -2); }
 .frame { z-index: 2; }
-/* No edge fade: it blended the video into a page color that never matched the backdrop (a pale band on
-   each side). The page now takes the video's own edge color, see "page color follows the video edges". */
+/* No edge fade: the video backdrop is flattened to one colour at encode time and the page takes that
+   colour (config bg "auto"), so the frame edge meets the page with no band. */
 .media { position: absolute; inset: 0; will-change: transform, clip-path; }
 .layer, .turn, .turn video, .turn canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .avatar { opacity: 0; }
@@ -107,28 +104,30 @@ dialog .row { display: flex; flex-wrap: wrap; gap: 10px; }
 .frame-ui { z-index: 5; pointer-events: none; }
 .overlays { position: absolute; inset: 0; }
 .ov { position: absolute; z-index: 1; }
-.ov-card { width: 0; height: 0; }
-.ov .dot { position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: var(--ok); border: 2px solid var(--ink); opacity: 0; transform: scale(.4); transition: opacity .3s, transform .3s; }
+/* cards beside the frame: left, top and width are set in px by layoutCards (main.js), top is the card's centre */
+.ov-card { left: 0; top: 0; width: 0; height: 0; }
+.ov .dot { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--ok); border: 2px solid var(--ink); opacity: 0; transform: scale(.4); transition: opacity .3s, transform .3s; }
 .ov .dot::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; border: 1px solid var(--ink); opacity: .35; }
-.ov .line { position: absolute; top: 0; height: 1px; width: 64px; background: var(--ink); transform: scaleX(0); transition: transform .35s .1s; }
-.ov[data-side="r"] .line { left: 7px; transform-origin: left center; }
-.ov[data-side="l"] .line { right: 7px; transform-origin: right center; }
-.ov .card { position: absolute; top: 0; width: 210px; transform: translateY(-50%) translateX(var(--shift, 0)); background: var(--paper); color: var(--ink); border: 1px solid var(--ink); border-radius: 14px; padding: 10px 14px; opacity: 0; transition: opacity .3s .2s, transform .35s .2s; }
-.ov[data-side="r"] .card { left: 71px; --shift: -8px; }
-.ov[data-side="l"] .card { right: 71px; --shift: 8px; }
-.ov[data-side="c"] .card { left: 0; transform: translate(-50%, calc(-50% + var(--shift, 0px))); --shift: 8px; }
+.ov .line { position: absolute; height: 1px; background: var(--ink); transform: scaleX(0); transition: transform .35s .1s; }
+.ov[data-side="r"] .line { transform-origin: left center; }
+.ov[data-side="l"] .line { transform-origin: right center; }
+.ov .card { position: absolute; width: 240px; transform: translateY(-50%) translateX(var(--shift, 0)); background: var(--paper); color: var(--ink); border: 1px solid var(--ink); border-radius: 14px; padding: 10px 14px; opacity: 0; transition: opacity .3s .2s, transform .35s .2s; }
+.ov[data-side="r"] .card { --shift: -8px; }
+.ov[data-side="l"] .card { --shift: 8px; }
 .ov .card b { display: block; font-weight: 600; font-size: 14px; line-height: 1.25; }
 .ov .card .txt { display: block; font-size: 13px; line-height: 1.35; color: var(--muted); margin-top: 3px; min-height: 1.35em; }
-.ov .card .txt:empty { display: none; }
+.ov .card .txt:empty:not(.keep) { display: none; }
 .ov.on .dot { opacity: 1; transform: scale(1); }
 .ov.on .line { transform: scaleX(1); }
-.ov.on .card { opacity: 1; --shift: 0; }
-.ov[data-side="c"].on .card { --shift: 0px; }
-.hs-mobile { display: none; }
+.ov.on .card { opacity: 1; --shift: 0px; }
+/* compact cards at the screen edge (phones) */
+.cards-compact .ov .card { padding: 8px 10px; border-radius: 12px; }
+.cards-compact .ov .card b { font-size: 13px; }
+.cards-compact .ov .card .txt, .cards-compact .ticks { font-size: 12px; }
 
-/* check list inside a card, ticks fill one by one */
-.ticks { list-style: none; margin: 8px 0 0; padding: 0; display: none; gap: 6px; font-size: 13px; line-height: 1.3; }
-.ticks.on, .ticks.plain { display: grid; }
+/* check list inside a card, ticks fill one by one. Always laid out (hidden until on) so the card keeps its height */
+.ticks { list-style: none; margin: 8px 0 0; padding: 0; display: grid; visibility: hidden; gap: 6px; font-size: 13px; line-height: 1.3; }
+.ticks.on, .ticks.plain { visibility: visible; }
 .ticks li { display: flex; align-items: center; gap: 8px; }
 .ticks .box { position: relative; flex: none; width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid var(--ink); transition: background .2s, border-color .2s; }
 .ticks .box::after { content: ""; position: absolute; left: 3.5px; top: 1px; width: 4px; height: 8px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg) scale(0); transition: transform .2s; }
@@ -145,19 +144,11 @@ dialog .row { display: flex; flex-wrap: wrap; gap: 10px; }
 .scan .bl { left: 0; bottom: 0; border-width: 0 0 2px 2px; } .scan .br { right: 0; bottom: 0; border-width: 0 2px 2px 0; }
 .scan .sweep { position: absolute; left: 0; right: 0; top: var(--sy, 0%); height: 2px; background: var(--ok); box-shadow: 0 0 10px var(--ok); }
 
-/* scrambled channel: blurred stripes, colour shift and torn bands, over the video and under the cards */
-.ov-scramble { inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
-  -webkit-backdrop-filter: blur(9px) saturate(2.2) hue-rotate(35deg); backdrop-filter: blur(9px) saturate(2.2) hue-rotate(35deg);
-  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .5) 0 2px, rgba(255, 255, 255, .28) 2px 4px, transparent 4px 9px),
-              linear-gradient(90deg, rgba(255, 0, 90, .28), rgba(0, 210, 255, .28));
-  animation: scr-roll .5s steps(5) infinite; }
+/* scrambled channel: a small canvas of torn rows drawn by main.js (scrDraw), stretched over the video, under the cards */
+.ov-scramble { inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
 .ov-scramble[hidden] { display: none; }
-.ov-scramble .tear { position: absolute; left: -6%; right: -6%; height: 7%; background: rgba(255, 255, 255, .18); -webkit-backdrop-filter: blur(3px) hue-rotate(-70deg); backdrop-filter: blur(3px) hue-rotate(-70deg); animation: scr-tear .6s steps(1) infinite; }
-.ov-scramble .tear:nth-child(1) { top: 8%; } .ov-scramble .tear:nth-child(2) { top: 27%; animation-delay: -.2s; }
-.ov-scramble .tear:nth-child(3) { top: 49%; animation-delay: -.4s; } .ov-scramble .tear:nth-child(4) { top: 66%; animation-delay: -.1s; }
-.ov-scramble .tear:nth-child(5) { top: 86%; animation-delay: -.3s; }
-@keyframes scr-roll { 0% { background-position: 0 0, 0 0; } 100% { background-position: 0 18px, 0 0; } }
-@keyframes scr-tear { 0% { transform: translateX(-3%); } 20% { transform: translateX(5%); } 40% { transform: translateX(-6%); } 60% { transform: translateX(2%); } 80% { transform: translateX(7%); } }
+.ov-scramble canvas, .sv-scramble canvas { display: block; width: 100%; height: 100%; }
+.sv-scramble canvas { height: auto; aspect-ratio: var(--ratio); background: #dedbd3; border-radius: 4px; }
 
 /* claim: "Your [body / voice / content], your choice." */
 /* at the bottom of the frame, unveiled from below as the camera pulls back (--rise runs from 110% to 0) */
@@ -180,7 +171,6 @@ dialog .row { display: flex; flex-wrap: wrap; gap: 10px; }
 
 /* vertical layout: phones and portrait screens */
 [data-layout="v"] .kicker { max-width: 24ch; }
-[data-layout="v"] .ov .line, [data-layout="v"] .ov .card { display: none; }
 [data-layout="v"] .claim { font-size: clamp(26px, 8vw, 40px); }
 [data-layout="v"] .items img { width: calc(var(--w) * 1.9vw) !important; }
 [data-layout="v"] .cap { font-size: 11px; max-width: 16ch; bottom: 22px; }
@@ -190,10 +180,6 @@ dialog .row { display: flex; flex-wrap: wrap; gap: 10px; }
 [data-layout="v"] .hero-copy h2 { font-size: 28px; margin-bottom: 8px; }
 [data-layout="v"] .hero-copy p { font-size: 13px; }
 [data-layout="v"] .kicker { left: 16px; }
-[data-layout="v"] .hs-mobile { display: block; position: absolute; z-index: 7; left: 16px; right: 16px; bottom: 70px; background: var(--paper); border: 1px solid var(--ink); border-radius: 14px; padding: 10px 14px; opacity: 0; transition: opacity .3s; pointer-events: none; }
-[data-layout="v"] .hs-mobile.on { opacity: 1; }
-[data-layout="v"] .hs-mobile b { display: block; font-size: 14px; font-weight: 600; }
-[data-layout="v"] .hs-mobile span { display: block; font-size: 13px; color: var(--muted); }
 
 /* closing */
 .closing { background: var(--ink); color: var(--paper); padding: clamp(80px, 12vw, 150px) 0; }
@@ -211,7 +197,7 @@ footer .wrap { padding-top: 24px; max-width: 70ch; margin: 0; }
 .static-view[hidden] { display: none; }
 .sv-title { font-family: var(--serif); font-weight: 400; font-size: clamp(56px, 12vw, 140px); line-height: .9; letter-spacing: -.04em; margin: 0 0 40px; }
 .sv-sub { margin: -16px 0 32px; max-width: 54ch; color: var(--muted); }
-.sv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.sv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
 .sv-grid img { width: 100%; height: auto; display: block; border-radius: 4px; background: #dedbd3; }
 .sv-grid figcaption { margin-top: 8px; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; }
 .sv-grid figure { margin: 0; }

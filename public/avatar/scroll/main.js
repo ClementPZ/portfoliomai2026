@@ -16,7 +16,7 @@
     real: $("imgReal"), avatar: $("imgAvatar"), turn: $("turn"), grain: $("grain"),
     wmA: $("wmA"), wmB: $("wmB"), kicker: $("kicker"), cue: $("cue"),
     labReal: $("labReal"), labAvatar: $("labAvatar"), capL: $("capL"), capR: $("capR"),
-    items: $("items"), overlays: $("overlays"), hsMobile: $("hsMobile"), track: $("track"),
+    items: $("items"), overlays: $("overlays"), track: $("track"),
     idPhoto: $("idPhoto"), heroCopy: $("heroCopy")
   };
 
@@ -75,7 +75,6 @@
      hold) because there is no dark turn video yet. Switching rebuilds the timeline and returns to the top. */
   function applyVisual() {
     var D = C.dark; if (!D || !gctx) return;
-    clearEdges();
     var done = function () { rebuild(); if (lenis) lenis.scrollTo(0, { immediate: true, force: true }); };
     if (!adult) {
       el.real.src = lightSrc; el.real.alt = lightAlt;
@@ -161,41 +160,6 @@
     if (r.complete && r.naturalWidth) go(); else r.addEventListener("load", go, { once: true });
   }
 
-  /* ---------- page color follows the video edges ----------
-     The backdrop is darker in the corners than at the sides and changes from one shot to the next, so a
-     single page color left a pale band along the frame. Every 100 ms the left and right edges of the
-     current video frame are sampled at the top, middle and bottom, and the left and right halves of the
-     stage take those colors as two vertical gradients. A sample that is not a light, almost neutral grey is the subject (an arm at the edge) or
-     the watermark, it is skipped and the last good color stays. Video mode, light version only. */
-  var edgeCvs = null, edgeCtx = null, lastEdge = 0, edgeCol = [[null, null], [null, null], [null, null]];
-  var EDGE_VARS = ["--bgl-top", "--bgl-mid", "--bgl-bot", "--bgr-top", "--bgr-mid", "--bgr-bot"];
-  function rgb(c) { return "rgb(" + Math.round(c[0]) + "," + Math.round(c[1]) + "," + Math.round(c[2]) + ")"; }
-  function clearEdges() { EDGE_VARS.forEach(function (n) { root.style.removeProperty(n); }); edgeCol = [[null, null], [null, null], [null, null]]; }
-  function sampleEdges() {
-    var now = performance.now();
-    if (turnMode !== "video" || !vidReady || (adult && C.dark) || now - lastEdge < 100) return;
-    lastEdge = now;
-    try {
-      if (!edgeCvs) { edgeCvs = document.createElement("canvas"); edgeCvs.width = 16; edgeCvs.height = 21; edgeCtx = edgeCvs.getContext("2d", { willReadFrequently: true }); }
-      edgeCtx.drawImage(vid, 0, 0, 16, 21);
-      var d = edgeCtx.getImageData(0, 0, 16, 21).data;
-      [1, 10, 19].forEach(function (row, i) {
-        [0, 15].forEach(function (col, side) {
-          var o = (row * 16 + col) * 4, r = d[o], g = d[o + 1], b = d[o + 2];
-          if (Math.max(r, g, b) - Math.min(r, g, b) < 22 && (r + g + b) / 3 > 170) edgeCol[i][side] = [r, g, b];
-        });
-      });
-      var ok = edgeCol.every(function (r) { return r[0] && r[1]; });
-      if (!ok) return;
-      ["top", "mid", "bot"].forEach(function (k, i) {
-        root.style.setProperty("--bgl-" + k, rgb(edgeCol[i][0]));
-        root.style.setProperty("--bgr-" + k, rgb(edgeCol[i][1]));
-      });
-      var m = edgeCol[1]; // the page UI (tags, switcher) takes the average of the two middle samples
-      root.style.setProperty("--stage-bg", rgb([(m[0][0] + m[1][0]) / 2, (m[0][1] + m[1][1]) / 2, (m[0][2] + m[1][2]) / 2]));
-    } catch (e) { /* cosmetic, the fixed page color stays */ }
-  }
-
   /* ---------- turn media ---------- */
   var tp = 0, cur = 0, turnMode = null, vid = null, vidDur = 0, vidReady = false;
   var cvs = null, ctx2d = null, imgs = [], loaded = [], lastPos = -1, dirty = true, dpr = 1;
@@ -215,6 +179,12 @@
     v.addEventListener("error", function () {
       if (C.autoFallback) { console.warn("[avatar] video failed, switching to frames mode"); v.remove(); vid = null; setupFrames(); }
     });
+    // a new frame is on screen: the scramble may redraw (see scrTick)
+    v.addEventListener("seeked", function () { scrNewFrame = true; });
+    if (v.requestVideoFrameCallback) {
+      var onFrame = function () { scrNewFrame = true; v.requestVideoFrameCallback(onFrame); };
+      v.requestVideoFrameCallback(onFrame);
+    }
     vid = v; el.turn.appendChild(v);
   }
 
@@ -277,30 +247,12 @@
     ctx2d.globalAlpha = 1;
   }
 
-  /* ---------- end of turn lock ----------
-     The speed ceiling makes the video lag behind a fast scroll. Reaching the bottom of the pinned
-     track before the video is done holds the page there until the turn has played to its end. */
-  var anchored = false;
-  function anchor() {
-    if (!lenis || !tl) return;
-    // Dark version: one still, no turn video, so nothing to wait for
-    if (adult && C.dark) { if (anchored) { anchored = false; lenis.start(); } return; }
-    var st = tl.scrollTrigger;
-    if (!anchored) {
-      if (tp >= 0.9999 && cur < 0.999 && lenis.scroll >= st.end - 1) {
-        anchored = true; lenis.scrollTo(st.end, { immediate: true, force: true }); lenis.stop();
-      }
-    } else if (cur >= 0.999 || tp < 0.9999) {
-      anchored = false; lenis.start();
-    }
-  }
-
   /* ---------- autoplay, then scroll control ----------
-     Scrubbing seeks the video once per frame, which stutters. So the first scroll that reaches the
-     start of the turn plays the video by itself at normal speed (native playback, smooth) and holds
-     the page. A second, separate scroll gesture pauses it and hands the video to the scroll, forward
-     and back. When the video ends the page is released at the end of the turn. Video mode only. */
-  var auto = false, autoAt = 0, lastIn = 0, prevY = 0, geom = null;
+     The scroll that reaches the start of the turn plays the video by itself at normal speed (native
+     playback) and holds the page. Any scroll input after that hands the video to the scroll, forward
+     and back, so a person who keeps scrolling is never held. When the video ends the page is released
+     at the end of the turn. Video mode only. */
+  var auto = false, autoAt = 0, prevY = 0, geom = null;
   function yFor(p) {
     var st = tl.scrollTrigger, g = geom;
     return st.start + (g.Cc + g.hold + p * (g.T - 2 * g.hold)) / g.total * (st.end - st.start);
@@ -322,7 +274,7 @@
     lenis.start();
   }
   function maybeAutoplay() {
-    var y = lenis.scroll, ok = turnMode === "video" && vidReady && tl && geom && !(adult && C.dark) && !anchored;
+    var y = lenis.scroll, ok = turnMode === "video" && vidReady && tl && geom && !(adult && C.dark);
     if (ok && !auto) {
       var ys = yFor(0);
       // forward across the start of the turn, near it (an anchor jump far below does not play), video parked on its first frame
@@ -330,29 +282,23 @@
     }
     prevY = y;
   }
-  // A second gesture is one that starts after a quiet gap: the momentum of the first one never counts
-  function onGesture(newGesture) {
-    var now = performance.now(), fresh = newGesture || now - lastIn > 220;
-    lastIn = now;
-    if (auto && fresh && now - autoAt > 400) toScrub();
+  // Any scroll input hands the video back, after a short grace so the input that started it does not stop it at once
+  function onGesture() {
+    if (auto && performance.now() - autoAt > 300) toScrub();
   }
 
-  // One rAF loop (GSAP ticker). Lerp toward the scroll target, never seek while seeking.
-  function tick(time, dtMs) {
-    var dt = dtMs / 1000, k = 1 - Math.exp(-dt * C.smoothing);
+  // One rAF loop (GSAP ticker). The only smoothing is Lenis: the video follows the scroll directly.
+  function tick() {
     if (auto) {
       // autoplay: the screen position is the video's own clock, nothing is seeked
       if (vidReady) cur = clamp(vid.currentTime / vidDur, 0, 1);
     } else {
-      // Speed ceiling: progress per second = maxSpeed / clip duration (7 s until the video reports its own)
-      var maxStep = C.maxSpeed / (vidDur || 7) * dt;
-      cur += clamp((tp - cur) * k, -maxStep, maxStep);
-      if (Math.abs(tp - cur) < 0.0003) cur = tp;
-      anchor();
+      cur = tp;
     }
     if (lenis && !reduce) maybeAutoplay();
     updateOverlays(cur);
-    sampleEdges();
+    // before the next seek below: once a seek is issued, the frame that just landed is no longer readable
+    scrTick();
     if (turnMode === "video") {
       if (!vidReady && vid.readyState >= 2 && isFinite(vid.duration)) {
         vidReady = true; vidDur = vid.duration;
@@ -369,8 +315,8 @@
 
   /* ---------- overlays ----------
      The elements drawn over the video, listed in config.overlays. They follow `cur`, the video
-     position on screen, so they stay in step with the frame even when the speed ceiling holds it back. */
-  var lastP = -1, lastStrip = null;
+     position on screen, so they stay in step with the frame during autoplay too. */
+  var lastP = -1;
   function mk(tag, cls, txt) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -385,7 +331,7 @@
       o.node = n; o.k = -1; o.typed = -1; o.idx = -2;
       if (o.type === "scramble") {
         n.hidden = true; n.setAttribute("aria-hidden", "true");
-        for (var t = 0; t < 5; t++) n.appendChild(mk("i", "tear"));
+        scrInit(o); n.appendChild(o.cvs);
       } else if (o.type === "claim") {
         n.style.left = o.x + "%"; n.style.bottom = o.bottom + "%";
         o.wordNode = mk("span", "word", o.words[0].text);
@@ -393,20 +339,21 @@
         p.appendChild(document.createTextNode(o.before)); p.appendChild(o.wordNode); p.appendChild(document.createTextNode(o.after));
         n.appendChild(p);
       } else {
-        var dotted = !!o.scan;
-        n.dataset.side = dotted ? (o.side || "r") : "c";
-        n.style.left = o.x + "%"; n.style.top = o.y + "%";
-        if (dotted) {
-          n.appendChild(mk("span", "line")); n.appendChild(mk("span", "dot"));
+        o.dotted = !!o.scan;
+        n.dataset.side = o.side === "l" ? "l" : "r";
+        if (o.dotted) {
+          o.lineNode = mk("span", "line"); o.dotNode = mk("span", "dot");
+          n.appendChild(o.lineNode); n.appendChild(o.dotNode);
           var sc = mk("div", "scan"); sc.setAttribute("aria-hidden", "true");
           sc.style.left = o.x + "%"; sc.style.top = o.y + "%"; sc.style.width = o.scan.w + "%"; sc.style.height = o.scan.h + "%";
           ["tl", "tr", "bl", "br"].forEach(function (c) { sc.appendChild(mk("b", "corner " + c)); });
           sc.appendChild(mk("i", "sweep"));
           o.scanNode = sc; el.overlays.appendChild(sc);
         }
-        var card = mk("div", "card");
+        var card = mk("div", "card"); o.cardNode = card;
         card.appendChild(mk("b", null, o.title));
-        o.textNode = mk("span", "txt", o.typing ? "" : o.text); card.appendChild(o.textNode);
+        // a typed text keeps its line while empty, so the card does not change height as typing starts
+        o.textNode = mk("span", o.typing ? "txt keep" : "txt", o.typing ? "" : o.text); card.appendChild(o.textNode);
         if (o.lines) {
           var ul = mk("ul", "ticks" + (o.ticks ? "" : " plain"));
           o.items = o.lines.map(function (txt) {
@@ -417,6 +364,88 @@
         n.appendChild(card);
       }
       el.overlays.appendChild(n);
+    });
+  }
+
+  /* ---------- scramble: an old scrambled pay TV channel ----------
+     The current video frame is drawn small into a canvas, cut into thin rows pushed sideways by
+     different amounts (a few wider blocks pushed further), red and blue split apart, colours pushed
+     and tinted orange, pink, blue or white, a dark scan line every third row. It is redrawn only
+     when the video frame changes, so it moves with the scroll and freezes when the scroll stops.
+     A new row pattern is drawn at most 3 times a second (WCAG 2.3.1, three flashes). */
+  var SCR_H = 288, SCR_W = Math.round(SCR_H * C.frameRatio), SCR_GAP_MS = 340, SCR_SPLIT = 3;
+  var SCR_TINTS = [[1.25, 0.8, 0.6], [1.2, 0.7, 1.05], [0.65, 0.9, 1.3], [1.1, 1.1, 1.1]];
+  function scrInit(o) {
+    o.cvs = document.createElement("canvas"); o.cvs.width = SCR_W; o.cvs.height = SCR_H;
+    o.ctx = o.cvs.getContext("2d", { willReadFrequently: true });
+    o.seed = 7; o.seedAt = -1e9; o.off = new Int16Array(SCR_H); o.tint = new Uint8Array(SCR_H); o.src = -1;
+  }
+  function scrPattern(o) {
+    var s = o.seed, rnd = function () { s = (s * 16807) % 2147483647; return s / 2147483647; };
+    for (var y = 0; y < SCR_H;) {
+      var wide = rnd() < 0.12, h = wide ? 8 + Math.floor(rnd() * 14) : 1 + Math.floor(rnd() * 5);
+      var dx = Math.round((rnd() - 0.5) * (wide ? 150 : 70)), tn = Math.floor(rnd() * 4);
+      for (var i = 0; i < h && y < SCR_H; i++, y++) { o.off[y] = dx; o.tint[y] = tn; }
+    }
+  }
+  // src: the video or the frames canvas. now: a time in ms, or null to keep the current pattern.
+  function scrDraw(o, src, now) {
+    if (now != null && now - o.seedAt >= SCR_GAP_MS) { o.seed = (o.seed * 48271) % 2147483647 || 1; o.seedAt = now; scrPattern(o); }
+    var x = o.ctx, d;
+    try { x.drawImage(src, 0, 0, SCR_W, SCR_H); d = x.getImageData(0, 0, SCR_W, SCR_H).data; } catch (e) { return; }
+    var img = o.img || (o.img = x.createImageData(SCR_W, SCR_H)), out = img.data, W = SCR_W, S = SCR_SPLIT;
+    for (var y = 0; y < SCR_H; y++) {
+      var dx = o.off[y] + W * 4, t = SCR_TINTS[o.tint[y]], scan = y % 3 === 0 ? 0.3 : 1, row = y * W;
+      for (var px = 0; px < W; px++) {
+        var r = d[(row + (px + dx + S) % W) * 4], g = d[(row + (px + dx) % W) * 4 + 1], b = d[(row + (px + dx - S) % W) * 4 + 2];
+        var m = (r + g + b) / 3, q = (row + px) * 4;
+        out[q] = (m + (r - m) * 1.8) * t[0] * scan; out[q + 1] = (m + (g - m) * 1.8) * t[1] * scan;
+        out[q + 2] = (m + (b - m) * 1.8) * t[2] * scan; out[q + 3] = 255;
+      }
+    }
+    x.putImageData(img, 0, 0);
+  }
+  // Called every frame: redraws only while the scramble shows and a new video frame is on screen.
+  // scrNewFrame is raised by the video itself (requestVideoFrameCallback, or seeked), because a scrub
+  // keeps the video seeking most of the time and a frame is only readable once a seek has landed.
+  var scrNewFrame = false;
+  function scrTick() {
+    C.overlays.forEach(function (o) {
+      if (o.type !== "scramble" || !(o.k > 0)) return;
+      if (turnMode === "video") {
+        if (!vidReady || vid.readyState < 2 || (!scrNewFrame && o.src !== -1 && vid.paused)) return;
+        if (!vid.paused && vid.currentTime === o.src) return;
+        scrNewFrame = false; o.src = vid.currentTime; scrDraw(o, vid, performance.now());
+      } else if (cvs && cur !== o.src) {
+        o.src = cur; scrDraw(o, cvs, performance.now());
+      }
+    });
+  }
+
+  /* ---------- card layout ----------
+     Cards sit beside the video, never on it (Clement, 7 Nov): a column left or right of the frame when
+     the side space allows, otherwise (phones) a compact card at the screen edge, alternating sides.
+     A card with a dot keeps the dot on the body, a line runs from it to the card. Positions are in
+     frame pixels (the frame's left edge is 0, the screen's left edge is -fl). Run on every build. */
+  function layoutCards() {
+    var sw = el.stage.clientWidth, sh = el.stage.clientHeight, fw = el.frame.offsetWidth, fh = el.frame.offsetHeight;
+    var fl = (sw - fw) / 2, compact = fl < 200;
+    el.stage.classList.toggle("cards-compact", compact);
+    var gap = compact ? 0 : 32, margin = compact ? 10 : 24, top = compact ? 64 : 24, bottom = 24;
+    var cw = compact ? Math.min(160, Math.round((sw - 2 * margin) * 0.44)) : Math.min(260, Math.round(fl - gap - margin));
+    C.overlays.forEach(function (o) {
+      if (o.type !== "card") return;
+      var right = o.side !== "l", c = o.cardNode;
+      c.style.width = cw + "px";
+      var ch = c.offsetHeight;
+      var cx = right ? Math.min(fw + gap, sw - fl - margin - cw) : Math.max(-gap - cw, -fl + margin);
+      var cy = clamp(o.y / 100 * fh, top + ch / 2, sh - bottom - ch / 2);
+      c.style.left = cx + "px"; c.style.top = cy + "px";
+      if (o.dotted) {
+        var dx = o.x / 100 * fw, dy = o.y / 100 * fh, a = right ? dx + 7 : cx + cw, b = right ? cx : dx - 7;
+        o.dotNode.style.left = dx + "px"; o.dotNode.style.top = dy + "px";
+        o.lineNode.style.left = a + "px"; o.lineNode.style.top = dy + "px"; o.lineNode.style.width = Math.max(0, b - a) + "px";
+      }
     });
   }
 
@@ -432,12 +461,11 @@
   function updateOverlays(p) {
     if (p === lastP) return;
     lastP = p;
-    var strip = null, sum = "";
     C.overlays.forEach(function (o) {
       var live = !adult && p >= o.at && (p < o.until || o.until >= 1);
       if (o.type === "scramble") {
         var k = live ? Math.round(ramp(o.ramp, p) * 100) / 100 : 0;
-        if (k !== o.k) { o.k = k; o.node.style.opacity = String(k); o.node.hidden = k <= 0; }
+        if (k !== o.k) { if (!(o.k > 0) && k > 0) o.src = -1; o.k = k; o.node.style.opacity = String(k); o.node.hidden = k <= 0; }
       } else if (o.type === "claim") {
         setOn(o.node, "on", live);
         if (!live) return;
@@ -458,36 +486,19 @@
             o.scanNode.style.setProperty("--sy", ((tri > 1 ? 2 - tri : tri) * 100).toFixed(1) + "%");
           }
         }
-        var txt = o.text;
         if (o.typing) {
           var cnt = on ? Math.floor(clamp((p - from) / o.typing, 0, 1) * o.text.length) : 0;
           if (cnt !== o.typed) { o.typed = cnt; o.textNode.textContent = o.text.slice(0, cnt); }
-          txt = o.text.slice(0, cnt);
         }
-        var shown = [];
         if (o.ul) {
           var la = o.linesAt != null ? o.linesAt : from, lOn = on && p >= la;
           setOn(o.ul, "on", lOn);
           o.items.forEach(function (li, i) {
-            var done = lOn && (!o.ticks || p >= la + (i + 1) / o.items.length * (o.ticksUntil - la));
-            if (o.ticks) setOn(li, "done", done);
-            if (lOn && (!o.ticks || done)) shown.push(o.lines[i]);
+            if (o.ticks) setOn(li, "done", lOn && p >= la + (i + 1) / o.items.length * (o.ticksUntil - la));
           });
         }
-        if (on) { strip = o; sum = [txt].concat(shown).filter(Boolean).join(" · "); }
       }
     });
-    // phones: the live card goes to a strip at the bottom
-    var key = strip ? strip.title + "|" + sum : "";
-    if (key !== lastStrip) {
-      lastStrip = key;
-      var m = el.hsMobile;
-      if (!strip) { m.classList.remove("on"); return; }
-      m.textContent = "";
-      var b = document.createElement("b"); b.textContent = strip.title;
-      var sp = document.createElement("span"); sp.textContent = sum;
-      m.appendChild(b); m.appendChild(sp); m.classList.add("on");
-    }
   }
 
   /* ---------- timeline ---------- */
@@ -513,6 +524,7 @@
     var inset0 = "inset(" + cr.y + "% " + (100 - cr.x - cr.w) + "% " + (100 - cr.y - cr.h) + "% " + cr.x + "%)";
     var T = S.turn, hold = C.turnHold;
     geom = { total: total, Cc: Cc, hold: hold, T: T };
+    layoutCards();
 
     gctx = gsap.context(function () {
       gsap.set(el.media, { transformOrigin: ox + "% " + oy + "%", clipPath: inset0, scale: s0, x: tx, y: ty });
@@ -607,6 +619,24 @@
     t.alt = "One frame of the avatar turning around, seen from the side";
     t.onerror = function () { t.onerror = null; t.src = C.video.poster; };
     t.src = frameUrl(idx);
+    // The scramble as one still (no motion): the video frame at the middle of its full strength
+    C.overlays.forEach(function (o) {
+      if (o.type !== "scramble" || !C.video || !C.video.src) return;
+      var full = o.ramp.filter(function (r) { return r[1] >= 1; }), mid = full.length ? (full[0][0] + full[full.length - 1][0]) / 2 : (o.at + o.until) / 2;
+      scrInit(o); scrPattern(o);
+      o.cvs.setAttribute("role", "img"); o.cvs.setAttribute("aria-label", "The avatar's refusal, scrambled like an old pay TV channel");
+      var fig = document.createElement("figure"); fig.className = "sv-scramble"; fig.appendChild(o.cvs);
+      $("svTurn").parentNode.parentNode.appendChild(fig);
+      var v = document.createElement("video");
+      v.muted = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.preload = "auto";
+      v.addEventListener("loadedmetadata", function () {
+        var pr = v.play(); if (pr && pr.then) pr.then(function () { v.pause(); }).catch(function () {});
+        v.currentTime = mid * v.duration;
+      }, { once: true });
+      v.addEventListener("seeked", function () { scrDraw(o, v, null); }, { once: true });
+      v.addEventListener("error", function () { fig.remove(); });
+      v.src = C.video.src;
+    });
     var ul = $("svList");
     C.overlays.forEach(function (o) {
       if (o.type !== "card" && o.type !== "claim") return;
@@ -640,12 +670,15 @@
   if (C.MODE === "frames") setupFrames(); else setupVideo();
   build();
   gsap.ticker.add(tick);
+  // card heights depend on the web fonts: place the cards again once they are in
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutCards);
 
   // Gestures that hand the video back to the scroll during autoplay (see "autoplay, then scroll control")
-  window.addEventListener("wheel", function () { onGesture(false); }, { passive: true });
-  window.addEventListener("touchstart", function () { onGesture(true); }, { passive: true });
+  window.addEventListener("wheel", onGesture, { passive: true });
+  window.addEventListener("touchstart", onGesture, { passive: true });
+  window.addEventListener("touchmove", onGesture, { passive: true });
   window.addEventListener("keydown", function (e) {
-    if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", " ", "Home", "End"].indexOf(e.key) >= 0) onGesture(true);
+    if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", " ", "Home", "End"].indexOf(e.key) >= 0) onGesture();
   });
   if (vid) {
     vid.addEventListener("ended", function () { toScrub(1); });
