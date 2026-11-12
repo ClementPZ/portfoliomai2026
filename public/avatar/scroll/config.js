@@ -8,7 +8,7 @@ window.AVATAR_CONFIG = {
   // If the video fails to load, switch to "frames" by itself.
   autoFallback: true,
 
-  NAME: "AVA.AI",            // split in two around the head: AVA | .AI
+  NAME: "Selves",            // one line above the ID photo (Clement, 10 Nov, was AVA | .AI around the head)
   showConceptTag: false,     // the small "Concept mockup" tag, false removes it
 
   // Page background. "auto" samples the top corners of the turn media (video
@@ -34,9 +34,16 @@ window.AVATAR_CONFIG = {
 
   // Scroll length of each scene, in screen heights x 100 (120 = 1.2 screens).
   // reveal 0 = no real to avatar crossfade, the video starts on the real still (8 s clip of 6 Nov).
-  // turn 250 = 2.5 screens for the 8 s clip, the video follows the scroll directly (Lenis is the only smoothing).
-  scenes: { hero: 80, lift: 120, reveal: 0, turn: 250 },
+  // turn 100 = 1 screen. The scroll does not drive the 8 s clip (Clement, 10 Nov): reaching the turn
+  // locks the page, the identity check runs on the first frame, the video plays at normal speed, the
+  // page is released at its end. Scroll control was too fast at 250 and too slow at 600.
+  scenes: { hero: 80, lift: 120, reveal: 0, turn: 100 },
   turnHold: 8,               // scroll held on the first and last turn frame
+  // Seconds the video holds its first frame while the identity check runs, before it plays.
+  // Overlays with clock: "hold" are timed on this hold, 0 to 1.
+  idHold: 4,
+  // Seconds of the automatic rewind when the reader scrolls back up after the video (page locked meanwhile).
+  rewindSeconds: 1.5,
   grainMax: 0,              // film grain opacity reached at the end of "reveal", 0 = no noise (Clement, 6 Nov)
 
   // Dark version, shown in adult mode. One still for now (no dark turn video yet), so its scroll is
@@ -50,8 +57,12 @@ window.AVATAR_CONFIG = {
 
   video: { src: "/avatar/scroll/assets/turn.mp4", poster: "/avatar/scroll/assets/poster.jpg" },
 
+  // App screen shown in a phone in the closing section, 402 x 874 pt (Clement's Figma frame, 10 Nov).
+  // A missing file hides the phone.
+  phone: { src: "/avatar/scroll/assets/phone-screen.png", alt: "Phone screen of the Selves app, a close-up of the avatar's face under the Selves title" },
+
   // frames mode: assets/turn-frames/frame-000.webp ... frame-(count-1).webp
-  frames: { dir: "/avatar/scroll/assets/turn-frames/", prefix: "frame-", digits: 3, ext: "webp", count: 36, preload: 8 },
+  frames: { dir: "/avatar/scroll/assets/turn-frames/", prefix: "frame-", digits: 3, ext: "webp", count: 36, preload: 8, seconds: 8 }, // seconds: play length in frames mode
 
   copy: {
     kicker: "",                // the hero headline replaces it
@@ -84,9 +95,11 @@ window.AVATAR_CONFIG = {
 
   // Overlays, the elements drawn over and beside the video (scenario of 6 Nov, section 4). at / until
   // are the progress of the video, 0 to 1 (t / 8 s for the current clip), and follow the frame on
-  // screen. x, y are in % of the media frame. POSITIONS ARE PROVISIONAL. One card at a time.
+  // screen. clock: "hold" times an overlay on the identity hold instead (0 to 1 of idHold), it ends
+  // when the video starts. x, y are in % of the media frame. POSITIONS ARE PROVISIONAL. One card at a time.
+  // size: scale of the text, padding and width (1.5 = 1.5x, Clement 10 Nov), width capped by free space.
   //  card: title, text, optional lines (ticks: true checks them one by one from linesAt to ticksUntil).
-  //        The card sits beside the video on its side ("l" or "r"), centred on height y: a column
+  //        The card sits beside the video on its side ("l" or "r"), or over its centre ("c"), at height y: a column
   //        outside the frame on wide screens, a compact card at the screen edge on phones. With a scan
   //        the card also has a dot on the body at x, y and a line to it. typing: share of the video used
   //        to type the text, 0 = shown whole. scan: a sweep around the dot from at to scan.until (w, h
@@ -98,24 +111,26 @@ window.AVATAR_CONFIG = {
     // Timed on the 8 s clip of 6 Nov (p = t / 8 s): mask to 1.2 s, face 2 s, copies 2.3 to 3.4 s,
     // thinker 3.7 to 4.4 s, doubt 4.7 s, black top 4.92 to 6.06 s (arms crossed about 5.3 to 5.9 s),
     // dressed 6.08 s, drone 6.3 to 8 s (frame by frame, 7 Nov).
-    { id: "identity", type: "card", at: 0.01, until: 0.30, x: 50, y: 16, side: "r",
-      scan: { until: 0.06, w: 26, h: 13 }, cardAt: 0.06, typing: 0.03,
+    // On the 4 s hold (clock "hold"): scan 0.1 to 0.6 s, card 0.6 s, ticks 1 to 3.4 s, all checked 0.6 s,
+    // then the video starts with the mask throw (Clement, 10 Nov).
+    { id: "identity", type: "card", clock: "hold", size: 1.5, at: 0.02, until: 1, x: 50, y: 16, side: "r",
+      scan: { until: 0.15, w: 26, h: 13 }, cardAt: 0.15, typing: 0.08,
       title: "Identity check", text: "Verifying...",
-      lines: ["ID card", "Proof of life", "Face recognition"], ticks: true, linesAt: 0.10, ticksUntil: 0.27 },
-    { id: "available", type: "card", at: 0.30, until: 0.55, y: 15, side: "l",
+      lines: ["ID card", "Proof of life", "Face recognition"], ticks: true, linesAt: 0.25, ticksUntil: 0.85 },
+    { id: "available", type: "card", size: 1.5, at: 0.30, until: 0.55, y: 15, side: "l",
       title: "Be more available", text: "",
       lines: ["Schedule posts", "Join a trend"], ticks: false },
-    { id: "using", type: "card", at: 0.58, until: 0.77, y: 80, side: "r",
-      title: "Who is using your image right now?", text: "" },
+    { id: "using", type: "card", size: 2, at: 0.58, until: 0.77, y: 50, side: "c",
+      title: "Who is using your image right now? \u{1F631}", text: "" },
     // Full strength 4.87 to 6.07 s (p x 8 s), the black top is on screen 4.92 to 6.06 s (frame by frame, 7 Nov)
     { id: "scramble", type: "scramble", at: 0.575, until: 0.775,
       ramp: [[0.575, 0], [0.609, 1], [0.759, 1], [0.775, 0]] },
-    { id: "consent", type: "card", at: 0.77, until: 0.83, y: 17, side: "l",
+    { id: "consent", type: "card", size: 1.5, at: 0.77, until: 0.83, y: 17, side: "l",
       title: "With your consent.", text: "Or not at all." },
     // bottom: % of the frame height from the bottom edge. The line is unveiled from below between
     // at and reveal, as the drone pulls back, then the word swaps at each words[].from. The first
     // swap waits for the line to be fully up, so "body" is read whole (7 Nov).
-    { id: "claim", type: "claim", at: 0.83, until: 1, x: 50, bottom: 6, reveal: 0.86,
+    { id: "claim", type: "claim", size: 1.5, at: 0.83, until: 1, x: 50, bottom: 6, reveal: 0.86,
       before: "Your ", after: ", your choice.",
       words: [{ text: "body", from: 0.83 }, { text: "face", from: 0.89 }, { text: "voice", from: 0.93 }, { text: "content", from: 0.97 }] }
   ]

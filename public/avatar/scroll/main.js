@@ -14,7 +14,7 @@
   var el = {
     stage: $("stage"), frame: $("frame"), frameUi: $("frameUi"), media: $("media"),
     real: $("imgReal"), avatar: $("imgAvatar"), turn: $("turn"), grain: $("grain"),
-    wmA: $("wmA"), wmB: $("wmB"), kicker: $("kicker"), cue: $("cue"),
+    wm: $("wm"), kicker: $("kicker"), cue: $("cue"),
     labReal: $("labReal"), labAvatar: $("labAvatar"), capL: $("capL"), capR: $("capR"),
     items: $("items"), overlays: $("overlays"), track: $("track"),
     idPhoto: $("idPhoto"), heroCopy: $("heroCopy")
@@ -25,8 +25,8 @@
     var k = C.copy;
     root.style.setProperty("--ratio", String(C.frameRatio));
     $("tag").textContent = k.tag; $("tag").hidden = !C.showConceptTag;
-    var n = C.NAME, mid = Math.ceil(n.length / 2);
-    el.wmA.textContent = n.slice(0, mid); el.wmB.textContent = n.slice(mid);
+    var n = C.NAME;
+    el.wm.textContent = n;
     $("wmText").textContent = n.charAt(0) + n.slice(1).toLowerCase() + ", " + k.tag.toLowerCase();
     el.kicker.textContent = k.kicker; $("cueText").textContent = k.cue;
     $("heroTitle").textContent = k.heroTitle;
@@ -38,6 +38,13 @@
     $("closingTitle").textContent = k.closingTitle; $("closingBody").textContent = k.closingBody;
     $("cta").textContent = k.button; $("footer").textContent = k.footer;
     $("cta").addEventListener("click", function () { $("ctaStatus").textContent = k.buttonDone; });
+    if (C.phone && C.phone.src) {
+      var ph = $("phoneImg");
+      ph.alt = C.phone.alt;
+      ph.onload = function () { $("phone").hidden = false; };
+      ph.onerror = function () { $("phone").remove(); };
+      ph.src = C.phone.src;
+    } else { $("phone").remove(); }
 
     if (C.portrait && C.portrait.src) {
       var pi = new Image();
@@ -91,7 +98,12 @@
     im.onerror = function () { setMode(false); };
     im.src = D.src;
   }
-  function rebuild() { toScrub(); gctx.revert(); lastP = -1; build(); sizeCanvas(); ScrollTrigger.refresh(); }
+  function rebuild() { reset(); gctx.revert(); lastP = -1; build(); sizeCanvas(); ScrollTrigger.refresh(); }
+  // A resize keeps a running turn: the lock moves to the new position of the same point
+  function relayout() {
+    gctx.revert(); build(); sizeCanvas(); ScrollTrigger.refresh();
+    if (state === "hold" || state === "play") pin(yFor(0)); else if (state === "rewind") pin(yFor(1));
+  }
   function initMode() {
     var k = C.copy, dlg = $("age");
     $("modeG").textContent = k.modeGeneral; $("modeA").textContent = k.modeAdult;
@@ -174,7 +186,8 @@
     // Readiness is polled in tick() from readyState, no event can be missed.
     v.addEventListener("loadedmetadata", function () {
       // Wake up decoding on iOS Safari, then park on the first frame.
-      var p = v.play(); if (p && p.then) p.then(function () { v.pause(); }).catch(function () {});
+      // The explicit seek back resets WebKit's media clock, which otherwise keeps running while paused.
+      var p = v.play(); if (p && p.then) p.then(function () { v.pause(); v.currentTime = 0; }).catch(function () {});
     });
     v.addEventListener("error", function () {
       if (C.autoFallback) { console.warn("[avatar] video failed, switching to frames mode"); v.remove(); vid = null; setupFrames(); }
@@ -247,65 +260,127 @@
     ctx2d.globalAlpha = 1;
   }
 
-  /* ---------- autoplay, then scroll control ----------
-     The scroll that reaches the start of the turn plays the video by itself at normal speed (native
-     playback) and holds the page. Any scroll input after that hands the video to the scroll, forward
-     and back, so a person who keeps scrolling is never held. When the video ends the page is released
-     at the end of the turn. Video mode only. */
-  var auto = false, autoAt = 0, prevY = 0, geom = null;
-  function yFor(p) {
-    var st = tl.scrollTrigger, g = geom;
-    return st.start + (g.Cc + g.hold + p * (g.T - 2 * g.hold)) / g.total * (st.end - st.start);
-  }
-  function startAuto(ys) {
-    auto = true; autoAt = performance.now();
-    lenis.scrollTo(ys, { immediate: true, force: true }); lenis.stop();
+  /* ---------- turn: the video is never driven by the scroll ----------
+     Sequence (Clement, 10 Nov). The scroll drives only the zoom out on the way in, and leaving after
+     the video on the way out.
+     1. The scroll drives the zoom out, up rewinds it.
+     2. When it ends the page locks both ways. The video holds its first frame config.idHold seconds
+        for the identity check, then plays to its end, timed by a clock, not by the scroll.
+     3. After the end the page is free: down goes on to the closing, up rewinds the video by itself
+        (config.rewindSeconds, page locked), back to the end of the zoom out, where scrolling down
+        plays it again.
+     The clock is the master: the video plays natively and follows its own frames while it keeps up,
+     it is seeked back to the clock if it drifts, stalls or cannot autoplay. So the overlays, timed on
+     the clock or the frame, stay in step whatever the reader does. Scroll control is only for short
+     clips (System/memory.md).
+     state: "before", "hold" (identity check), "play", "done" (last frame), "rewind".
+     cur is the video progress on screen, hp the progress of the hold, both 0 to 1. */
+  var state = "before", t0 = 0, hp = 0, geom = null, lockY = 0, skipTurn = false;
+  var nativeOk = true, lastKick = 0;
+  function locked() { return state === "hold" || state === "play" || state === "rewind"; }
+  function yAt(units) { var st = tl.scrollTrigger; return st.start + units / geom.total * (st.end - st.start); }
+  function yFor(p) { var g = geom; return yAt(g.Cc + g.hold + p * (g.T - 2 * g.hold)); }
+  function clipDur() { return turnMode === "video" ? (vidReady ? vidDur : 8) : C.frames.seconds; }
+  function pin(y) { lockY = y; lenis.scrollTo(y, { immediate: true, force: true }); }
+  function lockAt(ys) { state = "hold"; t0 = performance.now(); hp = 0; cur = 0; pin(ys); }
+  function startPlay() {
+    state = "play"; t0 = performance.now(); hp = 1; cur = 0; nativeOk = true; lastKick = 0;
+    if (turnMode !== "video") return;
+    // WebKit can resume from a stale media clock while currentTime reads 0: seek explicitly first
+    vid.currentTime = 0;
     var pr = vid.play();
-    if (pr && pr.catch) pr.catch(function (e) { console.warn("[avatar] autoplay refused, scroll control only", e); toScrub(cur); });
+    if (pr && pr.catch) pr.catch(function (e) { console.warn("[avatar] autoplay refused, the clock seeks the video", e); nativeOk = false; });
   }
-  // Hand the video to the scroll at progress p (default: where the video is now)
-  function toScrub(p) {
-    if (!auto) return;
-    auto = false;
-    if (p == null) p = vidReady ? vid.currentTime / vidDur : 0;
-    p = clamp(p, 0, 1); cur = p;
-    vid.pause();
-    if (tl && geom) lenis.scrollTo(yFor(p), { immediate: true, force: true });
-    lenis.start();
+  // End of the video: the reader is put at the end of the turn (same frame, the stage is pinned)
+  function finish() {
+    state = "done"; hp = 1; cur = 1;
+    if (vid) vid.pause();
+    pin(yFor(1));
   }
-  function maybeAutoplay() {
-    var y = lenis.scroll, ok = turnMode === "video" && vidReady && tl && geom && !(adult && C.dark);
-    if (ok && !auto) {
-      var ys = yFor(0);
-      // forward across the start of the turn, near it (an anchor jump far below does not play), video parked on its first frame
-      if (prevY < ys && y >= ys && y - ys < innerHeight * 0.6 && cur < 0.02) startAuto(ys);
+  function startRewind() {
+    state = "rewind"; t0 = performance.now(); hp = 1;
+    if (vid) vid.pause();
+    el.stage.classList.add("rewinding");
+    pin(yFor(1));
+  }
+  // End of the rewind: back to the end of the zoom out, just above the start of the turn
+  function endRewind() {
+    state = "before"; hp = 0; cur = 0;
+    el.stage.classList.remove("rewinding");
+    pin(yAt(geom.Cc));
+  }
+  function reset() {
+    state = "before"; hp = 0; cur = 0;
+    if (vid) vid.pause();
+    el.stage.classList.remove("rewinding");
+  }
+  // Wheel and touch go through Lenis (virtualScroll): blocked while locked. Keys are blocked below,
+  // anything else (scrollbar) is put back in watchScroll. Lenis is not stopped: its stop clips the
+  // root, which the sticky stage did not survive.
+  function blockScroll(e) {
+    if (!locked()) return true;
+    if (e.event && e.event.cancelable) e.event.preventDefault();
+    return false;
+  }
+  function watchScroll() {
+    if (!tl || !geom || (adult && C.dark)) return;
+    if (locked()) {
+      if (Math.abs(window.scrollY - lockY) > 1) { window.scrollTo(0, lockY); lenis.scrollTo(lockY, { immediate: true, force: true }); }
+      return;
     }
-    prevY = y;
-  }
-  // Any scroll input hands the video back, after a short grace so the input that started it does not stop it at once
-  function onGesture() {
-    if (auto && performance.now() - autoAt > 300) toScrub();
+    var y = lenis.scroll;
+    if (state === "before" && y >= yFor(0)) {
+      // any arrival past the zoom out plays, however fast; only the skip link passes it
+      if (skipTurn) { state = "done"; hp = 1; cur = 1; } else lockAt(yFor(0));
+    } else if (state === "done" && y < yFor(1) - 4 && y >= yAt(geom.Cc) - 4) {
+      // scrolling up into the turn after the end rewinds it by itself
+      startRewind();
+    } else if (state === "done" && y < yAt(geom.Cc) - 4) {
+      // reached above the turn some other way (anchor): ready to play again
+      reset();
+    }
   }
 
-  // One rAF loop (GSAP ticker). The only smoothing is Lenis: the video follows the scroll directly.
+  // One rAF loop (GSAP ticker).
   function tick() {
-    if (auto) {
-      // autoplay: the screen position is the video's own clock, nothing is seeked
-      if (vidReady) cur = clamp(vid.currentTime / vidDur, 0, 1);
-    } else {
-      cur = tp;
+    var now = performance.now();
+    if (turnMode === "video" && !vidReady && vid.readyState >= 2 && isFinite(vid.duration)) {
+      vidReady = true; vidDur = vid.duration;
+      sampleBgFrom(vid, vid.videoWidth, vid.videoHeight);
     }
-    if (lenis && !reduce) maybeAutoplay();
-    updateOverlays(cur);
+    if (lenis && !reduce) watchScroll();
+    var seekTo = null;
+    if (state === "hold") {
+      hp = clamp((now - t0) / (C.idHold * 1000), 0, 1);
+      if (hp >= 1) startPlay();
+    }
+    if (state === "play") {
+      var clock = clamp((now - t0) / (clipDur() * 1000), 0, 1);
+      cur = clock;
+      if (turnMode === "video" && vidReady) {
+        var vt = vid.currentTime / vidDur;
+        if (nativeOk && !vid.paused && !vid.seeking && Math.abs(vt - clock) * vidDur < 0.25) {
+          cur = vt;                                  // playing well: overlays follow the frame on screen
+        } else {
+          seekTo = clock;                            // drifted, stalled or refused: the clock wins
+          if (nativeOk && vid.paused && now - lastKick > 500) {
+            lastKick = now;
+            var pr = vid.play(); if (pr && pr.catch) pr.catch(function () { nativeOk = false; });
+          }
+        }
+      }
+      if (clock >= 1) finish();
+    } else if (state === "rewind") {
+      cur = 1 - clamp((now - t0) / (C.rewindSeconds * 1000), 0, 1);
+      if (cur <= 0) endRewind();
+    }
+    if (state !== "play") seekTo = state === "done" ? 1 : cur;
+    updateOverlays(cur, hp);
     // before the next seek below: once a seek is issued, the frame that just landed is no longer readable
     scrTick();
     if (turnMode === "video") {
-      if (!vidReady && vid.readyState >= 2 && isFinite(vid.duration)) {
-        vidReady = true; vidDur = vid.duration;
-        sampleBgFrom(vid, vid.videoWidth, vid.videoHeight);
-      }
-      if (vidReady && !vid.seeking && !auto) {
-        var t = clamp(cur, 0, 1) * (vidDur - 0.04);
+      if (vidReady && seekTo != null && !vid.seeking) {
+        var t = clamp(seekTo, 0, 1) * (vidDur - 0.04);
         if (Math.abs(vid.currentTime - t) > 0.004) vid.currentTime = t;
       }
     } else if (turnMode === "frames") {
@@ -315,8 +390,8 @@
 
   /* ---------- overlays ----------
      The elements drawn over the video, listed in config.overlays. They follow `cur`, the video
-     position on screen, so they stay in step with the frame during autoplay too. */
-  var lastP = -1;
+     position on screen, or `hp`, the identity hold, for an overlay with clock "hold". */
+  var lastP = -1, lastH = -1;
   function mk(tag, cls, txt) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -329,6 +404,7 @@
     C.overlays.forEach(function (o) {
       var n = mk("div", "ov ov-" + o.type);
       o.node = n; o.k = -1; o.typed = -1; o.idx = -2;
+      n.style.setProperty("--s", String(o.size || 1));
       if (o.type === "scramble") {
         n.hidden = true; n.setAttribute("aria-hidden", "true");
         scrInit(o); n.appendChild(o.cvs);
@@ -340,7 +416,7 @@
         n.appendChild(p);
       } else {
         o.dotted = !!o.scan;
-        n.dataset.side = o.side === "l" ? "l" : "r";
+        n.dataset.side = o.side === "l" || o.side === "c" ? o.side : "r";
         if (o.dotted) {
           o.lineNode = mk("span", "line"); o.dotNode = mk("span", "dot");
           n.appendChild(o.lineNode); n.appendChild(o.dotNode);
@@ -426,19 +502,24 @@
      Cards sit beside the video, never on it (Clement, 7 Nov): a column left or right of the frame when
      the side space allows, otherwise (phones) a compact card at the screen edge, alternating sides.
      A card with a dot keeps the dot on the body, a line runs from it to the card. Positions are in
-     frame pixels (the frame's left edge is 0, the screen's left edge is -fl). Run on every build. */
+     frame pixels (the frame's left edge is 0, the screen's left edge is -fl). Run on every build.
+     size scales the card (text, padding, width), the width stays capped by the free space. side "c"
+     centres the card on the frame, over the video (Clement, 10 Nov, "Who is using your image"). */
   function layoutCards() {
     var sw = el.stage.clientWidth, sh = el.stage.clientHeight, fw = el.frame.offsetWidth, fh = el.frame.offsetHeight;
     var fl = (sw - fw) / 2, compact = fl < 200;
     el.stage.classList.toggle("cards-compact", compact);
-    var gap = compact ? 0 : 32, margin = compact ? 10 : 24, top = compact ? 64 : 24, bottom = 24;
-    var cw = compact ? Math.min(160, Math.round((sw - 2 * margin) * 0.44)) : Math.min(260, Math.round(fl - gap - margin));
+    // top 64 keeps cards clear of the General / Adult switch
+    var gap = compact ? 0 : 32, margin = compact ? 10 : 24, top = 64, bottom = 24;
     C.overlays.forEach(function (o) {
       if (o.type !== "card") return;
-      var right = o.side !== "l", c = o.cardNode;
+      var s = o.size || 1, centre = o.side === "c", right = o.side !== "l", c = o.cardNode;
+      var cw = centre ? Math.min(260 * s, sw - 2 * margin)
+        : compact ? Math.min(Math.round(160 * s), Math.round((sw - 2 * margin) * 0.62))
+        : Math.min(Math.round(260 * s), Math.round(fl - gap - margin));
       c.style.width = cw + "px";
       var ch = c.offsetHeight;
-      var cx = right ? Math.min(fw + gap, sw - fl - margin - cw) : Math.max(-gap - cw, -fl + margin);
+      var cx = centre ? (fw - cw) / 2 : right ? Math.min(fw + gap, sw - fl - margin - cw) : Math.max(-gap - cw, -fl + margin);
       var cy = clamp(o.y / 100 * fh, top + ch / 2, sh - bottom - ch / 2);
       c.style.left = cx + "px"; c.style.top = cy + "px";
       if (o.dotted) {
@@ -458,11 +539,13 @@
     return pts[pts.length - 1][1];
   }
 
-  function updateOverlays(p) {
-    if (p === lastP) return;
-    lastP = p;
+  function updateOverlays(vp, h) {
+    if (vp === lastP && h === lastH) return;
+    lastP = vp; lastH = h;
     C.overlays.forEach(function (o) {
-      var live = !adult && p >= o.at && (p < o.until || o.until >= 1);
+      // a "hold" overlay ends when the video starts, a video overlay with until 1 stays to the end
+      var hold = o.clock === "hold", p = hold ? h : vp;
+      var live = !adult && p >= o.at && (p < o.until || (!hold && o.until >= 1));
       if (o.type === "scramble") {
         var k = live ? Math.round(ramp(o.ramp, p) * 100) / 100 : 0;
         if (k !== o.k) { if (!(o.k > 0) && k > 0) o.src = -1; o.k = k; o.node.style.opacity = String(k); o.node.hidden = k <= 0; }
@@ -512,7 +595,7 @@
     el.stage.dataset.layout = layoutV ? "v" : "h";
     root.style.setProperty("--track-vh", String(total + 100));
 
-    var stageW = el.stage.clientWidth, stageH = el.stage.clientHeight;
+    var stageH = el.stage.clientHeight;
     var fw = el.frame.offsetWidth, fh = el.frame.offsetHeight;
     var cr = C.idCrop;
     var wh = layoutV && C.idWindowHeightV ? C.idWindowHeightV : C.idWindowHeight;
@@ -528,7 +611,7 @@
 
     gctx = gsap.context(function () {
       gsap.set(el.media, { transformOrigin: ox + "% " + oy + "%", clipPath: inset0, scale: s0, x: tx, y: ty });
-      gsap.set([el.wmA, el.wmB], { xPercent: layoutV ? -50 : 0, yPercent: layoutV ? 0 : -50, x: 0, y: 0, opacity: 1 });
+      gsap.set(el.wm, { xPercent: -50, x: 0, y: 0, opacity: 1 });
       gsap.set([el.labReal, el.labAvatar, el.capL, el.capR, el.turn, el.avatar, el.grain], { opacity: 0 });
       gsap.set(C.items.map(function (i) { return i.node; }).filter(Boolean), { opacity: 0 });
 
@@ -539,16 +622,10 @@
       });
       tl.to({}, { duration: 0.001 }, total - 0.001);
 
-      // 2. Lift: ID framing zooms out to the full body, wordmark moves away
+      // 2. Lift: ID framing zooms out to the full body, the title above the photo rises and fades
       // clipPath starts from an explicit 4 value string: the browser shortens equal left and right to 3 values, which made GSAP jump the left edge to 0
       tl.fromTo(el.media, { clipPath: inset0 }, { clipPath: "inset(0% 0% 0% 0%)", scale: 1, x: 0, y: 0, ease: "power2.inOut", duration: S.lift }, A);
-      if (layoutV) {
-        tl.to(el.wmA, { y: -stageH * 0.5, opacity: 0, ease: "power1.in", duration: S.lift * 0.9 }, A);
-        tl.to(el.wmB, { y: stageH * 0.5, opacity: 0, ease: "power1.in", duration: S.lift * 0.9 }, A);
-      } else {
-        tl.to(el.wmA, { x: -stageW * 0.7, opacity: 0, ease: "power1.in", duration: S.lift * 0.9 }, A);
-        tl.to(el.wmB, { x: stageW * 0.7, opacity: 0, ease: "power1.in", duration: S.lift * 0.9 }, A);
-      }
+      tl.to(el.wm, { y: -stageH * 0.5, opacity: 0, ease: "power1.in", duration: S.lift * 0.9 }, A);
       tl.to([el.kicker, el.cue, el.heroCopy], { opacity: 0, duration: S.lift * 0.3 }, A);
       // The sharp close-up fades into the full-body crop as the zoom out starts
       if (el.idPhoto) {
@@ -569,8 +646,7 @@
       }
 
       // 4. Turn: the media swaps to the turn, items drift in, captions appear
-      // The fade must end inside the hold: autoplay parks the page at the end of the hold, and a
-      // video still at 80% lets the real still under it show through as a ghost.
+      // The fade ends inside the hold, so the video starts moving only once it fully covers the real still.
       tl.to(el.turn, { opacity: 1, duration: Math.min(10, hold) }, Cc);
       tl.set(el.avatar, { opacity: 0 }, Cc + 10);
       tl.to(el.labAvatar, { opacity: 0, duration: 12 }, Cc);
@@ -588,7 +664,7 @@
     var st = tl.scrollTrigger;
     window.__avatar = {
       mode: function () { return turnMode; }, tp: function () { return tp; }, layout: layoutV ? "v" : "h",
-      debug: function () { return { vidReady: vidReady, vidDur: vidDur, cur: cur, tp: tp, t: vid ? vid.currentTime : null, seeking: vid ? vid.seeking : null }; },
+      debug: function () { return { state: state, hp: hp, vidReady: vidReady, vidDur: vidDur, cur: cur, tp: tp, t: vid ? vid.currentTime : null, seeking: vid ? vid.seeking : null }; },
       scenes: function () {
         return [
           { name: "hero", t: 0 }, { name: "lift", t: A + S.lift * 0.5 }, { name: "lift-end", t: B },
@@ -662,7 +738,7 @@
 
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.config({ ignoreMobileResize: true });
-  lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+  lenis = new Lenis({ lerp: 0.1, smoothWheel: true, virtualScroll: blockScroll });
   lenis.on("scroll", ScrollTrigger.update);
   gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
   gsap.ticker.lagSmoothing(0);
@@ -672,19 +748,10 @@
   gsap.ticker.add(tick);
   // card heights depend on the web fonts: place the cards again once they are in
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutCards);
-
-  // Gestures that hand the video back to the scroll during autoplay (see "autoplay, then scroll control")
-  window.addEventListener("wheel", onGesture, { passive: true });
-  window.addEventListener("touchstart", onGesture, { passive: true });
-  window.addEventListener("touchmove", onGesture, { passive: true });
+  document.querySelector(".skip").addEventListener("click", function () { skipTurn = true; });
   window.addEventListener("keydown", function (e) {
-    if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", " ", "Home", "End"].indexOf(e.key) >= 0) onGesture();
+    if (locked() && ["ArrowDown", "ArrowUp", "PageDown", "PageUp", " ", "Home", "End"].indexOf(e.key) >= 0) e.preventDefault();
   });
-  if (vid) {
-    vid.addEventListener("ended", function () { toScrub(1); });
-    // the browser stopped the video by itself (tab hidden, system pause): give control back
-    vid.addEventListener("pause", function () { if (auto && !vid.ended) toScrub(); });
-  }
 
   var lastW = window.innerWidth, lastLayout = layoutV, rt = 0;
   window.addEventListener("resize", function () {
@@ -693,7 +760,7 @@
       var v = window.innerWidth / window.innerHeight < 1.05;
       if (window.innerWidth === lastW && v === lastLayout) { sizeCanvas(); return; }
       lastW = window.innerWidth; lastLayout = v;
-      toScrub(); gctx.revert(); build(); sizeCanvas(); ScrollTrigger.refresh();
+      relayout();
     }, 150);
   });
 })();

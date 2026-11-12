@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ava.ai, concept mockup</title>
+<title>Selves, concept mockup</title>
 <meta name="description" content="Visual mockup of a verified creator avatar, scroll-driven. The product generates nothing yet.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#E9E6DF">
@@ -33,8 +33,7 @@
 
       <h1 class="wordmark" id="wordmark">
         <span class="sr-only" id="wmText"></span>
-        <span class="wm wm-a" id="wmA" aria-hidden="true"></span>
-        <span class="wm wm-b" id="wmB" aria-hidden="true"></span>
+        <span class="wm" id="wm" aria-hidden="true"></span>
       </h1>
 
       <div class="fbox frame" id="frame">
@@ -78,11 +77,14 @@
   <noscript><p class="noscript">This page needs JavaScript for its scroll experience.</p></noscript>
 
   <section class="closing" id="access" aria-labelledby="closingTitle">
-    <div class="wrap">
-      <h2 id="closingTitle"></h2>
-      <p id="closingBody"></p>
-      <button class="btn" id="cta" type="button"></button>
-      <p class="status" id="ctaStatus" role="status"></p>
+    <div class="wrap closing-grid">
+      <div class="closing-copy">
+        <h2 id="closingTitle"></h2>
+        <p id="closingBody"></p>
+        <button class="btn" id="cta" type="button"></button>
+        <p class="status" id="ctaStatus" role="status"></p>
+      </div>
+      <figure class="phone" id="phone" hidden><img id="phoneImg" alt="" decoding="async" draggable="false"></figure>
     </div>
   </section>
 </main>
