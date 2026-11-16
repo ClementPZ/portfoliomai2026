@@ -3,4 +3,4 @@
 :HL["/cours-design/_next/static/media/7c42b85337e0c4bb-s.p.012bmydply3go.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":{"n":"slug","t":"d","k":"module-8","s":["carnet","cours","images","sortie"]},"h":65632,"c":"$Q2"}]]
-0:{"b":"luOLO0CYXTT45c23YtOcA","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
+0:{"b":"378oxz7WrIe0hLgoYInpv","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}

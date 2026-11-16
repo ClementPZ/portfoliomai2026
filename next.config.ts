@@ -31,9 +31,14 @@ const nextConfig: NextConfig = {
         source: "/cours-design/:path*",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
+      // Its scope is /cours-design without the slash (Next drops it), wider than
+      // the script's folder: the header allows it.
       {
         source: "/cours-design/sw.js",
-        headers: [{ key: "Cache-Control", value: "no-cache" }],
+        headers: [
+          { key: "Cache-Control", value: "no-cache" },
+          { key: "Service-Worker-Allowed", value: "/cours-design" },
+        ],
       },
     ];
   },
