@@ -1,6 +1,6 @@
-:HL["/cours-design/_next/static/chunks/0u8ypkuss2q17.css","style"]
+:HL["/cours-design/_next/static/chunks/1l1-17xukza_u.css","style"]
 :HL["/cours-design/_next/static/media/7015758c94fe7945-s.p.0ggqn9ig56u4s.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/cours-design/_next/static/media/7c42b85337e0c4bb-s.p.012bmydply3go.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"cours","h":96,"c":"$Q2"}]]
-0:{"b":"DtkUn0H1KVxtOiN9Q_xnI","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"dUdmvsgN9fqJTHy1DgqdK","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
