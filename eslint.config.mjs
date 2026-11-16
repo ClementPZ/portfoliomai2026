@@ -50,6 +50,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Third party minified files copied as is for the unlisted /avatar/scroll page.
     "public/avatar/scroll/vendor/**",
+    // Built static export of the course app, copied from its own project.
+    "public/cours-design/**",
   ]),
 ]);
 

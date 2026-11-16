@@ -1,0 +1,91 @@
+1:"$Sreact.fragment"
+2:"/cours-design/_next/static/chunks/1stqvkghznkz7.js"
+3:I[22016,["$2"],""]
+4:I[39756,["$2"],"default"]
+5:I[37457,["$2"],"default"]
+6:I[16632,["$2"],"default"]
+7:I[74614,["$2"],"default"]
+c:I[97367,["$2"],"OutletBoundary"]
+d:"$Sreact.suspense"
+f:"ViewportBoundary"
+10:I[97367,["$2"],"$f"]
+12:"MetadataBoundary"
+13:I[97367,["$2"],"$12"]
+15:I[68027,["$2"],"default",1]
+:HL["/cours-design/_next/static/chunks/1egqdyf9k_xrm.css","style"]
+:HL["/cours-design/_next/static/media/7015758c94fe7945-s.p.0ggqn9ig56u4s.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/cours-design/_next/static/media/7c42b85337e0c4bb-s.p.012bmydply3go.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+9:X
+a:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lb",null,["$","$Lc",null,{"children":["$","$d",null,{"name":"Next.MetadataOutlet","children":"$@e"}]}]]}],"p":false,"v":null}}]]
+8:[["children",{"s":{"n":"slug","t":"d","k":"module-3","s":["carnet","cours","images","sortie"]},"h":66048,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$9"},"c":"$Qa"}]]
+0:{"P":null,"c":["","module-3",""],"q":"","i":false,"t":{"t":{"s":"","h":131600,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/cours-design/_next/static/chunks/1egqdyf9k_xrm.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/cours-design/_next/static/chunks/1stqvkghznkz7.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"fr","className":"c7DAoW_variable FCh3pq_variable","children":["$","body",null,{"className":"min-h-screen","children":[["$","header",null,{"className":"border-b border-rule","children":["$","div",null,{"className":"mx-auto flex max-w-6xl items-baseline justify-between px-4 py-3 sm:px-6","children":[["$","$L3",null,{"href":"/","className":"font-display text-lg no-underline","children":"Histoire du design"}],["$","nav",null,{"className":"flex items-baseline gap-4 font-ui text-xs text-ink-2","children":[["$","$L3",null,{"href":"/cours/","className":"hidden hover:text-accent sm:inline","children":"Cours"}],["$","$L3",null,{"href":"/sortie/","className":"hidden hover:text-accent sm:inline","children":"Sortie"}],["$","$L3",null,{"href":"/carnet/","className":"hidden hover:text-accent sm:inline","children":"Carnet"}],false]}]]}]}],["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}],["$","$L6",null,{}],["$","$L7",null,{}]]}]}]]}],"p":false,"v":null},"c":"$Q8"},"h":{"r":["$","$1","h",{"children":[null,["$","$L10",null,{"children":"$L11"}],["$","$L13",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$d",null,{"name":"Next.Metadata","children":"$L14"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$15",[["$","link","0",{"rel":"stylesheet","href":"/cours-design/_next/static/chunks/1egqdyf9k_xrm.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"luOLO0CYXTT45c23YtOcA"}
+9:C
+16:T112f,<h2 id="machines-et-procedes">Machines et procédés</h2>
+<ul>
+<li><strong class="label label-conteste">Contesté</strong> : le placage coupé à la machine. Marc Isambard Brunel
+obtiendrait un brevet de coupe de placage en 1806 avec une scie circulaire à
+vapeur (une source), alors qu&#39;un autre site cite une scie française
+en 1805. Le placage tranché par déroulage est une autre étape. Les
+ébénistes ne l&#39;acceptent pas tous. Sources :
+<a href="https://www.antiquebox.org/veneer/" target="_blank" rel="noreferrer">Antique Box</a>,
+<a href="https://www.djo.org.uk/household-words/volume-vi/page-542.html" target="_blank" rel="noreferrer">Household Words</a>.</li>
+<li><strong class="label label-partiel">Partiel</strong> : la vapeur appliquée au mobilier. Le moulage à la vapeur de
+Jennens (brevet de 1847) est un cas précis, voir ci-dessous.</li>
+<li><strong class="label label-partiel">Partiel</strong> : la scie mécanique. Les scieries à scie circulaire mues à la
+vapeur apparaissent au début du XIXe siècle, la scie à ruban se répand vers
+le milieu du siècle ou après. Les sources parlent des scieries, pas des
+ateliers de meubles. Source :
+<a href="https://www.wvencyclopedia.org/entries/166" target="_blank" rel="noreferrer">e-WV</a>.</li>
+</ul>
+<h2 id="materiaux">Matériaux</h2>
+<ul>
+<li><strong class="label label-corrige">Corrigé</strong> : le papier mâché laqué n&#39;est pas né vers 1850. L&#39;industrie
+anglaise date du brevet d&#39;Henry Clay à Birmingham en 1772. Jennens et
+Bettridge reprennent l&#39;atelier de Clay en 1816, brevettent l&#39;incrustation de
+nacre en 1825 et le moulage à la vapeur en 1847. Ils sont récompensés à
+l&#39;exposition de 1851 (le V&amp;A a une chaise à dossier ballon d&#39;environ
+1850). L&#39;industrie décline dans les années 1860. Sources :
+<a href="https://gracesguide.co.uk/Jennens,_Bettridge_and_Sons" target="_blank" rel="noreferrer">Grace&#39;s Guide</a>,
+<a href="https://sites.udel.edu/materialmatters/?p=4929" target="_blank" rel="noreferrer">Winterthur</a>. Un apogée
+dans les années 1830 n&#39;est pas attesté.</li>
+<li><strong class="label label-partiel">Partiel</strong> : la fonte. Coalbrookdale vend des sièges de jardin en fonte dans
+ses catalogues dès les années 1830 (V&amp;A). Le siège « Convolvulus » serait le
+premier modèle déposé, en 1842, et la firme serait en 1846 le premier
+fondeur du monde, deux affirmations de marchands. Voir
+<a href="/cours-design/materiaux/">Matériaux et procédés</a>.
+Source : <a href="https://collections.vam.ac.uk/item/O380051" target="_blank" rel="noreferrer">V&amp;A</a>.</li>
+<li><strong class="label label-recoupe">Recoupé</strong> : le bois courbé de Thonet, voir <a href="/cours-design/materiaux/">Matériaux et procédés</a>.</li>
+</ul>
+<h2 id="historicisme">Historicisme</h2>
+<ul>
+<li><strong class="label label-recoupe">Recoupé</strong> : les styles historiques se succèdent et se mêlent, la « bataille
+des styles » des années 1830 à la fin du siècle. Renaissance et néogothique
+sont jugés masculins (salle à manger), le néo-rococo féminin (salon). Le
+marché est une classe moyenne en expansion, avec le salon assorti comme
+achat standard.</li>
+<li><strong class="label label-partiel">Partiel</strong> : sources de marchands et d&#39;un site de palais suédois. Aucune
+définition savante de « historicisme » n&#39;a été trouvée. « Le style devient
+une marchandise » est une lecture de synthèse. Source :
+<a href="https://kungligaslotten.se/english/articles-movies-360/royal-palaces/2021-03-26-a-history-of-style---19th-century.html" target="_blank" rel="noreferrer">Kungliga slotten</a>.</li>
+</ul>
+<h2 id="lien">Lien</h2>
+<ul>
+<li>Ce module mène directement à 1851, voir <a href="/cours-design/partie-0/">Partie 0</a>.</li>
+</ul>
+<h2 id="acteurs-cles">Acteurs clés</h2>
+<p>Tirés des faits ci-dessus, sans ajout.</p>
+<ul>
+<li>Henry Clay, Birmingham : le brevet du papier mâché (1772). Jennens et
+Bettridge : leur essor au XIXe siècle.</li>
+<li>Marc Isambard Brunel : le placage coupé à la machine (attribution
+contestée).</li>
+<li>Coalbrookdale, Angleterre : les sièges de jardin en fonte.</li>
+<li>Christopher Dresser : le banc « Medieval » en fonte, catalogue de 1875.</li>
+<li>Michael Thonet : le bois courbé, voir <a href="/cours-design/materiaux/">Matériaux et procédés</a>.</li>
+</ul>
+b:["$","main",null,{"className":"mx-auto max-w-6xl px-4 pb-24 sm:px-6","children":[["$","header",null,{"className":"pt-12 pb-8 sm:pt-16","children":[["$","p",null,{"className":"font-ui text-xs uppercase tracking-[0.18em] text-ink-2","children":["Partie 1"," · Module 3"]}],["$","h1",null,{"className":"mt-3 max-w-4xl font-display text-[clamp(2.4rem,1.5rem+4vw,4.8rem)] font-light leading-[1.02] tracking-[-0.02em]","children":"Révolution industrielle et historicisme"}],null,["$","div",null,{"className":"mt-6 space-y-2","children":[["$","ul",null,{"className":"flex flex-wrap gap-x-3 gap-y-1 font-ui text-xs text-ink-2","children":[["$","li","recoupe",{"className":"flex items-center gap-1.5","title":"Recoupé","children":[["$","span",null,{"className":"dot-recoupe inline-block h-2 w-2 rounded-full","aria-hidden":true}],2," ","recoupé"]}],["$","li","corrige",{"className":"flex items-center gap-1.5","title":"Corrigé","children":[["$","span",null,{"className":"dot-corrige inline-block h-2 w-2 rounded-full","aria-hidden":true}],1," ","corrigé"]}],["$","li","conteste",{"className":"flex items-center gap-1.5","title":"Contesté","children":[["$","span",null,{"className":"dot-conteste inline-block h-2 w-2 rounded-full","aria-hidden":true}],1," ","contesté"]}],["$","li","partiel",{"className":"flex items-center gap-1.5","title":"Partiel","children":[["$","span",null,{"className":"dot-partiel inline-block h-2 w-2 rounded-full","aria-hidden":true}],4," ","partiel"]}]]}],["$","p",null,{"className":"max-w-3xl font-ui text-xs leading-relaxed text-ink-2","dangerouslySetInnerHTML":{"__html":"État : donné à l&#39;oral. Fact check du 14 novembre 2026 reporté ci-dessous, avec des dates précisées et plusieurs points contestés. Légende des étiquettes dans <a href=\"SPEC.md\" target=\"_blank\" rel=\"noreferrer\">SPEC.md</a>."}}]]}]]}],["$","div",null,{"className":"grid gap-10 lg:grid-cols-[220px_minmax(0,1fr)]","children":[["$","nav",null,{"aria-label":"Sections","className":"hidden lg:block","children":["$","div",null,{"className":"sticky top-6 border-t border-rule pt-4","children":[["$","p",null,{"className":"font-ui text-[11px] font-semibold uppercase tracking-wide text-ink-2","children":"Dans cette note"}],["$","ol",null,{"className":"mt-3 space-y-2 font-ui text-sm","children":[["$","li","machines-et-procedes",{"children":["$","a",null,{"href":"#machines-et-procedes","className":"text-ink-2 no-underline hover:text-accent","children":"Machines et procédés"}]}],["$","li","materiaux",{"children":["$","a",null,{"href":"#materiaux","className":"text-ink-2 no-underline hover:text-accent","children":"Matériaux"}]}],["$","li","historicisme",{"children":["$","a",null,{"href":"#historicisme","className":"text-ink-2 no-underline hover:text-accent","children":"Historicisme"}]}],["$","li","lien",{"children":["$","a",null,{"href":"#lien","className":"text-ink-2 no-underline hover:text-accent","children":"Lien"}]}],["$","li","acteurs-cles",{"children":["$","a",null,{"href":"#acteurs-cles","className":"text-ink-2 no-underline hover:text-accent","children":"Acteurs clés"}]}]]}],["$","div",null,{"className":"mt-8","children":["$","ul",null,{"className":"flex flex-wrap gap-2","children":[["$","li","recoupe",{"children":["$","strong",null,{"className":"label label-recoupe","children":"Recoupé"}]}],["$","li","corrige",{"children":["$","strong",null,{"className":"label label-corrige","children":"Corrigé"}]}],["$","li","conteste",{"children":["$","strong",null,{"className":"label label-conteste","children":"Contesté"}]}],["$","li","partiel",{"children":["$","strong",null,{"className":"label label-partiel","children":"Partiel"}]}],["$","li","memoire",{"children":["$","strong",null,{"className":"label label-memoire","children":"De mémoire, à recouper"}]}],["$","li","nontrouve",{"children":["$","strong",null,{"className":"label label-nontrouve","children":"Non trouvé"}]}]]}]}]]}]}],["$","article",null,{"className":"prose-note min-w-0 max-w-[42rem]","dangerouslySetInnerHTML":{"__html":"$16"}}]]}],"$L17"]}]
+17:["$","nav",null,{"aria-label":"Notes voisines","className":"mt-20 grid gap-4 border-t border-rule pt-6 sm:grid-cols-2","children":[["$","$L3",null,{"href":"/module-2","className":"group","children":[["$","span",null,{"className":"font-ui text-xs text-ink-2","children":["← ","Module 2"]}],["$","span",null,{"className":"block font-display text-xl group-hover:text-accent","children":"Baroque, Rococo, Néoclassicisme"}]]}],["$","$L3",null,{"href":"/japon","className":"group sm:text-right","children":[["$","span",null,{"className":"font-ui text-xs text-ink-2","children":["Module"," →"]}],["$","span",null,{"className":"block font-display text-xl group-hover:text-accent","children":"Japon"}]]}]]}]
+11:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f6f2ea","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#17150f","media":"(prefers-color-scheme: dark)"}]]
+18:I[27201,["$2"],"IconMark"]
+e:null
+14:[["$","title","0",{"children":"Révolution industrielle et historicisme, Histoire du design"}],["$","meta","1",{"name":"description","content":"Cours d'histoire du design, du mobilier et des arts décoratifs, de 1851 à aujourd'hui."}],["$","link","2",{"rel":"manifest","href":"/cours-design/manifest.webmanifest","crossOrigin":"$undefined"}],["$","meta","3",{"name":"robots","content":"noindex, nofollow"}],["$","meta","4",{"name":"mobile-web-app-capable","content":"yes"}],["$","meta","5",{"name":"apple-mobile-web-app-title","content":"Design"}],["$","meta","6",{"name":"apple-mobile-web-app-status-bar-style","content":"default"}],["$","link","7",{"rel":"icon","href":"/cours-design/icons/icon-192.png"}],["$","link","8",{"rel":"apple-touch-icon","href":"/cours-design/icons/icon-192.png"}],["$","$L18","9",{}]]

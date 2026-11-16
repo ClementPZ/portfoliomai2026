@@ -176,7 +176,8 @@ export type ProjectId =
   | "making-of"
   | "interior-design"
   | "remarkable-calendar-sync"
-  | "days";
+  | "days"
+  | "cours-design";
 
 export type RecentProject = {
   id: ProjectId;
@@ -207,7 +208,7 @@ export type RecentProject = {
 // ont leur grande carte (Builder, SpotA), puis Days seul sur sa ligne (voir
 // SideProjects.tsx). L'appartement (interior-design), Music et reMarkable sont
 // retirés de la home, leurs pages et leurs données restent.
-export const sideProjectIds: ProjectId[] = ["builder-flow", "spota", "days"];
+export const sideProjectIds: ProjectId[] = ["builder-flow", "spota", "days", "cours-design"];
 
 export const recentProjects: RecentProject[] = [
   {
@@ -322,6 +323,18 @@ export const recentProjects: RecentProject[] = [
     accent2: "#0b0e17",
     link: "/days",
     appStore: "https://apps.apple.com/app/id6816046229",
+  },
+  // Couleurs = l'identite de l'app (globals.css du site du cours) : la terre
+  // cuite de l'accent sur le papier sombre du mode nuit. L'app est un export
+  // statique copie dans public/cours-design, servi par les rewrites de next.config.ts.
+  {
+    id: "cours-design",
+    name: "Histoire du design",
+    status: "live",
+    tags: ["Next.js", "PWA", "Offline"],
+    accent: "#9b3d1f",
+    accent2: "#17150f",
+    link: "/cours-design",
   },
 ];
 

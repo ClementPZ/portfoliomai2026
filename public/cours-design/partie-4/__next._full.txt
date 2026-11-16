@@ -1,0 +1,281 @@
+1:"$Sreact.fragment"
+2:"/cours-design/_next/static/chunks/1stqvkghznkz7.js"
+3:I[22016,["$2"],""]
+4:I[39756,["$2"],"default"]
+5:I[37457,["$2"],"default"]
+6:I[16632,["$2"],"default"]
+7:I[74614,["$2"],"default"]
+c:I[97367,["$2"],"OutletBoundary"]
+d:"$Sreact.suspense"
+f:"ViewportBoundary"
+10:I[97367,["$2"],"$f"]
+12:"MetadataBoundary"
+13:I[97367,["$2"],"$12"]
+15:I[68027,["$2"],"default",1]
+:HL["/cours-design/_next/static/chunks/1egqdyf9k_xrm.css","style"]
+:HL["/cours-design/_next/static/media/7015758c94fe7945-s.p.0ggqn9ig56u4s.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/cours-design/_next/static/media/7c42b85337e0c4bb-s.p.012bmydply3go.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+9:X
+a:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lb",null,["$","$Lc",null,{"children":["$","$d",null,{"name":"Next.MetadataOutlet","children":"$@e"}]}]]}],"p":false,"v":null}}]]
+8:[["children",{"s":{"n":"slug","t":"d","k":"partie-4","s":["carnet","cours","images","sortie"]},"h":66048,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$9"},"c":"$Qa"}]]
+0:{"P":null,"c":["","partie-4",""],"q":"","i":false,"t":{"t":{"s":"","h":131600,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/cours-design/_next/static/chunks/1egqdyf9k_xrm.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/cours-design/_next/static/chunks/1stqvkghznkz7.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"fr","className":"c7DAoW_variable FCh3pq_variable","children":["$","body",null,{"className":"min-h-screen","children":[["$","header",null,{"className":"border-b border-rule","children":["$","div",null,{"className":"mx-auto flex max-w-6xl items-baseline justify-between px-4 py-3 sm:px-6","children":[["$","$L3",null,{"href":"/","className":"font-display text-lg no-underline","children":"Histoire du design"}],["$","nav",null,{"className":"flex items-baseline gap-4 font-ui text-xs text-ink-2","children":[["$","$L3",null,{"href":"/cours/","className":"hidden hover:text-accent sm:inline","children":"Cours"}],["$","$L3",null,{"href":"/sortie/","className":"hidden hover:text-accent sm:inline","children":"Sortie"}],["$","$L3",null,{"href":"/carnet/","className":"hidden hover:text-accent sm:inline","children":"Carnet"}],false]}]]}]}],["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}],["$","$L6",null,{}],["$","$L7",null,{}]]}]}]]}],"p":false,"v":null},"c":"$Q8"},"h":{"r":["$","$1","h",{"children":[null,["$","$L10",null,{"children":"$L11"}],["$","$L13",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$d",null,{"name":"Next.Metadata","children":"$L14"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$15",[["$","link","0",{"rel":"stylesheet","href":"/cours-design/_next/static/chunks/1egqdyf9k_xrm.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"luOLO0CYXTT45c23YtOcA"}
+9:C
+b:["$","main",null,{"className":"mx-auto max-w-6xl px-4 pb-24 sm:px-6","children":[["$","header",null,{"className":"pt-12 pb-8 sm:pt-16","children":[["$","p",null,{"className":"font-ui text-xs uppercase tracking-[0.18em] text-ink-2","children":["Partie 4",""]}],["$","h1",null,{"className":"mt-3 max-w-4xl font-display text-[clamp(2.4rem,1.5rem+4vw,4.8rem)] font-light leading-[1.02] tracking-[-0.02em]","children":"Aujourd'hui, de 1988 à 2026"}],["$","p",null,{"className":"mt-6 max-w-3xl border-l-2 border-accent pl-4 text-lg leading-relaxed sm:text-xl","children":[["$","span",null,{"className":"font-ui text-[11px] font-semibold uppercase tracking-wide text-accent","children":"Fil rouge "}],["$","span",null,{"dangerouslySetInnerHTML":{"__html":"après Memphis, plus de style dominant. Le design se lit par lignes qui coexistent, l&#39;idée (Pays-Bas), la nouvelle industrie, l&#39;ordinaire, le numérique, et la matière durable, jusqu&#39;à la loi européenne de 2025."}}]]}],["$","div",null,{"className":"mt-6 space-y-2","children":[["$","ul",null,{"className":"flex flex-wrap gap-x-3 gap-y-1 font-ui text-xs text-ink-2","children":[["$","li","recoupe",{"className":"flex items-center gap-1.5","title":"Recoupé","children":[["$","span",null,{"className":"dot-recoupe inline-block h-2 w-2 rounded-full","aria-hidden":true}],20," ","recoupé"]}],["$","li","conteste",{"className":"flex items-center gap-1.5","title":"Contesté","children":[["$","span",null,{"className":"dot-conteste inline-block h-2 w-2 rounded-full","aria-hidden":true}],7," ","contesté"]}],["$","li","partiel",{"className":"flex items-center gap-1.5","title":"Partiel","children":[["$","span",null,{"className":"dot-partiel inline-block h-2 w-2 rounded-full","aria-hidden":true}],6," ","partiel"]}]]}],["$","p",null,{"className":"max-w-3xl font-ui text-xs leading-relaxed text-ink-2","dangerouslySetInnerHTML":{"__html":"État : recherché le 14 novembre 2026, complété le même jour (chaise Endless, date ESPR, marché, régions hors Europe et Japon) et le 15 novembre (Inde, Moyen-Orient, Mexique, Afrique du Sud), à donner à l&#39;oral. Légende des étiquettes dans <a href=\"SPEC.md\" target=\"_blank\" rel=\"noreferrer\">SPEC.md</a>."}}]]}]]}],["$","div",null,{"className":"grid gap-10 lg:grid-cols-[220px_minmax(0,1fr)]","children":[["$","nav",null,{"aria-label":"Sections","className":"hidden lg:block","children":["$","div",null,{"className":"sticky top-6 border-t border-rule pt-4","children":[["$","p",null,{"className":"font-ui text-[11px] font-semibold uppercase tracking-wide text-ink-2","children":"Dans cette note"}],["$","ol",null,{"className":"mt-3 space-y-2 font-ui text-sm","children":[["$","li","1-l-39-idee-avant-la-forme-le-design-neerlandais-des-annees-90",{"children":["$","a",null,{"href":"#1-l-39-idee-avant-la-forme-le-design-neerlandais-des-annees-90","className":"text-ink-2 no-underline hover:text-accent","children":"1. L'idée avant la forme, le design néerlandais des années 90"}]}],["$","li","2-la-nouvelle-industrie-les-editeurs-et-les-procedes",{"children":["$","a",null,{"href":"#2-la-nouvelle-industrie-les-editeurs-et-les-procedes","className":"text-ink-2 no-underline hover:text-accent","children":"2. La nouvelle industrie, les éditeurs et les procédés"}]}],["$","li","3-l-39-ordinaire",{"children":["$","a",null,{"href":"#3-l-39-ordinaire","className":"text-ink-2 no-underline hover:text-accent","children":"3. L'ordinaire"}]}],["$","li","4-le-numerique",{"children":["$","a",null,{"href":"#4-le-numerique","className":"text-ink-2 no-underline hover:text-accent","children":"4. Le numérique"}]}],["$","li","5-la-matiere-durable",{"children":["$","a",null,{"href":"#5-la-matiere-durable","className":"text-ink-2 no-underline hover:text-accent","children":"5. La matière durable"}]}],["$","li","hors-des-cinq-lignes-le-marche-collection-acces-reedition",{"children":["$","a",null,{"href":"#hors-des-cinq-lignes-le-marche-collection-acces-reedition","className":"text-ink-2 no-underline hover:text-accent","children":"Hors des cinq lignes, le marché : collection, accès, réédition"}]}],"$L16","$L17","$L18","$L19"]}],"$L1a"]}]}],"$L1b"]}],"$L1c"]}]
+16:["$","li","hors-d-39-europe-et-du-japon",{"children":["$","a",null,{"href":"#hors-d-39-europe-et-du-japon","className":"text-ink-2 no-underline hover:text-accent","children":"Hors d'Europe et du Japon"}]}]
+17:["$","li","ce-qui-manque-encore",{"children":["$","a",null,{"href":"#ce-qui-manque-encore","className":"text-ink-2 no-underline hover:text-accent","children":"Ce qui manque encore"}]}]
+18:["$","li","fil-rouge-studio",{"children":["$","a",null,{"href":"#fil-rouge-studio","className":"text-ink-2 no-underline hover:text-accent","children":"Fil rouge studio"}]}]
+19:["$","li","acteurs-cles",{"children":["$","a",null,{"href":"#acteurs-cles","className":"text-ink-2 no-underline hover:text-accent","children":"Acteurs clés"}]}]
+1a:["$","div",null,{"className":"mt-8","children":["$","ul",null,{"className":"flex flex-wrap gap-2","children":[["$","li","recoupe",{"children":["$","strong",null,{"className":"label label-recoupe","children":"Recoupé"}]}],["$","li","corrige",{"children":["$","strong",null,{"className":"label label-corrige","children":"Corrigé"}]}],["$","li","conteste",{"children":["$","strong",null,{"className":"label label-conteste","children":"Contesté"}]}],["$","li","partiel",{"children":["$","strong",null,{"className":"label label-partiel","children":"Partiel"}]}],["$","li","memoire",{"children":["$","strong",null,{"className":"label label-memoire","children":"De mémoire, à recouper"}]}],["$","li","nontrouve",{"children":["$","strong",null,{"className":"label label-nontrouve","children":"Non trouvé"}]}]]}]}]
+1d:T522d,<p>Bornes : la Partie 4 commence en 1988, à la dissolution de Memphis (voir
+<a href="/cours-design/module-9/">Module 9</a>), et va jusqu&#39;en 2026.</p>
+<p>Le découpage en cinq lignes ci-dessous est une proposition de lecture, pas un
+classement trouvé dans une source. Il sert à tenir une période touffue.</p>
+<h2 id="1-l-39-idee-avant-la-forme-le-design-neerlandais-des-annees-90">1. L&#39;idée avant la forme, le design néerlandais des années 90</h2>
+<ul>
+<li><strong class="label label-recoupe">Recoupé</strong> : Droog est fondé en 1993 par le designer Gijs Bakker et
+l&#39;historienne de l&#39;art Renny Ramakers, avec une présentation de jeunes
+designers néerlandais au Salon du meuble de Milan en avril 1993. « Droog »
+veut dire « sec ». Sources :
+<a href="https://www.dezeen.com/2020/06/26/renny-ramakers-droog-interview-friedman-benda-vdf/" target="_blank" rel="noreferrer">Dezeen</a>,
+<a href="https://www.iconeye.com/design/droog-25-years-from-anti-luxury-anti-formal-and-anti-product" target="_blank" rel="noreferrer">Icon</a>.</li>
+<li><strong class="label label-recoupe">Recoupé</strong> : la commode « You Can&#39;t Lay Down Your Memory » de Tejo Remy,
+faite de tiroirs récupérés dans des caissons d&#39;érable et tenus par une
+sangle, datée de 1991 par le MoMA, présentée par Droog en 1993, comme sa
+chaise Rag et sa lampe Milk Bottle. Source :
+<a href="https://production-gcp.moma.org/collection/works/3578" target="_blank" rel="noreferrer">MoMA</a>.</li>
+<li><strong class="label label-recoupe">Recoupé</strong> : la Knotted Chair de Marcel Wanders (1996), issue du projet Dry
+Tech avec la faculté d&#39;aéronautique de Delft (1995). Une corde à âme de
+carbone et fibre d&#39;aramide nouée à la main en filet, imprégnée de résine
+époxy puis séchée suspendue, 1,4 kg. Éditée ensuite par Cappellini.
+Source : <a href="https://www.moma.org/interactives/exhibitions/1996/dutch_design/pages/page36.html" target="_blank" rel="noreferrer">MoMA</a>.</li>
+</ul>
+<h2 id="2-la-nouvelle-industrie-les-editeurs-et-les-procedes">2. La nouvelle industrie, les éditeurs et les procédés</h2>
+<ul>
+<li><strong class="label label-recoupe">Recoupé</strong> : la Louis Ghost de Philippe Starck pour Kartell (2002), un
+fauteuil Louis XV ou XVI réinterprété d&#39;une seule pièce de polycarbonate
+transparent moulé par injection, empilable par six. Source :
+<a href="https://www.kartell.com/ro/en/kteu/shop/product/louis-ghost/karg4852b4" target="_blank" rel="noreferrer">Kartell</a>
+(fabricant).</li>
+<li><strong class="label label-recoupe">Recoupé</strong> : la Chair One de Konstantin Grcic pour Magis, assise en aluminium
+moulé sous pression faite de petites faces triangulaires ajourées.
+<strong class="label label-conteste">Contesté</strong> : la date, 2002 (V&amp;A), 2003 ou 2004. Sources :
+<a href="https://collections.vam.ac.uk/item/O133081/chair-one-chair-grcic-konstantin" target="_blank" rel="noreferrer">V&amp;A</a>,
+<a href="https://www.artic.edu/artworks/201566/chair-one" target="_blank" rel="noreferrer">Art Institute of Chicago</a>.</li>
+<li><strong class="label label-recoupe">Recoupé</strong> : le canapé Polder de Hella Jongerius pour Vitra, lancé à Milan en
+2005, asymétrique, fait de tissus et de couleurs mêlés. Jongerius disait ne
+pas aimer les canapés. Source :
+<a href="https://www.vitra.com/en-ca/magazine/details/original-polder-sofa" target="_blank" rel="noreferrer">Vitra</a>.</li>
+<li><strong class="label label-recoupe">Recoupé</strong> : la chaise Vegetal de Ronan et Erwan Bouroullec pour Vitra,
+dessinée en 2008, lancée à Milan en 2009, après quatre ans de prototypes
+et d&#39;étude du moulage par injection. Coque en branches entrelacées en
+polyamide renforcé de fibres, intérieur et extérieur, empilable. Sources :
+<a href="https://www.cooperhewitt.org/2020/02/20/vegetal-chair" target="_blank" rel="noreferrer">Cooper Hewitt</a>,
+<a href="https://www.basf.com/ru/ru/media/news-releases/2009/04/p-09-210.html" target="_blank" rel="noreferrer">BASF</a>.</li>
+</ul>
+<h2 id="3-l-39-ordinaire">3. L&#39;ordinaire</h2>
+<ul>
+<li><strong class="label label-recoupe">Recoupé</strong> : l&#39;exposition « Super Normal » de Jasper Morrison et Naoto
+Fukasawa, Axis Gallery, Tokyo, du 9 juin au 2 juillet 2006, environ 200
+objets ordinaires ou anonymes (204 dans le catalogue de Lars Müller), dont
+une cafetière Bialetti et un tabouret d&#39;Aalto, puis Londres et Milan.
+Sources : <a href="https://jaspermorrison.com/exhibitions/2000-2009/super-normal" target="_blank" rel="noreferrer">Jasper Morrison</a>,
+<a href="https://www.tokyoartbeat.com/en/events/-/2006/D351" target="_blank" rel="noreferrer">Tokyo Art Beat</a>.
+Un retour aux objets sans effet, l&#39;inverse de Memphis.</li>
+</ul>
+<h2 id="4-le-numerique">4. Le numérique</h2>
+<ul>
+<li><strong class="label label-recoupe">Recoupé</strong> : la Bone Chair de Joris Laarman (2006), dessinée avec un logiciel
+d&#39;optimisation conçu pour les pièces de châssis automobile, qui imite la
+croissance de l&#39;os. Elle n&#39;est pas imprimée en 3D : elle est coulée d&#39;une
+pièce dans un moule en céramique imprimé en 3D, perdu au démoulage.
+Montrée à Milan en 2007 puis au MoMA en 2008 (« Design and the Elastic
+Mind »). Sources : <a href="https://cdn.rijksmuseum.nl/en/collection/BK-2011-49" target="_blank" rel="noreferrer">Rijksmuseum</a>,
+<a href="https://production-gcp.moma.org/collection/works/110207" target="_blank" rel="noreferrer">MoMA</a>.</li>
+<li><strong class="label label-recoupe">Recoupé</strong> : la chaise Endless de Dirk Vander Kooij, projet de diplôme de la
+Design Academy Eindhoven. Un bras robot reprogrammé extrude un seul fil
+continu de plastique fondu, recyclé de vieux réfrigérateurs broyés et
+teintés, couche après couche, en trois heures environ. Prix Dutch Design
+Award 2011. <strong class="label label-conteste">Contesté</strong> : la date, 2010 (Domus) ou 2011 (portfolio du
+designer). Sources :
+<a href="https://www.domusweb.it/en/news/2010/11/22/endless-chair-by-dirk-van-der-kooij.html" target="_blank" rel="noreferrer">Domus</a>,
+<a href="https://dutchdesignawards.nl/en/gallery/endless" target="_blank" rel="noreferrer">Dutch Design Awards</a>.</li>
+</ul>
+<h2 id="5-la-matiere-durable">5. La matière durable</h2>
+<ul>
+<li><strong class="label label-recoupe">Recoupé</strong> : la chaise 111 Navy d&#39;Emeco avec Coca-Cola, présentée à Milan en
+2010, en PET recyclé de bouteilles (au moins 111 à l&#39;origine, environ 170
+aujourd&#39;hui selon Emeco). <strong class="label label-conteste">Contesté</strong> : la part de PET recyclé (60 ou 65 %,
+avec de la fibre de verre). Les « première chaise » sont du discours de
+marque. Sources : <a href="https://investors.coca-colacompany.com/news-events/press-releases/detail/154/coca-cola-and-emeco-create-one-of-a-kind-chair-made-from-111-recycled-plastic-bottles" target="_blank" rel="noreferrer">Coca-Cola</a>,
+<a href="https://emeco.net/about/sustainability/recycled-pet" target="_blank" rel="noreferrer">Emeco</a>.</li>
+<li><strong class="label label-partiel">Partiel</strong> : le mycélium (réseau de champignon) lié à des déchets agricoles
+donne des prototypes de mobilier compostable, Tom Dixon avec Magical
+Mushroom Company, Eric Klarenbeek avec une chaise imprimée en mycélium et
+paille, l&#39;université du Michigan depuis 2021. Ce sont des prototypes, pas
+une production. Sources :
+<a href="https://www.scientificamerican.com/blog/guest-blog/making-furniture-from-fungi/" target="_blank" rel="noreferrer">Scientific American</a>,
+<a href="https://taubmancollege.umich.edu/project/mycelium-based-composite-furniture-prototypes" target="_blank" rel="noreferrer">Taubman College</a>.</li>
+<li><strong class="label label-recoupe">Recoupé</strong> : le règlement européen sur l&#39;écoconception des produits durables
+(ESPR). La Commission adopte son premier plan de travail 2025-2030 le
+16 avril 2025 (communication COM(2025) 187). Le mobilier, matelas compris,
+y figure parmi les produits prioritaires. 2028 est l&#39;année indicative pour
+finir l&#39;étude du mobilier et adopter ses règles, pas une date
+d&#39;application. Être dans le plan ne rend pas le passeport numérique des
+produits obligatoire : une étude d&#39;impact décidera des exigences et du
+calendrier. Les dates de juin et juillet 2025 vues ailleurs sont celles
+d&#39;articles qui en parlent. Sources :
+<a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52025DC0187" target="_blank" rel="noreferrer">EUR-Lex</a>,
+<a href="https://single-market-economy.ec.europa.eu/single-market/digital-product-passport/economic-operators_en" target="_blank" rel="noreferrer">Commission, passeport numérique</a>,
+<a href="https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_25_1071/IP_25_1071_EN.pdf" target="_blank" rel="noreferrer">Commission, communiqué</a>.</li>
+</ul>
+<h2 id="hors-des-cinq-lignes-le-marche-collection-acces-reedition">Hors des cinq lignes, le marché : collection, accès, réédition</h2>
+<p>Ajouté le 14 novembre 2026. Ces faits ne forment pas une sixième ligne
+validée. Décision du 15 novembre 2026 : ils restent à part des cinq lignes,
+comme complément.</p>
+<ul>
+<li><strong class="label label-recoupe">Recoupé</strong> : Design Miami est fondé en 2005 par le promoteur et collectionneur
+Craig Robins avec Ambra Medda, directrice jusqu&#39;en 2010. Première édition
+sous le nom « Design.05 », avec 12 galeries, puis Bâle dès juin 2006.
+Aujourd&#39;hui deux éditions par an, Miami Beach et Paris. C&#39;est la foire du
+design de collection, la pièce unique ou en petite série vendue comme une
+œuvre. Sources : <a href="https://designmiami.com/about-us" target="_blank" rel="noreferrer">Design Miami</a>,
+<a href="https://en.wikipedia.org/wiki/Design_Miami" target="_blank" rel="noreferrer">Wikipédia</a>,
+<a href="https://www.domusweb.it/en/design/gallery/2025/12/01/design-miami-story-interview.html" target="_blank" rel="noreferrer">Domus</a>.</li>
+<li><strong class="label label-recoupe">Recoupé</strong> : HAY est fondé à Copenhague en 2002 par Mette et Rolf Hay, venus
+de Gubi, pour éditer du design contemporain à des prix plus accessibles.
+<strong class="label label-conteste">Contesté</strong> : l&#39;entrée de Herman Miller au capital, 33 % en 2018 selon une
+source, majoritaire selon d&#39;autres. Sources :
+<a href="https://www.dwr.com/designer-hay-design-team?lang=en_US" target="_blank" rel="noreferrer">DWR</a>,
+<a href="https://www.dwell.com/article/hay-phaidon-book-mette-and-rolf-hay-5a2d1bbb-cdbe18b1" target="_blank" rel="noreferrer">Dwell</a>.</li>
+<li><strong class="label label-partiel">Partiel</strong> : la vague des rééditions. Dezeen parle en 2016 d&#39;un essor des
+rééditions, des modernistes danois à Le Corbusier. Carl Hansen &amp; Søn dit
+qu&#39;environ 10 à 15 % de ses produits sont des rééditions. Gubi et
+&amp;Tradition rééditent aussi. Aucune source ne chiffre la vague sur la
+décennie. Sources :
+<a href="https://www.dezeen.com/2016/12/07/ten-best-classic-furniture-design-reissues-2016-review/" target="_blank" rel="noreferrer">Dezeen 2016</a>,
+<a href="https://www.dezeen.com/2018/06/02/danish-design-midcentury-furniture-reissues/" target="_blank" rel="noreferrer">Dezeen 2018</a>.</li>
+<li><strong class="label label-partiel">Partiel</strong> : le fauteuil Roly-Poly de Faye Toogood, dessiné en 2014, d&#39;abord
+fait en petites séries de fibre de verre à partir d&#39;un modèle en argile,
+puis édité par Driade en polyéthylène rotomoulé, pour l&#39;intérieur et
+l&#39;extérieur. La date de 2018 pour Driade vient d&#39;une seule source.
+Sources : <a href="https://architonic.com/en/product/driade-roly-poly/1564013" target="_blank" rel="noreferrer">Architonic</a>,
+<a href="https://www.viaduct.co.uk/driade-roly-poly-armchair" target="_blank" rel="noreferrer">Viaduct</a> (revendeur).</li>
+</ul>
+<h2 id="hors-d-39-europe-et-du-japon">Hors d&#39;Europe et du Japon</h2>
+<p>Ajouté les 14 et 15 novembre 2026. Neuf repères, pas un panorama. Ce bloc
+reste à part des cinq lignes, comme le marché.</p>
+<ul>
+<li><strong class="label label-recoupe">Recoupé, Australie</strong> : la Lockheed Lounge de Marc Newson (1988), une âme en
+polyester renforcé de fibre de verre couverte de feuilles d&#39;aluminium
+rivetées à l&#39;aveugle. Édition de 10, plus 4 épreuves d&#39;artiste et un
+prototype aux pieds blancs. Elle vient de la LC1, montrée en 1986 à la
+Roslyn Oxley Gallery de Sydney. Les pièces portent la marque « Basecraft
+Sydney », faites pour Pod. <strong class="label label-conteste">Contesté</strong> : la datation de certains
+exemplaires (vers 1990). Sources :
+<a href="https://marc-newson.com/lockheed-lounge/" target="_blank" rel="noreferrer">Marc Newson</a>,
+<a href="https://www.agsa.sa.gov.au/collection-publications/collection/works/lc1-chaise-longue/25368/" target="_blank" rel="noreferrer">AGSA</a>,
+<a href="https://www.phillips.com/detail/marc-newson/87514" target="_blank" rel="noreferrer">Phillips</a>.</li>
+<li><strong class="label label-recoupe">Recoupé, Brésil</strong> : Fernando et Humberto Campana. La chaise
+Favela (1991), faite de chutes de cagettes clouées et collées à la main,
+éditée par Edra. La chaise Vermelha, corde de coton tissée autour d&#39;une
+structure métallique, montrée à Milan et au MoMA en 1998 (« Project 66 »,
+commissaire Paola Antonelli). <strong class="label label-conteste">Contesté</strong> : 1993 ou 1998 pour la Vermelha,
+1993 étant sans doute le début du projet. Fernando Campana meurt en 2022.
+Sources :
+<a href="https://www.architecturalrecord.com/articles/15946-tribute-brazilian-architect-and-designer-fernando-campana-1961-2022" target="_blank" rel="noreferrer">Architectural Record</a>,
+<a href="https://wallpaper.com/design-interiors/fernando-campana-obituary-in-memoriam" target="_blank" rel="noreferrer">Wallpaper</a>.</li>
+<li><strong class="label label-partiel">Partiel, Mali</strong> : Cheick Diallo, architecte et designer installé à Bamako,
+formé à Rouen. Ses sièges sont en métal récupéré tissé à la main de fil de
+pêche en nylon par des artisans formés par son atelier, par exemple le
+fauteuil Dibi (2009). Exposé dans « Africa Remix » (2005) et « Making
+Africa » (2015). Sources de galeries surtout :
+<a href="https://southernguild.com/artists/cheick-diallo" target="_blank" rel="noreferrer">Southern Guild</a>,
+<a href="https://collection.design-museum.de/en/artists/artist/10486/" target="_blank" rel="noreferrer">Vitra Design Museum</a>.</li>
+<li><strong class="label label-recoupe">Recoupé, Chine</strong> : Neri&amp;Hu, l&#39;agence de Lyndon Neri et Rossana Hu, fondée à
+Shanghai en 2004 (2006 selon une source), avec la boutique Design Republic.
+Ils ont leur propre ligne d&#39;objets et dessinent pour des éditeurs
+européens. Ils disent que les designers chinois développent « leur propre
+langage ». Sources :
+<a href="https://stylepark.com/en/designer/neri-hu" target="_blank" rel="noreferrer">Stylepark</a>,
+<a href="https://www.dezeen.com/2018/06/14/lyndon-neri-rossana-hu-chinese-designers-developing-own-language/amp/" target="_blank" rel="noreferrer">Dezeen</a>.</li>
+<li><strong class="label label-recoupe">Recoupé, Inde, le contexte</strong> : le rapport des Eames au gouvernement
+indien (« India Report », 7 avril 1958) conduit à la création du National
+Institute of Design à Ahmedabad en septembre 1961, avec la Fondation Ford et
+la famille Sarabhai. C&#39;est antérieur à 1988, mais c&#39;est le socle de l&#39;école
+indienne. Sources : <a href="https://nid.edu/about/history-of-nid" target="_blank" rel="noreferrer">NID</a>,
+<a href="https://designobserver.com/india-report-april-1958/" target="_blank" rel="noreferrer">Design Observer</a>.</li>
+<li><strong class="label label-recoupe">Recoupé, Inde</strong> : Bijoy Jain et Studio Mumbai, à Mumbai, une équipe
+d&#39;architectes et d&#39;artisans à plein temps (charpentier, tailleur de pierre)
+qui conçoit et fabrique, maquettes et objets faits sur place. Mobilier de
+techniques traditionnelles, édité par la galerie Maniera à Bruxelles.
+<strong class="label label-conteste">Contesté</strong> : la fondation, 1995 (début de la pratique) ou 2005 (adoption
+du nom). Sources :
+<a href="https://fondationcartier.com/en/exhibitions/bijoy-jain-le-souffle-de-larchitecte/introduction-bijoy-jain-studio-mumbai?lang=en" target="_blank" rel="noreferrer">Fondation Cartier</a>,
+<a href="https://www.dezeen.com/2019/05/15/studio-mumbai-maniera-gallery-brussels/amp/" target="_blank" rel="noreferrer">Dezeen</a>.</li>
+<li><strong class="label label-partiel">Partiel, Liban</strong> : Nada Debs ouvre sa première salle d&#39;exposition à
+Beyrouth en 2003, avec un mobilier qui reprend la marqueterie de nacre et la
+sculpture des artisans locaux. La galerie Carwan, fondée en 2010 par Pascale
+Wakim et Nicolas Bellavance-Lecompte, se présente comme la première galerie
+de design contemporain du Moyen-Orient. Sources de 2010 à 2015, état actuel
+non vérifié. Sources :
+<a href="https://ocula.com/artists/studio-nada-debs/" target="_blank" rel="noreferrer">Ocula</a>,
+<a href="https://www.wallpaper.com/design/carwan-gallery-opens-a-permanent-exhibition-space-in-beirut" target="_blank" rel="noreferrer">Wallpaper</a>.</li>
+<li><strong class="label label-recoupe">Recoupé, Mexique</strong> : Fernando Laposse crée en 2015 le Totomoxtle, un
+placage fait de feuilles de maïs mexicain ancien, repassées puis posées en
+marqueterie, pour le mobilier et les murs. La vente soutient les paysans qui
+replantent ces maïs. Sources :
+<a href="https://collections.vam.ac.uk/item/O1727526/totomoxtle-panel-laposse-fernando" target="_blank" rel="noreferrer">V&amp;A</a>,
+<a href="https://www.dezeen.com/2019/05/30/totomoxtle-fernando-laposse-mexico-corn-circular-economy-design/amp/" target="_blank" rel="noreferrer">Dezeen</a>.</li>
+<li><strong class="label label-partiel">Partiel, Afrique du Sud</strong> : Mpho Vackier lance TheUrbanative à
+Johannesburg en 2016, un mobilier inspiré de l&#39;art ndébélé, dont le fauteuil
+Oromo, montré à Milan. Thabisa Mjo dirige Mash.T Design Studio, mobilier et
+luminaires, dont le canapé Noodle, mis au point avec des frites de piscine.
+Les deux sont « Designer of the Year » à 100% Design South Africa en 2019.
+Presse sud-africaine surtout. Sources :
+<a href="https://www.dailymaverick.co.za/article/2019-08-16-defining-the-contemporary-south-african-furniture-design-aesthetic/" target="_blank" rel="noreferrer">Daily Maverick</a>,
+<a href="https://www.houseandgarden.co.za/design/art/women-shaping-design-mpho-vackier-9537896c-93cf-4b20-a40b-976f94542ee8" target="_blank" rel="noreferrer">House and Garden</a>.</li>
+</ul>
+<h2 id="ce-qui-manque-encore">Ce qui manque encore</h2>
+<ul>
+<li>L&#39;édition en ligne et les marques qui vendent en direct : non trouvé.</li>
+<li>L&#39;Amérique latine hors Brésil et Mexique, le Moyen-Orient hors Liban, le
+reste de l&#39;Afrique : non cherchés.</li>
+</ul>
+<h2 id="fil-rouge-studio">Fil rouge studio</h2>
+<ul>
+<li>Matières : tiroirs récupérés, aramide et carbone imprégnés d&#39;époxy,
+polycarbonate, aluminium moulé sous pression, polyamide renforcé, PET
+recyclé, mycélium, plastique de réfrigérateur recyclé, aluminium riveté
+sur fibre de verre, chutes de bois, corde de coton, fil de pêche sur métal
+récupéré, polyéthylène rotomoulé, nacre, feuilles de maïs.</li>
+<li>Procédés : récupération, imprégnation de fibre, moulage par injection en un
+seul moule, moulage sous pression, optimisation logicielle, moule imprimé en
+3D, compostage, extrusion par bras robot, rivetage, tissage à la main,
+rotomoulage, marqueterie, placage végétal.</li>
+<li>Vocabulaire : design conceptuel, éditeur, super normal, optimisation
+topologique, passeport numérique des produits, écoconception, design de
+collection, édition limitée, épreuve d&#39;artiste, réédition.</li>
+</ul>
+<h2 id="acteurs-cles">Acteurs clés</h2>
+<ul>
+<li>Gijs Bakker et Renny Ramakers, Droog, Amsterdam. Tejo Remy, Marcel Wanders.</li>
+<li>Philippe Starck et Kartell, Konstantin Grcic et Magis, Hella Jongerius et
+Ronan et Erwan Bouroullec chez Vitra.</li>
+<li>Jasper Morrison et Naoto Fukasawa : Super Normal.</li>
+<li>Joris Laarman : la Bone Chair. Dirk Vander Kooij : la chaise Endless.</li>
+<li>Emeco et Coca-Cola : la 111 Navy.</li>
+<li>La Commission européenne : l&#39;ESPR.</li>
+<li>Craig Robins et Ambra Medda : Design Miami. Mette et Rolf Hay : HAY. Faye
+Toogood et Driade : le Roly-Poly.</li>
+<li>Marc Newson, Sydney. Fernando et Humberto Campana, Brésil. Cheick Diallo,
+Bamako. Lyndon Neri et Rossana Hu, Shanghai.</li>
+<li>Charles et Ray Eames, le NID, Ahmedabad. Bijoy Jain, Studio Mumbai. Nada
+Debs et la galerie Carwan, Beyrouth. Fernando Laposse, Mexique. Mpho
+Vackier et Thabisa Mjo, Johannesburg.</li>
+</ul>
+1b:["$","article",null,{"className":"prose-note min-w-0 max-w-[42rem]","dangerouslySetInnerHTML":{"__html":"$1d"}}]
+1c:["$","nav",null,{"aria-label":"Notes voisines","className":"mt-20 grid gap-4 border-t border-rule pt-6 sm:grid-cols-2","children":[["$","$L3",null,{"href":"/partie-3","className":"group","children":[["$","span",null,{"className":"font-ui text-xs text-ink-2","children":["← ","Partie 3"]}],["$","span",null,{"className":"block font-display text-xl group-hover:text-accent","children":"Synthèse studio"}]]}],["$","$L3",null,{"href":"/expositions","className":"group sm:text-right","children":[["$","span",null,{"className":"font-ui text-xs text-ink-2","children":["Chapitre transversal"," →"]}],["$","span",null,{"className":"block font-display text-xl group-hover:text-accent","children":"Les expositions universelles"}]]}]]}]
+11:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f6f2ea","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#17150f","media":"(prefers-color-scheme: dark)"}]]
+1e:I[27201,["$2"],"IconMark"]
+e:null
+14:[["$","title","0",{"children":"Aujourd'hui, de 1988 à 2026, Histoire du design"}],["$","meta","1",{"name":"description","content":"Cours d'histoire du design, du mobilier et des arts décoratifs, de 1851 à aujourd'hui."}],["$","link","2",{"rel":"manifest","href":"/cours-design/manifest.webmanifest","crossOrigin":"$undefined"}],["$","meta","3",{"name":"robots","content":"noindex, nofollow"}],["$","meta","4",{"name":"mobile-web-app-capable","content":"yes"}],["$","meta","5",{"name":"apple-mobile-web-app-title","content":"Design"}],["$","meta","6",{"name":"apple-mobile-web-app-status-bar-style","content":"default"}],["$","link","7",{"rel":"icon","href":"/cours-design/icons/icon-192.png"}],["$","link","8",{"rel":"apple-touch-icon","href":"/cours-design/icons/icon-192.png"}],["$","$L1e","9",{}]]

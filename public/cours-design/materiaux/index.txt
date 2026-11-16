@@ -1,0 +1,188 @@
+1:"$Sreact.fragment"
+2:"/cours-design/_next/static/chunks/1stqvkghznkz7.js"
+3:I[22016,["$2"],""]
+4:I[39756,["$2"],"default"]
+5:I[37457,["$2"],"default"]
+6:I[16632,["$2"],"default"]
+7:I[74614,["$2"],"default"]
+c:I[97367,["$2"],"OutletBoundary"]
+d:"$Sreact.suspense"
+f:"ViewportBoundary"
+10:I[97367,["$2"],"$f"]
+12:"MetadataBoundary"
+13:I[97367,["$2"],"$12"]
+15:I[68027,["$2"],"default",1]
+:HL["/cours-design/_next/static/chunks/1egqdyf9k_xrm.css","style"]
+:HL["/cours-design/_next/static/media/7015758c94fe7945-s.p.0ggqn9ig56u4s.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/cours-design/_next/static/media/7c42b85337e0c4bb-s.p.012bmydply3go.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+9:X
+a:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lb",null,["$","$Lc",null,{"children":["$","$d",null,{"name":"Next.MetadataOutlet","children":"$@e"}]}]]}],"p":false,"v":null}}]]
+8:[["children",{"s":{"n":"slug","t":"d","k":"materiaux","s":["carnet","cours","images","sortie"]},"h":66048,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$9"},"c":"$Qa"}]]
+0:{"P":null,"c":["","materiaux",""],"q":"","i":false,"t":{"t":{"s":"","h":131600,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/cours-design/_next/static/chunks/1egqdyf9k_xrm.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/cours-design/_next/static/chunks/1stqvkghznkz7.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"fr","className":"c7DAoW_variable FCh3pq_variable","children":["$","body",null,{"className":"min-h-screen","children":[["$","header",null,{"className":"border-b border-rule","children":["$","div",null,{"className":"mx-auto flex max-w-6xl items-baseline justify-between px-4 py-3 sm:px-6","children":[["$","$L3",null,{"href":"/","className":"font-display text-lg no-underline","children":"Histoire du design"}],["$","nav",null,{"className":"flex items-baseline gap-4 font-ui text-xs text-ink-2","children":[["$","$L3",null,{"href":"/cours/","className":"hidden hover:text-accent sm:inline","children":"Cours"}],["$","$L3",null,{"href":"/sortie/","className":"hidden hover:text-accent sm:inline","children":"Sortie"}],["$","$L3",null,{"href":"/carnet/","className":"hidden hover:text-accent sm:inline","children":"Carnet"}],false]}]]}]}],["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}],["$","$L6",null,{}],["$","$L7",null,{}]]}]}]]}],"p":false,"v":null},"c":"$Q8"},"h":{"r":["$","$1","h",{"children":[null,["$","$L10",null,{"children":"$L11"}],["$","$L13",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$d",null,{"name":"Next.Metadata","children":"$L14"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$15",[["$","link","0",{"rel":"stylesheet","href":"/cours-design/_next/static/chunks/1egqdyf9k_xrm.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"luOLO0CYXTT45c23YtOcA"}
+9:C
+b:["$","main",null,{"className":"mx-auto max-w-6xl px-4 pb-24 sm:px-6","children":[["$","header",null,{"className":"pt-12 pb-8 sm:pt-16","children":[["$","p",null,{"className":"font-ui text-xs uppercase tracking-[0.18em] text-ink-2","children":["Chapitres transversaux",""]}],["$","h1",null,{"className":"mt-3 max-w-4xl font-display text-[clamp(2.4rem,1.5rem+4vw,4.8rem)] font-light leading-[1.02] tracking-[-0.02em]","children":"Matériaux et procédés"}],null,["$","div",null,{"className":"mt-6 space-y-2","children":[["$","ul",null,{"className":"flex flex-wrap gap-x-3 gap-y-1 font-ui text-xs text-ink-2","children":[["$","li","recoupe",{"className":"flex items-center gap-1.5","title":"Recoupé","children":[["$","span",null,{"className":"dot-recoupe inline-block h-2 w-2 rounded-full","aria-hidden":true}],29," ","recoupé"]}],["$","li","conteste",{"className":"flex items-center gap-1.5","title":"Contesté","children":[["$","span",null,{"className":"dot-conteste inline-block h-2 w-2 rounded-full","aria-hidden":true}],1," ","contesté"]}],["$","li","partiel",{"className":"flex items-center gap-1.5","title":"Partiel","children":[["$","span",null,{"className":"dot-partiel inline-block h-2 w-2 rounded-full","aria-hidden":true}],3," ","partiel"]}],["$","li","nontrouve",{"className":"flex items-center gap-1.5","title":"Non trouvé","children":[["$","span",null,{"className":"dot-nontrouve inline-block h-2 w-2 rounded-full","aria-hidden":true}],1," ","non trouvé"]}]]}],["$","p",null,{"className":"max-w-3xl font-ui text-xs leading-relaxed text-ink-2","dangerouslySetInnerHTML":{"__html":"État : un chapitre par matériau ou procédé qui fait révolution, pour apprendre les matières du studio. Les faits viennent des modules, recherchés le 14 novembre 2026, avec quelques recherches propres signalées. Légende des étiquettes dans <a href=\"SPEC.md\" target=\"_blank\" rel=\"noreferrer\">SPEC.md</a>."}}]]}]]}],["$","div",null,{"className":"grid gap-10 lg:grid-cols-[220px_minmax(0,1fr)]","children":[["$","nav",null,{"aria-label":"Sections","className":"hidden lg:block","children":["$","div",null,{"className":"sticky top-6 border-t border-rule pt-4","children":[["$","p",null,{"className":"font-ui text-[11px] font-semibold uppercase tracking-wide text-ink-2","children":"Dans cette note"}],["$","ol",null,{"className":"mt-3 space-y-2 font-ui text-sm","children":[["$","li","bois-courbe-thonet",{"children":["$","a",null,{"href":"#bois-courbe-thonet","className":"text-ink-2 no-underline hover:text-accent","children":"Bois courbé, Thonet"}]}],["$","li","fonte",{"children":["$","a",null,{"href":"#fonte","className":"text-ink-2 no-underline hover:text-accent","children":"Fonte"}]}],["$","li","tube-et-tole-d-39-acier",{"children":["$","a",null,{"href":"#tube-et-tole-d-39-acier","className":"text-ink-2 no-underline hover:text-accent","children":"Tube et tôle d'acier"}]}],["$","li","contreplaque-moule",{"children":["$","a",null,{"href":"#contreplaque-moule","className":"text-ink-2 no-underline hover:text-accent","children":"Contreplaqué moulé"}]}],["$","li","plastiques-et-resines",{"children":["$","a",null,{"href":"#plastiques-et-resines","className":"text-ink-2 no-underline hover:text-accent","children":"Plastiques et résines"}]}],["$","li","aluminium",{"children":["$","a",null,{"href":"#aluminium","className":"text-ink-2 no-underline hover:text-accent","children":"Aluminium"}]}],["$","li","acteurs-cles",{"children":["$","a",null,{"href":"#acteurs-cles","className":"text-ink-2 no-underline hover:text-accent","children":"Acteurs clés"}]}]]}],["$","div",null,{"className":"mt-8","children":["$","ul",null,{"className":"flex flex-wrap gap-2","children":[["$","li","recoupe",{"children":["$","strong",null,{"className":"label label-recoupe","children":"Recoupé"}]}],["$","li","corrige",{"children":["$","strong",null,{"className":"label label-corrige","children":"Corrigé"}]}],["$","li","conteste",{"children":["$","strong",null,{"className":"label label-conteste","children":"Contesté"}]}],["$","li","partiel",{"children":["$","strong",null,{"className":"label label-partiel","children":"Partiel"}]}],["$","li","memoire",{"children":["$","strong",null,{"className":"label label-memoire","children":"De mémoire, à recouper"}]}],"$L16"]}]}]]}]}],"$L17"]}],"$L18"]}]
+16:["$","li","nontrouve",{"children":["$","strong",null,{"className":"label label-nontrouve","children":"Non trouvé"}]}]
+19:T2480,<table>
+<thead>
+<tr>
+<th>Chapitre</th>
+<th>État</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Bois courbé</td>
+<td>Recoupé en partie</td>
+</tr>
+<tr>
+<td>Fonte</td>
+<td>Recoupé en partie, deux points de marchands</td>
+</tr>
+<tr>
+<td>Tube et tôle d&#39;acier</td>
+<td>Recoupé, depuis le module 6</td>
+</tr>
+<tr>
+<td>Contreplaqué moulé</td>
+<td>Recoupé, depuis les modules 5, 7 et le Japon</td>
+</tr>
+<tr>
+<td>Plastiques et résines</td>
+<td>Recoupé en partie, plusieurs sous-sections</td>
+</tr>
+<tr>
+<td>Aluminium</td>
+<td>Recoupé en partie, ajouté en chemin</td>
+</tr>
+</tbody></table>
+<h2 id="bois-courbe-thonet">Bois courbé, Thonet</h2>
+<ul>
+<li><strong class="label label-recoupe">Recoupé</strong> : en 1851, Thonet expose deux fauteuils, six chaises, quatre
+tables et deux étagères, en partie faits à la main. Source :
+<a href="https://www.vam.ac.uk/articles/thonet-and-the-invention-of-bentwood-furniture" target="_blank" rel="noreferrer">V&amp;A</a>.
+<strong class="label label-conteste">Contesté</strong> : la médaille (bronze ou « prize medal »).</li>
+<li><strong class="label label-recoupe">Recoupé</strong> : le bois courbé reste industriel à Vienne en 1900. Kohn fabrique
+la Sitzmaschine de Hoffmann, Thonet et Kohn les chaises de Wagner. Voir
+<a href="/cours-design/module-5/">Module 5</a>.</li>
+</ul>
+<h2 id="fonte">Fonte</h2>
+<ul>
+<li><strong class="label label-recoupe">Recoupé</strong> : le Crystal Palace de 1851 en verre et fonte. Voir
+<a href="/cours-design/partie-0/">Partie 0</a>.</li>
+<li><strong class="label label-recoupe">Recoupé</strong> : Coalbrookdale vend des sièges de jardin en fonte dès les années<ol start="1830">
+<li><strong class="label label-partiel">Partiel</strong> : le « Convolvulus » de 1842 et le premier rang mondial en
+1846, deux affirmations de marchands. Source :
+<a href="https://collections.vam.ac.uk/item/O380051" target="_blank" rel="noreferrer">V&amp;A</a>.</li>
+</ol>
+</li>
+<li><strong class="label label-recoupe">Recoupé</strong> : les entrées de métro de Guimard en fonte standardisée. Voir
+<a href="/cours-design/module-4/">Module 4</a>.</li>
+<li><strong class="label label-recoupe">Recoupé</strong> : pour Ruskin, la fonte est reconnaissable donc pas fausse, mais
+froide et vulgaire. Voir <a href="/cours-design/partie-0/">Partie 0</a>.</li>
+</ul>
+<h2 id="tube-et-tole-d-39-acier">Tube et tôle d&#39;acier</h2>
+<ul>
+<li><strong class="label label-recoupe">Recoupé</strong> : Breuer part du cadre en tube de son vélo Adler pour le fauteuil
+B3 (1925-1926). Standard Möbel puis Thonet l&#39;éditent. Voir
+<a href="/cours-design/module-6/">Module 6</a>.</li>
+<li><strong class="label label-recoupe">Recoupé</strong> : le porte-à-faux, prototype de Stam en tubes de gaz (1926), MR10
+de Mies au Weissenhof (1927), droit d&#39;auteur reconnu à Stam en 1932.</li>
+<li><strong class="label label-recoupe">Recoupé</strong> : Prouvé fait porter l&#39;effort par la tôle d&#39;acier pliée de ses
+pieds arrière (chaise Standard, 1934). Voir <a href="/cours-design/module-7/">Module 7</a>.</li>
+<li><strong class="label label-recoupe">Recoupé</strong> : le Rover d&#39;Arad (1981) pose un siège de voiture sur un tube
+d&#39;acier. Voir <a href="/cours-design/module-9/">Module 9</a>.</li>
+</ul>
+<h2 id="contreplaque-moule">Contreplaqué moulé</h2>
+<ul>
+<li><strong class="label label-recoupe">Recoupé</strong> : la Sitzmaschine combine bois courbé et contreplaqué (1904-1905).</li>
+<li><strong class="label label-recoupe">Recoupé</strong> : Aalto, assise d&#39;une seule feuille ondulée (Paimio, 1931-1932).</li>
+<li><strong class="label label-recoupe">Recoupé</strong> : Eames et Saarinen gagnent le concours du MoMA en 1940, le
+contreplaqué se fend dans les courbes serrées. Evans Products (1943), Herman
+Miller (1946 à 1949), chaise LCW (1945 ou 1946).</li>
+<li><strong class="label label-recoupe">Recoupé</strong> : Jacobsen, coque en double courbure (Fourmi, 1952).</li>
+<li><strong class="label label-recoupe">Recoupé</strong> : Yanagi, savoir-faire des fuselages d&#39;avion (Butterfly, 1954).
+Voir <a href="/cours-design/japon/">Japon</a>.</li>
+</ul>
+<h2 id="plastiques-et-resines">Plastiques et résines</h2>
+<p><strong>Stratifié décoratif</strong></p>
+<ul>
+<li><strong class="label label-recoupe">Recoupé</strong> : le Formica est inventé chez Westinghouse en 1912 comme isolant
+électrique (« for mica »), par Daniel O&#39;Conor et Herbert Faber. Un brevet de
+1927 pour des veinages de bois imprimés lance le stratifié décoratif, vers
+lequel l&#39;entreprise se tourne vers 1930. Source :
+<a href="https://en.wikipedia.org/wiki/Formica_(plastic)" target="_blank" rel="noreferrer">Wikipédia</a>.</li>
+<li><strong class="label label-recoupe">Recoupé</strong> : Memphis fait du stratifié imprimé d&#39;Abet Laminati un matériau
+d&#39;auteur (Carlton, motif Bacterio). Voir <a href="/cours-design/module-9/">Module 9</a>.</li>
+</ul>
+<p><strong>Acrylique (PMMA)</strong></p>
+<ul>
+<li><strong class="label label-recoupe">Recoupé</strong> : Otto Röhm dépose la marque Plexiglas le 9 août 1933. ICI lance
+le Perspex en 1936, DuPont la Lucite aux États-Unis (date non trouvée).
+Le PMMA n&#39;a rien de chimique en commun avec le verre. Sources :
+<a href="https://www.roehm.com/en/history-of-rohm" target="_blank" rel="noreferrer">Röhm</a>,
+<a href="https://www.britannica.com/science/polymethyl-methacrylate" target="_blank" rel="noreferrer">Britannica</a>.</li>
+<li><strong class="label label-recoupe">Recoupé</strong> : le plastique transparent à inclusions cherché par Clément est
+l&#39;acrylique coulé, exemple la chaise Miss Blanche de Kuramata (1988), roses
+artificielles versées à la main dans l&#39;acrylique liquide, les vraies roses
+brûlaient. Voir <a href="/cours-design/module-9/">Module 9</a>.</li>
+</ul>
+<p><strong>Plastique renforcé de fibre de verre</strong></p>
+<ul>
+<li><strong class="label label-recoupe">Recoupé</strong> : coque des Eames en 1950 (Zenith Plastics, ancien fabricant de
+radômes), Tulipe de Saarinen (1956), Ball d&#39;Aarnio (1963), premiers Panton
+(1967). Voir <a href="/cours-design/module-7/">Module 7</a> et <a href="/cours-design/module-8/">Module 8</a>.</li>
+</ul>
+<p><strong>Injection : ABS, polypropylène, polycarbonate, polyamide</strong></p>
+<ul>
+<li><strong class="label label-recoupe">Recoupé</strong> : Universale de Colombo pour Kartell (1965-1967), première chaise
+tout plastique injectée selon le V&amp;A, ABS ou polypropylène selon les
+versions.</li>
+<li><strong class="label label-recoupe">Recoupé</strong> : la Panton passe au polypropylène injecté en 1999.</li>
+<li><strong class="label label-recoupe">Recoupé</strong> : la Louis Ghost de Starck (2002), polycarbonate d&#39;un seul moule.
+Voir <a href="/cours-design/partie-4/">Partie 4</a>.</li>
+<li><strong class="label label-recoupe">Recoupé</strong> : la Vegetal des Bouroullec (2008-2009), polyamide renforcé.</li>
+</ul>
+<p><strong>Mousses et billes</strong></p>
+<ul>
+<li><strong class="label label-recoupe">Recoupé</strong> : mousse de polyuréthane comprimée sous vide (Up de Pesce, 1969),
+billes de polystyrène expansé (Sacco, 1968 ou 1969). Voir
+<a href="/cours-design/module-8/">Module 8</a>.</li>
+</ul>
+<p><strong>Résines époxy et fibres techniques</strong></p>
+<ul>
+<li><strong class="label label-recoupe">Recoupé</strong> : Pesce travaille les plastiques thermodurcissables, résines et
+polyuréthanes depuis la fin des années 60, puis la résine colorée (Fish
+Design, 1995) et l&#39;époxy transparente (chaise Broadway, 1993). Source :
+<a href="https://en.wikipedia.org/wiki/Gaetano_Pesce" target="_blank" rel="noreferrer">Wikipédia</a>.</li>
+<li><strong class="label label-recoupe">Recoupé</strong> : aramide et carbone imprégnés d&#39;époxy (Knotted Chair de Wanders,
+1996). Voir <a href="/cours-design/partie-4/">Partie 4</a>.</li>
+</ul>
+<p><strong>Plastique recyclé et biomatériaux</strong></p>
+<ul>
+<li><strong class="label label-recoupe">Recoupé</strong> : PET recyclé (111 Navy d&#39;Emeco, 2010). <strong class="label label-partiel">Partiel</strong> : mycélium,
+au stade du prototype. Voir <a href="/cours-design/partie-4/">Partie 4</a>.</li>
+</ul>
+<h2 id="aluminium">Aluminium</h2>
+<ul>
+<li><strong class="label label-partiel">Partiel</strong> : le pied de la Tulipe de Saarinen (1956), en partie du plastique
+renforcé selon une source.</li>
+<li><strong class="label label-recoupe">Recoupé</strong> : aluminium anodisé sous Miss Blanche (1988), aluminium moulé sous
+pression de la Chair One de Grcic (2002 à 2004).</li>
+<li><strong class="label label-nontrouve">Non trouvé</strong> : l&#39;aluminium des chaises de la Caisse d&#39;épargne de Wagner.</li>
+</ul>
+<h2 id="acteurs-cles">Acteurs clés</h2>
+<ul>
+<li>Michael Thonet, Jacob &amp; Josef Kohn : le bois courbé.</li>
+<li>Coalbrookdale, Hector Guimard : la fonte.</li>
+<li>Marcel Breuer, Mart Stam, Ludwig Mies van der Rohe, Jean Prouvé : l&#39;acier.</li>
+<li>Alvar Aalto, Charles et Ray Eames, Arne Jacobsen, Sori Yanagi : le
+contreplaqué moulé.</li>
+<li>Westinghouse et Formica, Abet Laminati : le stratifié.</li>
+<li>Otto Röhm, ICI, DuPont : l&#39;acrylique. Shiro Kuramata : l&#39;inclusion.</li>
+<li>Zenith Plastics, Kartell, Vitra, Gaetano Pesce, Emeco : les plastiques.</li>
+</ul>
+17:["$","article",null,{"className":"prose-note min-w-0 max-w-[42rem]","dangerouslySetInnerHTML":{"__html":"$19"}}]
+18:["$","nav",null,{"aria-label":"Notes voisines","className":"mt-20 grid gap-4 border-t border-rule pt-6 sm:grid-cols-2","children":[["$","$L3",null,{"href":"/expositions","className":"group","children":[["$","span",null,{"className":"font-ui text-xs text-ink-2","children":["← ","Chapitre transversal"]}],["$","span",null,{"className":"block font-display text-xl group-hover:text-accent","children":"Les expositions universelles"}]]}],null]}]
+11:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f6f2ea","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#17150f","media":"(prefers-color-scheme: dark)"}]]
+1a:I[27201,["$2"],"IconMark"]
+e:null
+14:[["$","title","0",{"children":"Matériaux et procédés, Histoire du design"}],["$","meta","1",{"name":"description","content":"Cours d'histoire du design, du mobilier et des arts décoratifs, de 1851 à aujourd'hui."}],["$","link","2",{"rel":"manifest","href":"/cours-design/manifest.webmanifest","crossOrigin":"$undefined"}],["$","meta","3",{"name":"robots","content":"noindex, nofollow"}],["$","meta","4",{"name":"mobile-web-app-capable","content":"yes"}],["$","meta","5",{"name":"apple-mobile-web-app-title","content":"Design"}],["$","meta","6",{"name":"apple-mobile-web-app-status-bar-style","content":"default"}],["$","link","7",{"rel":"icon","href":"/cours-design/icons/icon-192.png"}],["$","link","8",{"rel":"apple-touch-icon","href":"/cours-design/icons/icon-192.png"}],["$","$L1a","9",{}]]

@@ -25,6 +25,16 @@ const nextConfig: NextConfig = {
         source: "/avatar/:path*",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
+      // The course app: a private study tool, reached from its card, not indexed.
+      // Its service worker must be re-read on every visit to pick up a new build.
+      {
+        source: "/cours-design/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        source: "/cours-design/sw.js",
+        headers: [{ key: "Cache-Control", value: "no-cache" }],
+      },
     ];
   },
   async rewrites() {
@@ -34,6 +44,11 @@ const nextConfig: NextConfig = {
       // win over rewrites, so fonts and the .html addresses still resolve.
       { source: "/avatar", destination: "/avatar/index.html" },
       { source: "/avatar/:page", destination: "/avatar/:page.html" },
+      // The design history course app: a static export in public/cours-design
+      // (built and copied by the course project, `npm run build:portfolio`).
+      // Each page is <path>/index.html, real files (scripts, payloads) win.
+      { source: "/cours-design", destination: "/cours-design/index.html" },
+      { source: "/cours-design/:path*", destination: "/cours-design/:path*/index.html" },
     ];
   },
   async redirects() {

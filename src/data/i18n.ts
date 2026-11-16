@@ -364,6 +364,11 @@ export const projectText: Record<
       description:
         "An iOS day counter. Count down to a date or count up the days since one, with a ring, home screen and lock screen widgets, and a notification at each milestone. No account, no ads, everything stays on the phone.",
     },
+    "cours-design": {
+      tagline: "An app to follow a spoken design history course",
+      description:
+        "A PWA built to follow my own course on the history of design, furniture and decorative arts, given out loud in a chat. Each module shows its key concepts and facts, each fact with its sources and status: verified, to cross-check, or not found. A museum visit mode captures pieces as photos in a notebook that works offline and exports as a zip. In French.",
+    },
     "making-of": {
       tagline: "The portfolio, explained by itself",
       description:
@@ -426,6 +431,11 @@ export const projectText: Record<
       description:
         "Un compteur de jours pour iOS. Comptez à rebours vers une date ou comptez les jours écoulés depuis, avec un anneau, des widgets sur l'écran d'accueil et l'écran verrouillé, et une notification à chaque palier. Pas de compte, pas de publicité, tout reste sur le téléphone.",
     },
+    "cours-design": {
+      tagline: "Une app pour suivre un cours oral d'histoire du design",
+      description:
+        "Une PWA construite pour suivre mon propre cours d'histoire du design, du mobilier et des arts décoratifs, donné à l'oral dans un chat. Chaque module affiche ses concepts clés et ses faits, chacun avec ses sources et son statut : vérifié, à recouper ou non trouvé. Un mode visite au musée capture les pièces en photo dans un carnet qui marche hors ligne et s'exporte en zip. En français.",
+    },
     "making-of": {
       tagline: "Le portfolio, expliqué par lui-même",
       description:
@@ -487,6 +497,11 @@ export const projectText: Record<
       tagline: "Cuenta atrás y días transcurridos",
       description:
         "Un contador de días para iOS. Cuenta hacia atrás hasta una fecha o cuenta los días desde una, con un anillo, widgets en la pantalla de inicio y en la de bloqueo, y una notificación en cada hito. Sin cuenta, sin publicidad, todo se queda en el teléfono.",
+    },
+    "cours-design": {
+      tagline: "Una app para seguir un curso oral de historia del diseño",
+      description:
+        "Una PWA hecha para seguir mi propio curso de historia del diseño, del mobiliario y de las artes decorativas, impartido de viva voz en un chat. Cada módulo muestra sus conceptos clave y sus hechos, cada uno con sus fuentes y su estado: verificado, por contrastar o no encontrado. Un modo visita al museo captura las piezas en foto en un cuaderno que funciona sin conexión y se exporta en zip. En francés.",
     },
     "making-of": {
       tagline: "El portafolio, explicado por sí mismo",

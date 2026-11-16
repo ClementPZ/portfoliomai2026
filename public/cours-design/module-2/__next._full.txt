@@ -1,0 +1,101 @@
+1:"$Sreact.fragment"
+2:"/cours-design/_next/static/chunks/1stqvkghznkz7.js"
+3:I[22016,["$2"],""]
+4:I[39756,["$2"],"default"]
+5:I[37457,["$2"],"default"]
+6:I[16632,["$2"],"default"]
+7:I[74614,["$2"],"default"]
+c:I[97367,["$2"],"OutletBoundary"]
+d:"$Sreact.suspense"
+f:"ViewportBoundary"
+10:I[97367,["$2"],"$f"]
+12:"MetadataBoundary"
+13:I[97367,["$2"],"$12"]
+15:I[68027,["$2"],"default",1]
+:HL["/cours-design/_next/static/chunks/1egqdyf9k_xrm.css","style"]
+:HL["/cours-design/_next/static/media/7015758c94fe7945-s.p.0ggqn9ig56u4s.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/cours-design/_next/static/media/7c42b85337e0c4bb-s.p.012bmydply3go.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+9:X
+a:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lb",null,["$","$Lc",null,{"children":["$","$d",null,{"name":"Next.MetadataOutlet","children":"$@e"}]}]]}],"p":false,"v":null}}]]
+8:[["children",{"s":{"n":"slug","t":"d","k":"module-2","s":["carnet","cours","images","sortie"]},"h":66048,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$9"},"c":"$Qa"}]]
+0:{"P":null,"c":["","module-2",""],"q":"","i":false,"t":{"t":{"s":"","h":131600,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/cours-design/_next/static/chunks/1egqdyf9k_xrm.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/cours-design/_next/static/chunks/1stqvkghznkz7.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"fr","className":"c7DAoW_variable FCh3pq_variable","children":["$","body",null,{"className":"min-h-screen","children":[["$","header",null,{"className":"border-b border-rule","children":["$","div",null,{"className":"mx-auto flex max-w-6xl items-baseline justify-between px-4 py-3 sm:px-6","children":[["$","$L3",null,{"href":"/","className":"font-display text-lg no-underline","children":"Histoire du design"}],["$","nav",null,{"className":"flex items-baseline gap-4 font-ui text-xs text-ink-2","children":[["$","$L3",null,{"href":"/cours/","className":"hidden hover:text-accent sm:inline","children":"Cours"}],["$","$L3",null,{"href":"/sortie/","className":"hidden hover:text-accent sm:inline","children":"Sortie"}],["$","$L3",null,{"href":"/carnet/","className":"hidden hover:text-accent sm:inline","children":"Carnet"}],false]}]]}]}],["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}],["$","$L6",null,{}],["$","$L7",null,{}]]}]}]]}],"p":false,"v":null},"c":"$Q8"},"h":{"r":["$","$1","h",{"children":[null,["$","$L10",null,{"children":"$L11"}],["$","$L13",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$d",null,{"name":"Next.Metadata","children":"$L14"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$15",[["$","link","0",{"rel":"stylesheet","href":"/cours-design/_next/static/chunks/1egqdyf9k_xrm.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"luOLO0CYXTT45c23YtOcA"}
+9:C
+16:T1649,<h2 id="baroque-louis-xiv">Baroque, Louis XIV</h2>
+<ul>
+<li><strong class="label label-recoupe">Recoupé</strong> : André-Charles Boulle, ébéniste du roi, perfectionne sans
+l&#39;inventer la marqueterie de laiton et d&#39;écaille, avec des bronzes dorés.
+Ses motifs viennent de Jean Bérain. Libre des règles de la corporation, il
+fond ses bronzes dans son atelier. Sources :
+<a href="https://metmuseum.org/art/collection/search/206990" target="_blank" rel="noreferrer">Met, objet</a>,
+<a href="https://www.metmuseum.org/toah/hd/cfurn/hd_cfurn.htm" target="_blank" rel="noreferrer">Met, essai</a>.</li>
+<li><strong class="label label-corrige">Corrigé</strong> : la commode n&#39;apparaît pas à la fin du XVIIe siècle. Les
+premières, alors appelées bureaux, arrivent au Grand Trianon en 1708,
+pour la chambre de Louis XIV, en forme de sarcophage, un type de meuble
+nouveau. Un exemplaire du Met est daté de 1710-1720.</li>
+</ul>
+<h2 id="rococo-louis-xv">Rococo, Louis XV</h2>
+<ul>
+<li><strong class="label label-conteste">Contesté</strong> : les dates. Régence vers 1715-1730, Louis XV et Rococo vers
+1730-1760, avec une phase tardive plus sobre dès 1755-1760. Les bornes
+varient selon les sources et selon qu&#39;on parle de la France ou de
+l&#39;Europe. Sources :
+<a href="https://www.britannica.com/technology/furniture/18th-century-the-Rococo-style" target="_blank" rel="noreferrer">Britannica</a>,
+<a href="https://nga.gov/features/slideshows/rococo-decorative-arts-of-the-mid-1700s.html" target="_blank" rel="noreferrer">NGA</a>.</li>
+<li><strong class="label label-recoupe">Recoupé</strong> : formes courbes, légèreté, confort, asymétrie.</li>
+<li><strong class="label label-conteste">Contesté</strong> : l&#39;estampille. Statuts de la corporation de 1743, enregistrés
+au Parlement en 1751, marque JME (Jurande des menuisiers-ébénistes). Les
+sources divergent sur la date où elle devient obligatoire. Source :
+<a href="https://www.metmuseum.org/essays/the-golden-age-of-french-furniture-in-the-eighteenth-century" target="_blank" rel="noreferrer">Met</a>.</li>
+<li><strong class="label label-recoupe">Recoupé</strong> : la chaise cabriolet a un dossier concave qui épouse le corps,
+des accotoirs écartés de l&#39;assise et une assise large pour les robes. Elle
+se place au milieu de la pièce, la chaise à la reine (dossier plat) contre
+le mur. La date d&#39;apparition n&#39;est pas établie. Sources :
+<a href="https://en.wikipedia.org/wiki/Cabriolet_(furniture)" target="_blank" rel="noreferrer">Wikipédia</a>,
+<a href="https://www.metmuseum.org/essays/french-furniture-in-the-eighteenth-century-seat-furniture" target="_blank" rel="noreferrer">Met, sièges</a>.</li>
+</ul>
+<h2 id="neoclassicisme">Néoclassicisme</h2>
+<ul>
+<li><strong class="label label-recoupe">Recoupé</strong> : fouilles d&#39;Herculanum en 1738 (Charles III d&#39;Espagne), de
+Pompéi en 1748. Les Antichità di Ercolano et les écrits de Winckelmann
+nourrissent le néoclassicisme. Le klismos est repris dans la phase
+archéologique. Thomas Hope l&#39;illustre dans Household Furniture (1807), qui
+relève du style Regency. Sources :
+<a href="https://www.encyclopedia.com/reference/encyclopedias-almanacs-transcripts-and-maps/herculaneum" target="_blank" rel="noreferrer">Encyclopedia.com</a>,
+<a href="https://en.wikipedia.org/wiki/Klismos" target="_blank" rel="noreferrer">Wikipédia, Klismos</a>.</li>
+<li><strong class="label label-corrige">Corrigé</strong> : les catalogues imprimés ne sont pas tous néoclassiques. Le
+Director de Chippendale (1754) relève du Rococo, avec des styles chinois,
+français et gothique, sa troisième édition de 1762 est la plus répandue en
+Amérique. Le Guide d&#39;Hepplewhite (1788) est publié par sa veuve Alice
+après sa mort en 1786. Le Drawing-Book de Sheraton date de 1791 à 1794
+selon les sources. Les deux derniers sont néoclassiques. Source :
+<a href="https://www.metmuseum.org/toah/hd/enpb/hd_enpb.htm" target="_blank" rel="noreferrer">Met, catalogues anglais</a>.</li>
+<li><strong class="label label-recoupe">Recoupé</strong> : le néoclassicisme, dit style Louis XVI en France, s&#39;applique
+au mobilier français dès les années 1760. Georges Jacob, menuisier en
+sièges, fournit le Garde-Meuble royal à partir de 1774, par exemple un
+fauteuil pour Marie-Antoinette à Versailles en 1781. Sources :
+<a href="https://www.britannica.com/technology/furniture/18th-century-the-Neoclassical-style" target="_blank" rel="noreferrer">Britannica</a>,
+<a href="https://en.wikipedia.org/wiki/Louis_XVI_furniture" target="_blank" rel="noreferrer">Wikipédia</a>.</li>
+<li><strong class="label label-partiel">Partiel</strong> : Robert Adam, figure du néoclassicisme anglais, mobilier daté
+de 1760 à 1792 environ, en acajou et bois de citronnier. Sources de
+marchands et de guides seulement.</li>
+<li><strong class="label label-nontrouve">Non trouvé</strong> : Jacob et le Directoire. Les sources ne datent pas le
+Directoire et ne relient pas Jacob à ses sièges.</li>
+</ul>
+<h2 id="acteurs-cles">Acteurs clés</h2>
+<p>Tirés des faits ci-dessus, sans ajout.</p>
+<ul>
+<li>André-Charles Boulle, Paris : marqueterie et commode, sous Louis XIV. Jean
+Bérain, dont viennent ses motifs.</li>
+<li>Thomas Chippendale, Londres : le Director (1754), Rococo.</li>
+<li>George Hepplewhite (Guide publié par sa veuve Alice en 1788) et Thomas
+Sheraton (Drawing-Book, 1791-1794) : catalogues néoclassiques.</li>
+<li>Charles III d&#39;Espagne : les fouilles d&#39;Herculanum (1738). Johann Joachim
+Winckelmann : les écrits qui nourrissent le néoclassicisme.</li>
+<li>Thomas Hope, Londres : Household Furniture (1807), le klismos revenu.</li>
+</ul>
+b:["$","main",null,{"className":"mx-auto max-w-6xl px-4 pb-24 sm:px-6","children":[["$","header",null,{"className":"pt-12 pb-8 sm:pt-16","children":[["$","p",null,{"className":"font-ui text-xs uppercase tracking-[0.18em] text-ink-2","children":["Partie 1"," · Module 2"]}],["$","h1",null,{"className":"mt-3 max-w-4xl font-display text-[clamp(2.4rem,1.5rem+4vw,4.8rem)] font-light leading-[1.02] tracking-[-0.02em]","children":"Baroque, Rococo, Néoclassicisme"}],null,["$","div",null,{"className":"mt-6 space-y-2","children":[["$","ul",null,{"className":"flex flex-wrap gap-x-3 gap-y-1 font-ui text-xs text-ink-2","children":[["$","li","recoupe",{"className":"flex items-center gap-1.5","title":"Recoupé","children":[["$","span",null,{"className":"dot-recoupe inline-block h-2 w-2 rounded-full","aria-hidden":true}],5," ","recoupé"]}],["$","li","corrige",{"className":"flex items-center gap-1.5","title":"Corrigé","children":[["$","span",null,{"className":"dot-corrige inline-block h-2 w-2 rounded-full","aria-hidden":true}],2," ","corrigé"]}],["$","li","conteste",{"className":"flex items-center gap-1.5","title":"Contesté","children":[["$","span",null,{"className":"dot-conteste inline-block h-2 w-2 rounded-full","aria-hidden":true}],2," ","contesté"]}],["$","li","partiel",{"className":"flex items-center gap-1.5","title":"Partiel","children":[["$","span",null,{"className":"dot-partiel inline-block h-2 w-2 rounded-full","aria-hidden":true}],1," ","partiel"]}],["$","li","nontrouve",{"className":"flex items-center gap-1.5","title":"Non trouvé","children":[["$","span",null,{"className":"dot-nontrouve inline-block h-2 w-2 rounded-full","aria-hidden":true}],1," ","non trouvé"]}]]}],["$","p",null,{"className":"max-w-3xl font-ui text-xs leading-relaxed text-ink-2","dangerouslySetInnerHTML":{"__html":"État : donné à l&#39;oral. Fact check du 14 novembre 2026 reporté ci-dessous, avec trois corrections. Légende des étiquettes dans <a href=\"SPEC.md\" target=\"_blank\" rel=\"noreferrer\">SPEC.md</a>."}}]]}]]}],["$","div",null,{"className":"grid gap-10 lg:grid-cols-[220px_minmax(0,1fr)]","children":[["$","nav",null,{"aria-label":"Sections","className":"hidden lg:block","children":["$","div",null,{"className":"sticky top-6 border-t border-rule pt-4","children":[["$","p",null,{"className":"font-ui text-[11px] font-semibold uppercase tracking-wide text-ink-2","children":"Dans cette note"}],["$","ol",null,{"className":"mt-3 space-y-2 font-ui text-sm","children":[["$","li","baroque-louis-xiv",{"children":["$","a",null,{"href":"#baroque-louis-xiv","className":"text-ink-2 no-underline hover:text-accent","children":"Baroque, Louis XIV"}]}],["$","li","rococo-louis-xv",{"children":["$","a",null,{"href":"#rococo-louis-xv","className":"text-ink-2 no-underline hover:text-accent","children":"Rococo, Louis XV"}]}],["$","li","neoclassicisme",{"children":["$","a",null,{"href":"#neoclassicisme","className":"text-ink-2 no-underline hover:text-accent","children":"Néoclassicisme"}]}],["$","li","acteurs-cles",{"children":["$","a",null,{"href":"#acteurs-cles","className":"text-ink-2 no-underline hover:text-accent","children":"Acteurs clés"}]}]]}],["$","div",null,{"className":"mt-8","children":["$","ul",null,{"className":"flex flex-wrap gap-2","children":[["$","li","recoupe",{"children":["$","strong",null,{"className":"label label-recoupe","children":"Recoupé"}]}],["$","li","corrige",{"children":["$","strong",null,{"className":"label label-corrige","children":"Corrigé"}]}],["$","li","conteste",{"children":["$","strong",null,{"className":"label label-conteste","children":"Contesté"}]}],["$","li","partiel",{"children":["$","strong",null,{"className":"label label-partiel","children":"Partiel"}]}],["$","li","memoire",{"children":["$","strong",null,{"className":"label label-memoire","children":"De mémoire, à recouper"}]}],["$","li","nontrouve",{"children":["$","strong",null,{"className":"label label-nontrouve","children":"Non trouvé"}]}]]}]}]]}]}],["$","article",null,{"className":"prose-note min-w-0 max-w-[42rem]","dangerouslySetInnerHTML":{"__html":"$16"}}]]}],"$L17"]}]
+17:["$","nav",null,{"aria-label":"Notes voisines","className":"mt-20 grid gap-4 border-t border-rule pt-6 sm:grid-cols-2","children":[["$","$L3",null,{"href":"/module-1","className":"group","children":[["$","span",null,{"className":"font-ui text-xs text-ink-2","children":["← ","Module 1"]}],["$","span",null,{"className":"block font-display text-xl group-hover:text-accent","children":"Antiquité, Moyen Âge, Renaissance"}]]}],["$","$L3",null,{"href":"/module-3","className":"group sm:text-right","children":[["$","span",null,{"className":"font-ui text-xs text-ink-2","children":["Module 3"," →"]}],["$","span",null,{"className":"block font-display text-xl group-hover:text-accent","children":"Révolution industrielle et historicisme"}]]}]]}]
+11:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f6f2ea","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#17150f","media":"(prefers-color-scheme: dark)"}]]
+18:I[27201,["$2"],"IconMark"]
+e:null
+14:[["$","title","0",{"children":"Baroque, Rococo, Néoclassicisme, Histoire du design"}],["$","meta","1",{"name":"description","content":"Cours d'histoire du design, du mobilier et des arts décoratifs, de 1851 à aujourd'hui."}],["$","link","2",{"rel":"manifest","href":"/cours-design/manifest.webmanifest","crossOrigin":"$undefined"}],["$","meta","3",{"name":"robots","content":"noindex, nofollow"}],["$","meta","4",{"name":"mobile-web-app-capable","content":"yes"}],["$","meta","5",{"name":"apple-mobile-web-app-title","content":"Design"}],["$","meta","6",{"name":"apple-mobile-web-app-status-bar-style","content":"default"}],["$","link","7",{"rel":"icon","href":"/cours-design/icons/icon-192.png"}],["$","link","8",{"rel":"apple-touch-icon","href":"/cours-design/icons/icon-192.png"}],["$","$L18","9",{}]]

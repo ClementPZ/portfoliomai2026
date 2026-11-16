@@ -1,0 +1,136 @@
+1:"$Sreact.fragment"
+2:"/cours-design/_next/static/chunks/1stqvkghznkz7.js"
+3:I[22016,["$2"],""]
+4:I[39756,["$2"],"default"]
+5:I[37457,["$2"],"default"]
+6:I[16632,["$2"],"default"]
+7:I[74614,["$2"],"default"]
+14:"ViewportBoundary"
+15:I[97367,["$2"],"$14"]
+16:"MetadataBoundary"
+17:I[97367,["$2"],"$16"]
+18:"$Sreact.suspense"
+19:I[27201,["$2"],"IconMark"]
+:HL["/cours-design/_next/static/chunks/1egqdyf9k_xrm.css","style"]
+9:X
+c:X
+c:C
+d:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","main",null,{"className":"mx-auto max-w-6xl px-4 pb-24 sm:px-6","children":[["$","header",null,{"className":"pt-12 pb-8 sm:pt-16","children":[["$","p",null,{"className":"font-ui text-xs uppercase tracking-[0.18em] text-ink-2","children":["Partie 2"," · Module 6"]}],["$","h1",null,{"className":"mt-3 max-w-4xl font-display text-[clamp(2.4rem,1.5rem+4vw,4.8rem)] font-light leading-[1.02] tracking-[-0.02em]","children":"Bauhaus et De Stijl"}],["$","p",null,{"className":"mt-6 max-w-3xl border-l-2 border-accent pl-4 text-lg leading-relaxed sm:text-xl","children":[["$","span",null,{"className":"font-ui text-[11px] font-semibold uppercase tracking-wide text-accent","children":"Fil rouge "}],["$","span",null,{"dangerouslySetInnerHTML":{"__html":"la forme se réduit à la structure et à la couleur pure, et le tube d&#39;acier passe du vélo au siège. L&#39;école cherche d&#39;abord l&#39;artisanat total, puis l&#39;union de l&#39;art et de l&#39;industrie."}}]]}],["$","div",null,{"className":"mt-6 space-y-2","children":[["$","ul",null,{"className":"flex flex-wrap gap-x-3 gap-y-1 font-ui text-xs text-ink-2","children":[["$","li","recoupe",{"className":"flex items-center gap-1.5","title":"Recoupé","children":[["$","span",null,{"className":"dot-recoupe inline-block h-2 w-2 rounded-full","aria-hidden":true}],10," ","recoupé"]}],["$","li","conteste",{"className":"flex items-center gap-1.5","title":"Contesté","children":[["$","span",null,{"className":"dot-conteste inline-block h-2 w-2 rounded-full","aria-hidden":true}],5," ","contesté"]}],["$","li","partiel",{"className":"flex items-center gap-1.5","title":"Partiel","children":[["$","span",null,{"className":"dot-partiel inline-block h-2 w-2 rounded-full","aria-hidden":true}],2," ","partiel"]}],"$Le"]}],"$Lf"]}]]}],"$L10","$L11"]}],null,"$L12"]}],"p":"$@13","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"slug","t":"d","k":"module-6","s":["carnet","cours","images","sortie"]},"h":65632,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@b","v":"$c","s":"$9"},"c":"$Qd"}]]
+0:{"t":{"t":{"s":"","h":131152,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/cours-design/_next/static/chunks/1egqdyf9k_xrm.css","precedence":"next"}],["$","script","script-0",{"src":"/cours-design/_next/static/chunks/1stqvkghznkz7.js","async":true}]],["$","html",null,{"lang":"fr","className":"c7DAoW_variable FCh3pq_variable","children":["$","body",null,{"className":"min-h-screen","children":[["$","header",null,{"className":"border-b border-rule","children":["$","div",null,{"className":"mx-auto flex max-w-6xl items-baseline justify-between px-4 py-3 sm:px-6","children":[["$","$L3",null,{"href":"/","className":"font-display text-lg no-underline","children":"Histoire du design"}],["$","nav",null,{"className":"flex items-baseline gap-4 font-ui text-xs text-ink-2","children":[["$","$L3",null,{"href":"/cours/","className":"hidden hover:text-accent sm:inline","children":"Cours"}],["$","$L3",null,{"href":"/sortie/","className":"hidden hover:text-accent sm:inline","children":"Sortie"}],["$","$L3",null,{"href":"/carnet/","className":"hidden hover:text-accent sm:inline","children":"Carnet"}],false]}]]}]}],["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}],["$","$L6",null,{}],["$","$L7",null,{}]]}]}]]}],"p":"$@8","v":null,"s":"$9"},"c":"$Qa"},"h":{"r":["$","$1","h",{"children":[null,["$","$L15",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f6f2ea","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#17150f","media":"(prefers-color-scheme: dark)"}]]}],["$","$L17",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$18",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Bauhaus et De Stijl, Histoire du design"}],["$","meta","1",{"name":"description","content":"Cours d'histoire du design, du mobilier et des arts décoratifs, de 1851 à aujourd'hui."}],["$","link","2",{"rel":"manifest","href":"/cours-design/manifest.webmanifest"}],["$","meta","3",{"name":"robots","content":"noindex, nofollow"}],["$","meta","4",{"name":"mobile-web-app-capable","content":"yes"}],["$","meta","5",{"name":"apple-mobile-web-app-title","content":"Design"}],["$","meta","6",{"name":"apple-mobile-web-app-status-bar-style","content":"default"}],["$","link","7",{"rel":"icon","href":"/cours-design/icons/icon-192.png"}],["$","link","8",{"rel":"apple-touch-icon","href":"/cours-design/icons/icon-192.png"}],["$","$L19","9",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1a","v":null,"s":"$9"}},"a":"$@1b","u":"$@1c","b":"luOLO0CYXTT45c23YtOcA"}
+1e:I[97367,["$2"],"OutletBoundary"]
+e:["$","li","nontrouve",{"className":"flex items-center gap-1.5","title":"Non trouvé","children":[["$","span",null,{"className":"dot-nontrouve inline-block h-2 w-2 rounded-full","aria-hidden":true}],1," ","non trouvé"]}]
+f:["$","p",null,{"className":"max-w-3xl font-ui text-xs leading-relaxed text-ink-2","dangerouslySetInnerHTML":{"__html":"État : recherché le 14 novembre 2026, à donner à l&#39;oral. Légende des étiquettes dans <a href=\"SPEC.md\" target=\"_blank\" rel=\"noreferrer\">SPEC.md</a>."}}]
+1d:T1f8f,<h2 id="le-bauhaus-trois-villes">Le Bauhaus, trois villes</h2>
+<ul>
+<li><strong class="label label-recoupe">Recoupé</strong> : Walter Gropius fonde l&#39;école à Weimar en 1919. Trois périodes,
+Weimar (1919-1925), Dessau (1925-1932), Berlin (1932-1933). À Dessau, l&#39;école
+s&#39;installe dans le bâtiment dessiné par Gropius. Sources :
+<a href="https://www.metmuseum.org/toah/hd/bauh/hd_bauh" target="_blank" rel="noreferrer">Met</a>,
+<a href="https://Www.Wikipedia.org/wiki/Bauhaus" target="_blank" rel="noreferrer">Wikipédia</a>.</li>
+<li><strong class="label label-recoupe">Recoupé</strong> : le manifeste de 1919 porte en couverture la cathédrale gravée
+sur bois par Lyonel Feininger, symbole de l&#39;œuvre d&#39;art totale. Source :
+<a href="https://www.getty.edu/research/exhibitions_events/exhibitions/bauhaus/beginnings/wall_text.pdf" target="_blank" rel="noreferrer">Getty</a>.</li>
+<li><strong class="label label-recoupe">Recoupé</strong> : en 1923, Gropius ouvre la première grande exposition sous la
+devise « Art et technique, une nouvelle unité », qui reconnaît l&#39;industrie
+comme la force de l&#39;époque. La pièce maîtresse est la Haus am Horn, première
+architecture propre de l&#39;école, meublée par ses ateliers. L&#39;exposition est un
+échec financier mais un écho international. Sources :
+<a href="https://bauhauskooperation.com/wissen/artikel/artikel-detail/artikel-Bauhaus-Weimar-International-31" target="_blank" rel="noreferrer">Bauhaus Kooperation</a>,
+<a href="https://stadt.weimar.de/de/kba-english.html" target="_blank" rel="noreferrer">ville de Weimar</a>.
+<strong class="label label-partiel">Partiel</strong> : Georg Muche comme auteur de la maison, avec Adolf Meyer.</li>
+<li><strong class="label label-recoupe">Recoupé</strong> : Gropius démissionne en 1928 et nomme Hannes Meyer. Mies van der
+Rohe dirige à partir de 1930. La Gestapo ferme l&#39;école de Berlin en 1933.
+<strong class="label label-conteste">Contesté</strong> : le départ de Meyer (renvoi pour ses positions communistes ou
+démission sous pression) et la date du transfert à Berlin (1930 ou automne
+1932, la version la plus répandue).</li>
+</ul>
+<h2 id="les-ateliers-et-l-39-industrie">Les ateliers et l&#39;industrie</h2>
+<ul>
+<li><strong class="label label-recoupe">Recoupé</strong> : la lampe de table MT8 de Wilhelm Wagenfeld et Carl Jakob
+Jucker (1924), d&#39;abord assemblée à la main, se vend mal en 1924. Elle est
+produite sous licence à partir de 1928 par Schwintzer &amp; Graff, puis par
+d&#39;autres, et encore éditée aujourd&#39;hui par Tecnolumen. Sources :
+<a href="https://collections.vam.ac.uk/item/O116634/mt8-table-lamp-wagenfeld-wilhelm/" target="_blank" rel="noreferrer">V&amp;A</a>,
+<a href="https://www.moma.org/collection/works/4056" target="_blank" rel="noreferrer">MoMA</a>.
+<strong class="label label-conteste">Contesté</strong> : quelle version (métal ou verre) vient en premier.</li>
+<li><strong class="label label-recoupe">Recoupé</strong> : Marianne Brandt dessine en 1924 une théière en maillechort et
+ébène, travail d&#39;élève. Elle dirige ensuite l&#39;atelier de métal et négocie des
+contrats avec l&#39;industrie (luminaires Kandem), qui financent l&#39;école.
+Sources : <a href="https://www.moma.org/collection/works/2438" target="_blank" rel="noreferrer">MoMA</a>,
+<a href="https://en.wikipedia.org/wiki/Marianne_Brandt" target="_blank" rel="noreferrer">Wikipédia</a>.</li>
+<li><strong class="label label-nontrouve">Non trouvé</strong> : une boule à thé de Brandt en 1924. Celle du V&amp;A (vers 1924)
+est de Wagenfeld et Wolfgang Tümpel.</li>
+</ul>
+<h2 id="le-tube-d-39-acier">Le tube d&#39;acier</h2>
+<ul>
+<li><strong class="label label-recoupe">Recoupé</strong> : Marcel Breuer dessine le fauteuil club B3 en 1925-1926, comme
+chef de l&#39;atelier d&#39;ébénisterie. Le cadre en tube d&#39;acier de son vélo Adler
+l&#39;inspire. Le nom « Wassily » vient plus tard de l&#39;éditeur italien Gavina,
+parce que Breuer avait donné un prototype à Kandinsky. Fabriqué en 1927-1928
+par Standard Möbel (Breuer et Kálmán Lengyel, Berlin) ou Thonet, qui rachète
+Standard Möbel en 1929. Sources :
+<a href="https://collections.vam.ac.uk/item/O114197/club-chair-model-b3-armchair-breuer-marcel-lajos/" target="_blank" rel="noreferrer">V&amp;A</a>,
+<a href="https://www.centrepompidou.fr/en/ressources/oeuvre/cdzKkg" target="_blank" rel="noreferrer">Centre Pompidou</a>,
+<a href="https://en.wikipedia.org/wiki/Wassily_chair" target="_blank" rel="noreferrer">Wikipédia</a>.
+<strong class="label label-conteste">Contesté</strong> : le rôle d&#39;Adler comme fabricant envisagé.</li>
+<li><strong class="label label-recoupe">Recoupé</strong> : le siège en porte-à-faux (sans pieds arrière). Mart Stam montre
+son idée fin 1926, un prototype en tubes de gaz et raccords. Mies van der
+Rohe en tire le MR10 (aujourd&#39;hui S 533), présenté à la cité du Weissenhof de
+Stuttgart en 1927, et dépose un brevet deux jours avant l&#39;ouverture. Le
+tribunal de Leipzig reconnaît à Stam le droit d&#39;auteur le 1er juin 1932,
+droits détenus depuis par Thonet. Sources :
+<a href="https://www.thonet.de/en/magazine/history-brand/detail/1927-the-new-living" target="_blank" rel="noreferrer">Thonet</a>,
+<a href="https://en.wikipedia.org/wiki/Cantilever_chair" target="_blank" rel="noreferrer">Wikipédia</a>,
+<a href="https://www.kirklandmuseum.org/collections/work/armchair-model-mr-534" target="_blank" rel="noreferrer">Kirkland Museum</a>.
+<strong class="label label-conteste">Contesté</strong> : l&#39;ordre des procès. <strong class="label label-partiel">Partiel</strong> : l&#39;inspiration d&#39;un siège de
+voiture Tatra.</li>
+</ul>
+<h2 id="de-stijl">De Stijl</h2>
+<ul>
+<li><strong class="label label-recoupe">Recoupé</strong> : le groupe et la revue De Stijl naissent en 1917 autour de Theo
+van Doesburg, premier numéro en octobre 1917. Mondrian y publie ses articles
+sur le néoplasticisme. La revue s&#39;arrête en 1928. Mondrian rompt en 1924 ou
+1925 quand van Doesburg introduit l&#39;élémentarisme. Sources :
+<a href="https://Www.wikipedia.org/wiki/De_Stijl" target="_blank" rel="noreferrer">Wikipédia</a>,
+<a href="https://sammlung.staedelmuseum.de/en/person/de-stijl" target="_blank" rel="noreferrer">Städel</a>.
+<strong class="label label-conteste">Contesté</strong> : Leyde ou Delft pour le premier numéro, 1928 ou 1931 pour la
+fin.</li>
+<li><strong class="label label-recoupe">Recoupé</strong> : Gerrit Rietveld dessine son fauteuil en 1917 ou 1918, en hêtre
+non teint. Il n&#39;est peint en rouge, bleu, jaune et noir que vers 1923. La
+revue publie le fauteuil peu après sa création. Sources :
+<a href="https://data.fitzmuseum.cam.ac.uk/id/object/311371" target="_blank" rel="noreferrer">Fitzwilliam</a>,
+<a href="https://high.org/collection/red-blue-chair/" target="_blank" rel="noreferrer">High Museum</a>.
+Le fauteuil « rouge et bleu » est donc d&#39;abord un fauteuil en bois brut.</li>
+</ul>
+<h2 id="fil-rouge-studio">Fil rouge studio</h2>
+<ul>
+<li>Matières : tube d&#39;acier cintré, nickel puis chrome, cuir et toile tendue,
+maillechort, hêtre peint.</li>
+<li>Procédés : cintrage du tube, montage par vis, assemblage à plat de planches
+et de baguettes (Rietveld), édition sous licence d&#39;un prototype d&#39;école.</li>
+<li>Vocabulaire : porte-à-faux, néoplasticisme, élémentarisme, licence, prototype.</li>
+</ul>
+<h2 id="acteurs-cles">Acteurs clés</h2>
+<ul>
+<li>Walter Gropius, Hannes Meyer, Ludwig Mies van der Rohe : les trois
+directeurs du Bauhaus.</li>
+<li>Lyonel Feininger, Georg Muche, Adolf Meyer : le manifeste et la Haus am Horn.</li>
+<li>Marcel Breuer, Kálmán Lengyel, Berlin : le tube d&#39;acier et Standard Möbel.</li>
+<li>Wilhelm Wagenfeld, Carl Jakob Jucker, Marianne Brandt : l&#39;atelier de métal.</li>
+<li>Mart Stam : le porte-à-faux.</li>
+<li>Theo van Doesburg, Piet Mondrian, Gerrit Rietveld, Pays-Bas : De Stijl.</li>
+<li>Thonet, Gavina : les éditeurs du tube d&#39;acier.</li>
+</ul>
+10:["$","div",null,{"className":"grid gap-10 lg:grid-cols-[220px_minmax(0,1fr)]","children":[["$","nav",null,{"aria-label":"Sections","className":"hidden lg:block","children":["$","div",null,{"className":"sticky top-6 border-t border-rule pt-4","children":[["$","p",null,{"className":"font-ui text-[11px] font-semibold uppercase tracking-wide text-ink-2","children":"Dans cette note"}],["$","ol",null,{"className":"mt-3 space-y-2 font-ui text-sm","children":[["$","li","le-bauhaus-trois-villes",{"children":["$","a",null,{"href":"#le-bauhaus-trois-villes","className":"text-ink-2 no-underline hover:text-accent","children":"Le Bauhaus, trois villes"}]}],["$","li","les-ateliers-et-l-39-industrie",{"children":["$","a",null,{"href":"#les-ateliers-et-l-39-industrie","className":"text-ink-2 no-underline hover:text-accent","children":"Les ateliers et l'industrie"}]}],["$","li","le-tube-d-39-acier",{"children":["$","a",null,{"href":"#le-tube-d-39-acier","className":"text-ink-2 no-underline hover:text-accent","children":"Le tube d'acier"}]}],["$","li","de-stijl",{"children":["$","a",null,{"href":"#de-stijl","className":"text-ink-2 no-underline hover:text-accent","children":"De Stijl"}]}],["$","li","fil-rouge-studio",{"children":["$","a",null,{"href":"#fil-rouge-studio","className":"text-ink-2 no-underline hover:text-accent","children":"Fil rouge studio"}]}],["$","li","acteurs-cles",{"children":["$","a",null,{"href":"#acteurs-cles","className":"text-ink-2 no-underline hover:text-accent","children":"Acteurs clés"}]}]]}],["$","div",null,{"className":"mt-8","children":["$","ul",null,{"className":"flex flex-wrap gap-2","children":[["$","li","recoupe",{"children":["$","strong",null,{"className":"label label-recoupe","children":"Recoupé"}]}],["$","li","corrige",{"children":["$","strong",null,{"className":"label label-corrige","children":"Corrigé"}]}],["$","li","conteste",{"children":["$","strong",null,{"className":"label label-conteste","children":"Contesté"}]}],["$","li","partiel",{"children":["$","strong",null,{"className":"label label-partiel","children":"Partiel"}]}],["$","li","memoire",{"children":["$","strong",null,{"className":"label label-memoire","children":"De mémoire, à recouper"}]}],["$","li","nontrouve",{"children":["$","strong",null,{"className":"label label-nontrouve","children":"Non trouvé"}]}]]}]}]]}]}],["$","article",null,{"className":"prose-note min-w-0 max-w-[42rem]","dangerouslySetInnerHTML":{"__html":"$1d"}}]]}]
+11:["$","nav",null,{"aria-label":"Notes voisines","className":"mt-20 grid gap-4 border-t border-rule pt-6 sm:grid-cols-2","children":[["$","$L3",null,{"href":"/module-5","className":"group","children":[["$","span",null,{"className":"font-ui text-xs text-ink-2","children":["← ","Module 5"]}],["$","span",null,{"className":"block font-display text-xl group-hover:text-accent","children":"Sécession viennoise, Werkbund, Art déco"}]]}],["$","$L3",null,{"href":"/module-7","className":"group sm:text-right","children":[["$","span",null,{"className":"font-ui text-xs text-ink-2","children":["Module 7"," →"]}],["$","span",null,{"className":"block font-display text-xl group-hover:text-accent","children":"L'après-guerre"}]]}]]}]
+12:["$","$L1e",null,{"children":["$","$18",null,{"name":"Next.MetadataOutlet","children":"$@1f"}]}]
+9:300
+1f:null
+1c:true
+9:C
+1b:0
+b:"$undefined"
+8:"$undefined"
+1a:"$undefined"
+13:"$undefined"

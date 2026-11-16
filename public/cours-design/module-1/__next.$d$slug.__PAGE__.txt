@@ -1,0 +1,103 @@
+1:"$Sreact.fragment"
+2:"/cours-design/_next/static/chunks/1stqvkghznkz7.js"
+3:I[22016,["$2"],""]
+4:I[39756,["$2"],"default"]
+5:I[37457,["$2"],"default"]
+6:I[16632,["$2"],"default"]
+7:I[74614,["$2"],"default"]
+13:"ViewportBoundary"
+14:I[97367,["$2"],"$13"]
+15:"MetadataBoundary"
+16:I[97367,["$2"],"$15"]
+17:"$Sreact.suspense"
+18:I[27201,["$2"],"IconMark"]
+:HL["/cours-design/_next/static/chunks/1egqdyf9k_xrm.css","style"]
+9:X
+c:X
+c:C
+d:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","main",null,{"className":"mx-auto max-w-6xl px-4 pb-24 sm:px-6","children":[["$","header",null,{"className":"pt-12 pb-8 sm:pt-16","children":[["$","p",null,{"className":"font-ui text-xs uppercase tracking-[0.18em] text-ink-2","children":["Partie 1"," · Module 1"]}],["$","h1",null,{"className":"mt-3 max-w-4xl font-display text-[clamp(2.4rem,1.5rem+4vw,4.8rem)] font-light leading-[1.02] tracking-[-0.02em]","children":"Antiquité, Moyen Âge, Renaissance"}],null,["$","div",null,{"className":"mt-6 space-y-2","children":[["$","ul",null,{"className":"flex flex-wrap gap-x-3 gap-y-1 font-ui text-xs text-ink-2","children":[["$","li","recoupe",{"className":"flex items-center gap-1.5","title":"Recoupé","children":[["$","span",null,{"className":"dot-recoupe inline-block h-2 w-2 rounded-full","aria-hidden":true}],9," ","recoupé"]}],["$","li","partiel",{"className":"flex items-center gap-1.5","title":"Partiel","children":[["$","span",null,{"className":"dot-partiel inline-block h-2 w-2 rounded-full","aria-hidden":true}],1," ","partiel"]}],["$","li","nontrouve",{"className":"flex items-center gap-1.5","title":"Non trouvé","children":[["$","span",null,{"className":"dot-nontrouve inline-block h-2 w-2 rounded-full","aria-hidden":true}],1," ","non trouvé"]}]]}],["$","p",null,{"className":"max-w-3xl font-ui text-xs leading-relaxed text-ink-2","dangerouslySetInnerHTML":{"__html":"État : donné à l&#39;oral. Fact check du 14 novembre 2026 reporté ci-dessous, tout est confirmé, avec les nuances notées. Légende des étiquettes dans <a href=\"SPEC.md\" target=\"_blank\" rel=\"noreferrer\">SPEC.md</a>."}}]]}]]}],["$","div",null,{"className":"grid gap-10 lg:grid-cols-[220px_minmax(0,1fr)]","children":[["$","nav",null,{"aria-label":"Sections","className":"hidden lg:block","children":"$Le"}],"$Lf"]}],"$L10"]}],null,"$L11"]}],"p":"$@12","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"slug","t":"d","k":"module-1","s":["carnet","cours","images","sortie"]},"h":65632,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@b","v":"$c","s":"$9"},"c":"$Qd"}]]
+0:{"t":{"t":{"s":"","h":131152,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/cours-design/_next/static/chunks/1egqdyf9k_xrm.css","precedence":"next"}],["$","script","script-0",{"src":"/cours-design/_next/static/chunks/1stqvkghznkz7.js","async":true}]],["$","html",null,{"lang":"fr","className":"c7DAoW_variable FCh3pq_variable","children":["$","body",null,{"className":"min-h-screen","children":[["$","header",null,{"className":"border-b border-rule","children":["$","div",null,{"className":"mx-auto flex max-w-6xl items-baseline justify-between px-4 py-3 sm:px-6","children":[["$","$L3",null,{"href":"/","className":"font-display text-lg no-underline","children":"Histoire du design"}],["$","nav",null,{"className":"flex items-baseline gap-4 font-ui text-xs text-ink-2","children":[["$","$L3",null,{"href":"/cours/","className":"hidden hover:text-accent sm:inline","children":"Cours"}],["$","$L3",null,{"href":"/sortie/","className":"hidden hover:text-accent sm:inline","children":"Sortie"}],["$","$L3",null,{"href":"/carnet/","className":"hidden hover:text-accent sm:inline","children":"Carnet"}],false]}]]}]}],["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}],["$","$L6",null,{}],["$","$L7",null,{}]]}]}]]}],"p":"$@8","v":null,"s":"$9"},"c":"$Qa"},"h":{"r":["$","$1","h",{"children":[null,["$","$L14",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f6f2ea","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#17150f","media":"(prefers-color-scheme: dark)"}]]}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$17",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Antiquité, Moyen Âge, Renaissance, Histoire du design"}],["$","meta","1",{"name":"description","content":"Cours d'histoire du design, du mobilier et des arts décoratifs, de 1851 à aujourd'hui."}],["$","link","2",{"rel":"manifest","href":"/cours-design/manifest.webmanifest"}],["$","meta","3",{"name":"robots","content":"noindex, nofollow"}],["$","meta","4",{"name":"mobile-web-app-capable","content":"yes"}],["$","meta","5",{"name":"apple-mobile-web-app-title","content":"Design"}],["$","meta","6",{"name":"apple-mobile-web-app-status-bar-style","content":"default"}],["$","link","7",{"rel":"icon","href":"/cours-design/icons/icon-192.png"}],["$","link","8",{"rel":"apple-touch-icon","href":"/cours-design/icons/icon-192.png"}],["$","$L18","9",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@19","v":null,"s":"$9"}},"a":"$@1a","u":"$@1b","b":"luOLO0CYXTT45c23YtOcA"}
+1d:I[97367,["$2"],"OutletBoundary"]
+e:["$","div",null,{"className":"sticky top-6 border-t border-rule pt-4","children":[["$","p",null,{"className":"font-ui text-[11px] font-semibold uppercase tracking-wide text-ink-2","children":"Dans cette note"}],["$","ol",null,{"className":"mt-3 space-y-2 font-ui text-sm","children":[["$","li","egypte",{"children":["$","a",null,{"href":"#egypte","className":"text-ink-2 no-underline hover:text-accent","children":"Égypte"}]}],["$","li","grece",{"children":["$","a",null,{"href":"#grece","className":"text-ink-2 no-underline hover:text-accent","children":"Grèce"}]}],["$","li","rome",{"children":["$","a",null,{"href":"#rome","className":"text-ink-2 no-underline hover:text-accent","children":"Rome"}]}],["$","li","moyen-age",{"children":["$","a",null,{"href":"#moyen-age","className":"text-ink-2 no-underline hover:text-accent","children":"Moyen Âge"}]}],["$","li","renaissance",{"children":["$","a",null,{"href":"#renaissance","className":"text-ink-2 no-underline hover:text-accent","children":"Renaissance"}]}],["$","li","constantes",{"children":["$","a",null,{"href":"#constantes","className":"text-ink-2 no-underline hover:text-accent","children":"Constantes"}]}]]}],["$","div",null,{"className":"mt-8","children":["$","ul",null,{"className":"flex flex-wrap gap-2","children":[["$","li","recoupe",{"children":["$","strong",null,{"className":"label label-recoupe","children":"Recoupé"}]}],["$","li","corrige",{"children":["$","strong",null,{"className":"label label-corrige","children":"Corrigé"}]}],["$","li","conteste",{"children":["$","strong",null,{"className":"label label-conteste","children":"Contesté"}]}],["$","li","partiel",{"children":["$","strong",null,{"className":"label label-partiel","children":"Partiel"}]}],["$","li","memoire",{"children":["$","strong",null,{"className":"label label-memoire","children":"De mémoire, à recouper"}]}],["$","li","nontrouve",{"children":["$","strong",null,{"className":"label label-nontrouve","children":"Non trouvé"}]}]]}]}]]}]
+1c:T1327,<h2 id="egypte">Égypte</h2>
+<ul>
+<li><strong class="label label-recoupe">Recoupé</strong> : les pieds en pattes de lion signalent un rang élevé. Source :
+<a href="https://metmuseum.org/art/collection/search/323568" target="_blank" rel="noreferrer">Met, pied de meuble en forme de lion</a>.</li>
+<li><strong class="label label-recoupe">Recoupé</strong> : incrustations de bois, d&#39;ivoire, de verre, de pierres
+semi-précieuses et d&#39;or. L&#39;ébène est importé. La chaise de Reniseneb
+(vers 1450 av. J.-C.) est en ébène et ivoire sculpté. Source :
+<a href="https://egypt-museum.com/chair-of-reniseneb/" target="_blank" rel="noreferrer">Chair of Reniseneb</a>.</li>
+<li><strong class="label label-recoupe">Recoupé, avec nuance</strong> : l&#39;assemblage à tenon et mortaise est attesté
+(tabourets du Nouvel Empire avec tenons traversants chevillés ou calés). Mais
+les assemblages les plus courants à l&#39;Ancien Empire sont les joints bout à
+bout et les onglets simples. Le bois est rare, d&#39;où l&#39;importance du
+façonnage. Source :
+<a href="https://www.intechopen.com/online-first/1201517" target="_blank" rel="noreferrer">chapitre sur le travail du bois égyptien</a>.</li>
+<li><strong class="label label-partiel">Partiel</strong> : la queue d&#39;aronde est connue surtout par les bateaux
+(Moyen Empire), les preuves sur le mobilier sont moins nettes.</li>
+<li><strong class="label label-nontrouve">Non trouvé ici</strong> : les pieds de bovidé, évoqués seulement dans une étude
+sur le mobilier de l&#39;Ancien Empire.</li>
+</ul>
+<h2 id="grece">Grèce</h2>
+<ul>
+<li><strong class="label label-recoupe">Recoupé</strong> : le klismos est perfectionné au Ve siècle av. J.-C., populaire
+au IVe, avec quatre pieds courbes évasés et un dossier concave. Aucun
+exemplaire antique ne survit, on le connaît par la céramique peinte et les
+bas-reliefs. Le mot figure dans l&#39;Iliade sans description. Sources :
+<a href="https://www.britannica.com/topic/klismos" target="_blank" rel="noreferrer">Britannica</a>,
+<a href="https://metmuseum.org/art/collection/search/491766" target="_blank" rel="noreferrer">Met</a>.</li>
+</ul>
+<h2 id="rome">Rome</h2>
+<ul>
+<li><strong class="label label-recoupe">Recoupé</strong> : la chaise curule (sella curulis) est l&#39;insigne des
+magistrats curules (consul, préteur, édile curule, censeur, dictateur, plus
+tard l&#39;empereur). Pliante, ornée d&#39;ivoire, sans dossier, à pieds courbes
+formant un X. D&#39;après Tite-Live, l&#39;origine est étrusque. Sources :
+<a href="https://en.wikipedia.org/wiki/Curule_seat" target="_blank" rel="noreferrer">Wikipédia</a>,
+<a href="https://www.britannica.com/topic/curule-chair" target="_blank" rel="noreferrer">Britannica</a>.
+La forme en X vient de Wikipédia et de la définition Britannica lue par
+extrait, pas d&#39;une source archéologique.</li>
+</ul>
+<h2 id="moyen-age">Moyen Âge</h2>
+<ul>
+<li><strong class="label label-recoupe">Recoupé</strong> : le coffre est le meuble polyvalent, rangement, siège, couche,
+et bagage des nobles qui voyagent. Sources :
+<a href="https://api.vam.ac.uk/v2/object/O93908" target="_blank" rel="noreferrer">V&amp;A</a>,
+<a href="https://www.finewoodworking.com/2005/09/12/a-short-history-of-chests" target="_blank" rel="noreferrer">Fine Woodworking</a>.</li>
+<li><strong class="label label-recoupe">Recoupé, avec nuance</strong> : les coffres anciens sont en planches épaisses
+chevillées. Le panneau assemblé dans un cadre se généralise aux XIVe et XVe
+siècles (cadre structurel attesté vers 1390 à la cathédrale d&#39;Exeter, plus
+léger au XVe siècle). Source :
+<a href="https://regionalfurnituresociety.org/wp-content/uploads/2026/03/rf-2022-02-adam-bowett.pdf" target="_blank" rel="noreferrer">Regional Furniture Society</a>.
+Plusieurs pages consultées sont des sites amateurs et ne sont pas retenues.</li>
+</ul>
+<h2 id="renaissance">Renaissance</h2>
+<ul>
+<li><strong class="label label-recoupe">Recoupé</strong> : le cassone est un coffre italien de luxe des XIVe au XVIe
+siècles, souvent offert pour un mariage, décoré de panneaux peints, de
+stuc ou de sculpture, avec des formes de sarcophage antique. Source :
+<a href="https://www.metmuseum.org/essays/nuptial-furnishings-in-the-italian-renaissance" target="_blank" rel="noreferrer">Met, mobilier nuptial</a>.</li>
+<li><strong class="label label-recoupe">Recoupé</strong> : la crédence florentine du V&amp;A porte des pilastres doriques
+avec triglyphes. Source : <a href="https://collections.vam.ac.uk/item/O297258/credenza-unknown/" target="_blank" rel="noreferrer">V&amp;A</a>.
+D&#39;où « le meuble devient architecture ».</li>
+</ul>
+<h2 id="constantes">Constantes</h2>
+<ul>
+<li>L&#39;assemblage.</li>
+<li>Le statut social.</li>
+<li>La matière qui dicte la forme.</li>
+</ul>
+<p>Ces trois constantes sont une lecture de synthèse, pas un fait à sourcer.</p>
+f:["$","article",null,{"className":"prose-note min-w-0 max-w-[42rem]","dangerouslySetInnerHTML":{"__html":"$1c"}}]
+10:["$","nav",null,{"aria-label":"Notes voisines","className":"mt-20 grid gap-4 border-t border-rule pt-6 sm:grid-cols-2","children":[["$","$L3",null,{"href":"/partie-0","className":"group","children":[["$","span",null,{"className":"font-ui text-xs text-ink-2","children":["← ","Partie 0"]}],["$","span",null,{"className":"block font-display text-xl group-hover:text-accent","children":"La bascule vers la modernité"}]]}],["$","$L3",null,{"href":"/module-2","className":"group sm:text-right","children":[["$","span",null,{"className":"font-ui text-xs text-ink-2","children":["Module 2"," →"]}],["$","span",null,{"className":"block font-display text-xl group-hover:text-accent","children":"Baroque, Rococo, Néoclassicisme"}]]}]]}]
+11:["$","$L1d",null,{"children":["$","$17",null,{"name":"Next.MetadataOutlet","children":"$@1e"}]}]
+9:300
+1e:null
+1b:true
+9:C
+1a:0
+b:"$undefined"
+8:"$undefined"
+19:"$undefined"
+12:"$undefined"
