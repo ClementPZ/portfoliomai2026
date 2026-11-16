@@ -27,6 +27,13 @@ type UI = {
   recoTitle: string;
   makingOfWidget: string;
   caseStudy: string;
+  exploreUseCase: string;
+  footerNavTitle: string;
+  footerContactTitle: string;
+  navWork: string;
+  navSide: string;
+  navPast: string;
+  navStack: string;
   getTheApp: string;
   visualLabel: string;
   readMore: string;
@@ -48,6 +55,13 @@ export const ui: Record<Locale, UI> = {
     recoTitle: "Recommendations",
     makingOfWidget: "How this portfolio was built",
     caseStudy: "Read the case study",
+    exploreUseCase: "Explore use case",
+    footerNavTitle: "Navigation",
+    footerContactTitle: "Elsewhere",
+    navWork: "Experience",
+    navSide: "Side projects",
+    navPast: "Earlier experience",
+    navStack: "Stack",
     getTheApp: "Get the app",
     visualLabel: "Visual to come",
     readMore: "Read the rest",
@@ -67,6 +81,13 @@ export const ui: Record<Locale, UI> = {
     recoTitle: "Recommandations",
     makingOfWidget: "Comment ce portfolio a été construit",
     caseStudy: "Lire le case study",
+    exploreUseCase: "Explorer le cas d'usage",
+    footerNavTitle: "Navigation",
+    footerContactTitle: "Ailleurs",
+    navWork: "Expérience",
+    navSide: "Side projects",
+    navPast: "Expériences passées",
+    navStack: "Stack",
     getTheApp: "Télécharger l'app",
     visualLabel: "Visuel à venir",
     readMore: "Lire la suite",
@@ -86,6 +107,13 @@ export const ui: Record<Locale, UI> = {
     recoTitle: "Recomendaciones",
     makingOfWidget: "Cómo se construyó este portafolio",
     caseStudy: "Leer el case study",
+    exploreUseCase: "Explorar el caso de uso",
+    footerNavTitle: "Navegación",
+    footerContactTitle: "En otros sitios",
+    navWork: "Experiencia",
+    navSide: "Side projects",
+    navPast: "Experiencias anteriores",
+    navStack: "Stack",
     getTheApp: "Descargar la app",
     visualLabel: "Visual pendiente",
     readMore: "Leer el resto",

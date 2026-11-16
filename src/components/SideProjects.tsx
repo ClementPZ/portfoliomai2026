@@ -192,7 +192,7 @@ function ProjectCard({ p, wide = false }: { p: RecentProject; wide?: boolean }) 
 // premiers ont leur grande carte (Builder, SpotA), puis une ligne à deux
 // cartes à parts égales s'il en reste au moins trois, le reste seul sur sa ligne.
 export function SideProjects() {
-  const { locale } = useLocale();
+  const { locale, t } = useLocale();
   const title = highlightText[locale].sectionTitle;
   const cards = sideProjectIds
     .slice(2)
@@ -228,6 +228,12 @@ export function SideProjects() {
           <ProjectCard p={p} wide />
         </div>
       ))}
+
+      <div className="mt-[var(--space-sm)]">
+        <Link href="/making-of" className="btn-ghost hero-btn">
+          {t.makingOfWidget}
+        </Link>
+      </div>
     </section>
   );
 }

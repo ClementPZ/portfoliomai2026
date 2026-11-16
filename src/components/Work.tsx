@@ -55,11 +55,13 @@ function ExperienceText({
   lx,
   children,
   compact = false,
+  cta,
 }: {
   w: WorkItem;
   lx: LocalizedWork | undefined;
   children?: React.ReactNode;
   compact?: boolean;
+  cta?: string;
 }) {
   const bullets = lx?.bullets ?? [];
   const impact = lx?.impact;
@@ -98,7 +100,14 @@ function ExperienceText({
         </div>
       )}
 
-      <div className="mt-auto pt-2">
+      {cta && (
+        <span className="explore-link mt-auto mb-4" aria-hidden>
+          {cta}
+          <span className="explore-arrow">→</span>
+        </span>
+      )}
+
+      <div className={cta ? "pt-2" : "mt-auto pt-2"}>
         <p className="text-xs" style={{ color: "var(--text-muted)" }}>
           {w.tags.join(" · ")}
         </p>
@@ -196,7 +205,7 @@ export function LastExperience() {
               style={{ borderRadius: CARD_RADIUS }}
             >
               <CardLink w={w} />
-              <ExperienceText w={w} lx={workText[locale][w.id]} compact>
+              <ExperienceText w={w} lx={workText[locale][w.id]} compact cta={t.exploreUseCase}>
                 {visual && (
                   <figure className="m-0 mb-5">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
