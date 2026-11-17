@@ -1,4 +1,4 @@
 :HL["/cours-design/_next/static/chunks/1l1-17xukza_u.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"wQFHoA8mSOzAje-NWaJf0","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"ki2Vq_zynz7lgNtGXx06c","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

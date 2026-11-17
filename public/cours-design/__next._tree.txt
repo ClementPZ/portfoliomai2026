@@ -2,4 +2,4 @@
 :HL["/cours-design/_next/static/media/7015758c94fe7945-s.p.0ggqn9ig56u4s.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/cours-design/_next/static/media/7c42b85337e0c4bb-s.p.012bmydply3go.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"wQFHoA8mSOzAje-NWaJf0","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"ki2Vq_zynz7lgNtGXx06c","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
