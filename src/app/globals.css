@@ -33,8 +33,8 @@
 [data-theme="light"] {
   --brand: #121212;
   --bg: #fbfaf7;
-  --bg-elev: #f6f4ef; /* panneau, cartes */
-  --bg-card: #f6f4ef;
+  --bg-elev: #efece5; /* panneau, cartes */
+  --bg-card: #efece5;
   --bg-raised: #fbfaf7; /* boite posee sur un panneau */
   --text: #121212;
   --text-muted: #5d5b57;
@@ -1275,8 +1275,8 @@ h1.font-display {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: var(--accent);
-  color: var(--accent-text);
+  background: none;
+  color: var(--text);
   font-family: var(--font-h2);
   font-size: 34px;
   line-height: 1;

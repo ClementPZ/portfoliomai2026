@@ -199,7 +199,7 @@ export function LastExperience() {
               : []),
             <article
               key={w.id}
-              className={`panel${w.id === "nrc" ? " card-featured" : ""} p-6 sm:p-8 flex flex-col${
+              className={`panel p-6 sm:p-8 flex flex-col${
                 i > 0 ? " mt-[var(--space-sm)] lg:mt-0" : ""
               }${w.link ? " relative card-link" : ""}`}
               style={{ borderRadius: CARD_RADIUS }}

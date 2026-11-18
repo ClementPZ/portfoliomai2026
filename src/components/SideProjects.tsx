@@ -115,7 +115,7 @@ function CardVisual({ p, ratio }: { p: RecentProject; ratio: string }) {
   if (p.image) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
-      <img src={p.image} alt="" className="w-full object-cover" style={box} />
+      <img src={p.image} alt="" className="w-full object-cover" style={{ ...box, objectPosition: "center 55%" }} />
     );
   }
 
@@ -168,7 +168,7 @@ function ProjectCard({ p, wide = false }: { p: RecentProject; wide?: boolean }) 
         <p className="text-sm leading-relaxed mt-2" style={{ color: "var(--text-muted)" }}>
           {lx?.description}
         </p>
-        <div className="mt-auto pt-4 flex items-end justify-between gap-4">
+        <div className="mt-auto pt-4 flex items-center justify-between gap-4">
           <p className="text-xs" style={{ color: "var(--text-muted)" }}>
             {p.tags.join(" · ")}
           </p>

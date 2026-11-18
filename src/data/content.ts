@@ -335,6 +335,7 @@ export const recentProjects: RecentProject[] = [
     accent: "#9b3d1f",
     accent2: "#17150f",
     link: "/cours-design",
+    image: "/side/histoire-design.jpg",
   },
 ];
 
