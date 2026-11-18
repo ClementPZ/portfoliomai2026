@@ -1275,8 +1275,8 @@ h1.font-display {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: none;
-  color: var(--text);
+  background: var(--accent);
+  color: var(--accent-text);
   font-family: var(--font-h2);
   font-size: 34px;
   line-height: 1;
