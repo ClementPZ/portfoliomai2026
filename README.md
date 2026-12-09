@@ -51,4 +51,5 @@ Next.js 16, React 19, TypeScript, Tailwind v4, deployed on Vercel.
 
 Agent rules in [[Projects/portfoliomai2026/CLAUDE|CLAUDE]], current state in
 [[Projects/portfoliomai2026/HANDOFF|HANDOFF]], Next.js version notes in
-[[Projects/portfoliomai2026/AGENTS|AGENTS]].
+[[Projects/portfoliomai2026/AGENTS|AGENTS]], the `/nrc` design canvas notes in
+[[Projects/portfoliomai2026/NRC-CANVAS|NRC-CANVAS]].
