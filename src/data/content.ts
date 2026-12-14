@@ -8,7 +8,7 @@
 export const profile = {
   name: "Clément Picard-Zivy",
   shortName: "Clément PZ",
-  tagline: "Design × AI × Management",
+  tagline: "Design Engineering × Management",
   // Photo du hero, a droite des boutons. Vide = pastille placeholder.
   avatar: "/avatar.webp",
   email: "clementpicardzivy@gmail.com",
