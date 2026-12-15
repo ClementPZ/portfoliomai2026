@@ -31,8 +31,7 @@ scripts/ship.sh "your commit message" /the-page /you-changed
 
 The script checks types, lint and build before it commits anything, pushes to
 `main`, then waits until the pages you named actually serve the new version.
-Vercel builds from the push, so a green local build is the last gate. From a
-Claude session, the `/ship` command runs the same thing.
+Vercel builds from the push, so a green local build is the last gate.
 
 ## Changing the content
 
@@ -40,16 +39,6 @@ Almost everything is text, and text lives in two files: `src/data/content.ts`
 for structure and `src/data/i18n.ts` for every translated string. A missing
 translation fails the build rather than shipping quietly.
 
-The editing rules, the architecture and the known traps are in `CLAUDE.md`.
-Where the work stands today is in `HANDOFF.md`.
-
 ## Stack
 
 Next.js 16, React 19, TypeScript, Tailwind v4, deployed on Vercel.
-
-## Links
-
-Agent rules in [[Projects/portfoliomai2026/CLAUDE|CLAUDE]], current state in
-[[Projects/portfoliomai2026/HANDOFF|HANDOFF]], Next.js version notes in
-[[Projects/portfoliomai2026/AGENTS|AGENTS]], the `/nrc` design canvas notes in
-[[Projects/portfoliomai2026/NRC-CANVAS|NRC-CANVAS]].
