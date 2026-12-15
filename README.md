@@ -6,6 +6,12 @@ It is a one page home plus a set of case studies, in English, French and
 Spanish, on three themes: Light (the default), Dark and Aubergine. Visitors pick
 the language and the theme, and the whole site follows.
 
+![Home page](docs/screenshots/home.png)
+
+| Case study: Builder | Making of |
+| --- | --- |
+| <img src="docs/screenshots/case-study-builder.png" width="420"> | <img src="docs/screenshots/making-of.png" width="420"> |
+
 ## What is on it
 
 - **Home**: an introduction, the day to day stack, a featured project, a
